@@ -20,6 +20,7 @@ export function VerticalSwitcher({ current }: { current: VerticalId }) {
         onBlur={() => setTimeout(() => setOpen(false), 150)}
         aria-haspopup="menu"
         aria-expanded={open}
+        aria-label={`Changer de secteur (actuel : ${cur.name})`}
         className="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/5 px-3 py-2 text-sm font-medium text-white transition hover:border-sky-400/40"
       >
         <VerticalIcon id={cur.id} className="h-5 w-5 text-sky-300" />

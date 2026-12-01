@@ -65,14 +65,14 @@ export function SplitView({
 
         {tab === "admin" ? (
           <section aria-label="Back-office web">
-            <button onClick={() => setFull("admin")} className="mb-3 inline-flex items-center gap-1.5 text-xs text-sky-300">
+            <button onClick={() => setFull("admin")} className="mb-1 inline-flex min-h-[44px] items-center gap-1.5 text-xs text-sky-300">
               <Maximize2 className="h-3.5 w-3.5" /> Voir en plein écran
             </button>
             {admin}
           </section>
         ) : (
           <section aria-label={clientLabel} className="flex flex-col items-center">
-            <button onClick={() => setFull("client")} className="mb-3 inline-flex items-center gap-1.5 text-xs text-sky-300">
+            <button onClick={() => setFull("client")} className="mb-1 inline-flex min-h-[44px] items-center gap-1.5 text-xs text-sky-300">
               <Maximize2 className="h-3.5 w-3.5" /> Plein écran
             </button>
             {renderClient()}
