@@ -63,3 +63,8 @@ export function sleep(ms: number): Promise<void> {
 export function aiLatency(): number {
   return 550 + Math.random() * 650;
 }
+
+/** Publication encore affichée à l'instant `now` (ms) : ni retirée, ni échue. */
+export function isPostActive(p: { until?: string; ended?: boolean }, now: number): boolean {
+  return !p.ended && (!p.until || new Date(p.until).getTime() > now);
+}

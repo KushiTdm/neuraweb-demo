@@ -2,6 +2,8 @@ import { isoFromNow, uid } from "./utils";
 import type {
   ActivityEvent,
   AppNotification,
+  CityAct,
+  CityPost,
   HotelReservation,
   HotelRoom,
   MenuItem,
@@ -78,10 +80,14 @@ export const WASTE_BLACKSPOTS: WasteBlackspot[] = [
 export const WASTE_WEEKLY_TREND = [12, 9, 14, 11, 8, 10, 7, 6];
 
 export interface DemoSeed {
+  /** horodatage de génération du jeu de données (ms) — au-delà de 12 h, la démo repart d'un jeu frais */
+  seededAt: number;
   reports: Report[];
   wasteReports: WasteReport[];
   roomBookings: RoomBooking[];
   procedures: Procedure[];
+  posts: CityPost[];
+  acts: CityAct[];
   orders: Order[];
   menu: MenuItem[];
   tableBookings: TableBooking[];
@@ -95,6 +101,7 @@ export interface DemoSeed {
 /** Génère un jeu de données frais (horodatages relatifs à maintenant). */
 export function makeSeed(): DemoSeed {
   return {
+    seededAt: Date.now(),
     /* ── Collectivité ──────────────────────────────────────────────────── */
     reports: [
       { id: uid("rep"), ref: "SIG-2041", title: "Nid-de-poule rue des Lilas", category: "voirie", address: "12 rue des Lilas", status: "en_cours", priority: "haute", citizen: "Camille Renard", createdAt: isoFromNow(-95), assignedTo: "Services techniques", hasPhoto: true, x: 32, y: 44 },
@@ -176,6 +183,21 @@ export function makeSeed(): DemoSeed {
         status: "depose", createdAt: isoFromNow(-30), updatedAt: isoFromNow(-30),
         documents: procedureDocuments("Déclaration de travaux", true), messages: [],
       },
+    ],
+
+    /* Publications de la mairie : affichées sur le site ET dans l'application */
+    posts: [
+      { id: uid("post"), kind: "alerte", title: "Travaux rue des Lilas", body: "Réfection de la chaussée : circulation alternée entre le n° 2 et le n° 30, stationnement interdit côté pair.", publishedAt: isoFromNow(-2 * 1440), until: isoFromNow(9 * 1440), channels: ["site", "app", "panneau"], author: "Services techniques" },
+      { id: uid("post"), kind: "actu", title: "Marché de producteurs samedi matin", body: "Une vingtaine de producteurs locaux place du Marché de 8 h à 13 h : fruits et légumes de saison, fromages, miel et pain.", publishedAt: isoFromNow(-1 * 1440), channels: ["site", "app"], author: "Secrétariat de mairie" },
+      { id: uid("post"), kind: "evenement", title: "Conseil municipal — séance publique", body: "Séance ouverte au public, salle du conseil. À l'ordre du jour : budget, travaux de l'école et tarifs de la salle des fêtes.", publishedAt: isoFromNow(-3 * 1440), until: isoFromNow(6 * 1440), channels: ["site", "app", "panneau"], author: "Secrétariat de mairie" },
+      { id: uid("post"), kind: "actu", title: "Nouveau calendrier de collecte", body: "La collecte des emballages passe au mardi matin. Le calendrier par rue est disponible dans « Infos pratiques ».", publishedAt: isoFromNow(-6 * 1440), channels: ["site", "app"], author: "Secrétariat de mairie" },
+    ],
+    acts: [
+      { id: uid("act"), ref: "DEL-2026-041", kind: "deliberation", title: "Tarifs de location de la salle des fêtes", actDate: isoFromNow(-12 * 1440), publishedAt: isoFromNow(-11 * 1440), pages: 2 },
+      { id: uid("act"), ref: "DEL-2026-042", kind: "deliberation", title: "Subvention à l'association des parents d'élèves", actDate: isoFromNow(-12 * 1440), publishedAt: isoFromNow(-11 * 1440), pages: 1 },
+      { id: uid("act"), ref: "LST-2026-07", kind: "liste_deliberations", title: "Liste des délibérations — séance du conseil", actDate: isoFromNow(-12 * 1440), publishedAt: isoFromNow(-10 * 1440), pages: 1 },
+      { id: uid("act"), ref: "ARR-2026-118", kind: "arrete", title: "Arrêté de circulation — travaux rue des Lilas", actDate: isoFromNow(-3 * 1440), publishedAt: isoFromNow(-2 * 1440), pages: 1 },
+      { id: uid("act"), ref: "PV-2026-07", kind: "proces_verbal", title: "Procès-verbal de la séance du conseil", actDate: isoFromNow(-12 * 1440), pages: 4 },
     ],
 
     /* ── Restaurant ────────────────────────────────────────────────────── */

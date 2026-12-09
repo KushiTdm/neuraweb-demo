@@ -5,22 +5,32 @@ import type { Map as LeafletMap, LayerGroup } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { cn } from "@/lib/utils";
 
-/* ── Coordonnées de la ville fictive de Néauville (réelles pour la carte) ── */
-export const NEAUVILLE_CENTER = { lat: 50.6321, lng: 3.0582 };
+import { NEAUVILLE_CENTER } from "@/lib/commune";
+import { useCommuneStore } from "@/lib/commune-store";
 
-/** Convertit la position relative (x/y en %) du modèle en lat/lng réels. */
-export function xyToLatLng(x: number, y: number): { lat: number; lng: number } {
+/* ── Coordonnées de la commune affichée (Néauville par défaut, ou la commune du lien personnalisé) ── */
+export { NEAUVILLE_CENTER };
+
+type LatLng = { lat: number; lng: number };
+
+/** Centre courant de la carte : celui de la commune choisie (lu hors React, pour les actions du store). */
+function currentCenter(): LatLng {
+  return useCommuneStore.getState().profile.center ?? NEAUVILLE_CENTER;
+}
+
+/** Convertit la position relative (x/y en %) du modèle en lat/lng réels autour du centre de la commune. */
+export function xyToLatLng(x: number, y: number, center: LatLng = currentCenter()): LatLng {
   return {
-    lat: NEAUVILLE_CENTER.lat + (50 - y) * 0.00035,
-    lng: NEAUVILLE_CENTER.lng + (x - 50) * 0.00055,
+    lat: center.lat + (50 - y) * 0.00035,
+    lng: center.lng + (x - 50) * 0.00055,
   };
 }
 
 /** Inverse : lat/lng réels → position relative (x/y en %) stockée dans le modèle. */
-export function latLngToXY(lat: number, lng: number): { x: number; y: number } {
+export function latLngToXY(lat: number, lng: number, center: LatLng = currentCenter()): { x: number; y: number } {
   return {
-    x: Math.min(98, Math.max(2, 50 + (lng - NEAUVILLE_CENTER.lng) / 0.00055)),
-    y: Math.min(98, Math.max(2, 50 - (lat - NEAUVILLE_CENTER.lat) / 0.00035)),
+    x: Math.min(98, Math.max(2, 50 + (lng - center.lng) / 0.00055)),
+    y: Math.min(98, Math.max(2, 50 - (lat - center.lat) / 0.00035)),
   };
 }
 
@@ -53,12 +63,13 @@ export interface MapCircle {
  * - `pin` : épingle principale déplaçable par clic si `onPick` est fourni
  */
 export function RealMap({
-  center = NEAUVILLE_CENTER,
+  center: centerProp,
   zoom = 14.5,
   points = [],
   circles = [],
   pin,
   onPick,
+  fit = false,
   className,
 }: {
   center?: { lat: number; lng: number };
@@ -68,8 +79,13 @@ export function RealMap({
   pin?: { lat: number; lng: number } | null;
   /** clic sur la carte → repositionne l'épingle et remonte la position */
   onPick?: (pos: { lat: number; lng: number }) => void;
+  /** cadre la carte sur tous les points au premier affichage (aucune pastille hors champ) */
+  fit?: boolean;
   className?: string;
 }) {
+  const communeCenter = useCommuneStore((s) => s.profile.center);
+  const center = centerProp ?? communeCenter ?? NEAUVILLE_CENTER;
+  const fittedRef = useRef(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LeafletMap | null>(null);
   const layerRef = useRef<LayerGroup | null>(null);
@@ -159,11 +175,26 @@ export function RealMap({
         });
         L.marker([pin.lat, pin.lng], { icon: pinIcon, zIndexOffset: 500 }).addTo(layer);
       }
+
+      // Cadrage initial sur l'ensemble des pastilles et halos
+      const map = mapRef.current;
+      if (fit && map && !fittedRef.current && points.length + circles.length > 1) {
+        const bounds = L.latLngBounds([...points.map((p) => [p.lat, p.lng] as [number, number]), ...circles.map((c) => [c.lat, c.lng] as [number, number])]);
+        map.fitBounds(bounds, { padding: [22, 22], maxZoom: 16 });
+        fittedRef.current = true;
+      }
     })();
     return () => {
       cancelled = true;
     };
-  }, [ready, points, circles, pin]);
+  }, [ready, points, circles, pin, fit]);
+
+  // La commune change (lien personnalisé) : on recentre la carte
+  useEffect(() => {
+    if (!ready || !mapRef.current) return;
+    mapRef.current.setView([center.lat, center.lng], mapRef.current.getZoom());
+    fittedRef.current = false;
+  }, [ready, center.lat, center.lng]);
 
   return <div ref={containerRef} className={cn("z-0 h-44 w-full", className)} />;
 }

@@ -1,6 +1,6 @@
 /* Service worker minimal — rend la démo installable (PWA) sans cache agressif.
    Stratégie réseau d'abord, repli sur le cache de la coque. */
-const CACHE = "nw-suite-v1";
+const CACHE = "nw-suite-v2";
 const SHELL = ["/", "/manifest.webmanifest", "/icon.svg"];
 
 self.addEventListener("install", (event) => {
@@ -17,7 +17,9 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;
-  if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
+  const url = new URL(request.url);
+  // Jamais de cache pour l'API (défis anti-robots, réponses à usage unique)
+  if (request.method !== "GET" || url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
   event.respondWith(
     fetch(request)
       .then((res) => {

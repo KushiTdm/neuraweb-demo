@@ -64,3 +64,20 @@ export function StandaloneApp({ vertical, children }: { vertical: VerticalId; ch
     </div>
   );
 }
+
+/** Site web seul, en grand (ex. site de la mairie), avec une adresse fictive propre à la démo. */
+export function StandaloneSite({ vertical, url, children }: { vertical: VerticalId; url: string; children: React.ReactNode }) {
+  return (
+    <div className="min-h-screen">
+      <PresentationCaption vertical={vertical} />
+      <TopBar vertical={vertical} />
+      <main className="mx-auto max-w-6xl px-2 py-4 sm:px-4 sm:py-6">
+        <div className="h-[calc(100dvh-9.5rem)] min-h-[560px] overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/50">
+          <BrowserFrame fullBleed url={url} className="h-full">
+            {children}
+          </BrowserFrame>
+        </div>
+      </main>
+    </div>
+  );
+}

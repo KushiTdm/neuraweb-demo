@@ -42,6 +42,8 @@ export interface DemoLeadEmailData {
   source?: string;
   /** contexte facultatif (fonctionnalité / secteur d'où vient la demande) */
   context?: string;
+  /** résumé du profil de l'assistant de choix (secteur, besoins, démos ouvertes) */
+  profile?: string;
 }
 
 /** Échappe le HTML — le contenu vient d'un visiteur potentiellement hostile. */
@@ -77,7 +79,7 @@ export async function sendDemoLeadEmail(data: DemoLeadEmailData) {
     return { success: false, error: "Resend API key not configured" };
   }
 
-  const { name, email, message, sector, source, context } = data;
+  const { name, email, message, sector, source, context, profile } = data;
   const safeName = escapeHtml(name);
   const subject = `🧪 Nouvelle sollicitation démo — ${safeName}`;
   const sourceLabel = (source && SOURCE_LABELS[source]) || source || "Démo";
@@ -106,6 +108,7 @@ export async function sendDemoLeadEmail(data: DemoLeadEmailData) {
         ${field("Email", `<a href="mailto:${escapeHtml(email)}" style="color:${COLORS.primary};text-decoration:none;">${escapeHtml(email)}</a>`)}
         ${sector ? field("Secteur", escapeHtml(sector)) : ""}
         ${context ? field("Contexte", escapeHtml(context)) : ""}
+        ${profile ? field("Profil (assistant de la démo)", escapeHtml(profile)) : ""}
         <div style="background-color:rgba(255,255,255,0.03);border-radius:10px;padding:18px;margin:16px 0;border:1px solid ${COLORS.border};">
           <p style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:${COLORS.primary};margin:0 0 10px 0;">Message</p>
           <p style="font-size:15px;color:${COLORS.text};margin:0;white-space:pre-wrap;">${escapeHtml(message).replace(/\n/g, "<br>")}</p>

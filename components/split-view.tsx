@@ -6,26 +6,80 @@ import { PhoneFrame } from "./phone-frame";
 import { BrowserFrame } from "./browser-frame";
 import { cn } from "@/lib/utils";
 
+export interface ClientOption {
+  key: string;
+  label: string;
+  surface: "phone" | "browser";
+  url?: string;
+  node: React.ReactNode;
+  /** petite mention à côté du libellé (ex. « option ») */
+  badge?: string;
+}
+
 /**
  * Pattern « Split View » : back-office web + surface usager (app mobile OU site web)
  * côte à côte sur desktop, en onglets sur mobile/tablette. Chaque vue peut s'ouvrir seule.
+ * Avec `clientOptions`, la colonne usager bascule entre plusieurs surfaces (ex. site + app).
  */
 export function SplitView({
   admin,
-  client,
-  surface = "phone",
-  url,
-  clientLabel = surface === "phone" ? "Application mobile" : "Site web client",
+  client: clientProp,
+  surface: surfaceProp = "phone",
+  url: urlProp,
+  clientLabel: clientLabelProp,
+  clientOptions,
+  activeClient,
+  onClientChange,
+  mobileTab,
+  onMobileTabChange,
 }: {
   admin: React.ReactNode;
-  client: React.ReactNode;
+  client?: React.ReactNode;
   surface?: "phone" | "browser";
   url?: string;
   clientLabel?: string;
+  clientOptions?: ClientOption[];
+  activeClient?: string;
+  onClientChange?: (key: string) => void;
+  /** onglet affiché sur mobile, si le parent veut le piloter (visite guidée) */
+  mobileTab?: "admin" | "client";
+  onMobileTabChange?: (t: "admin" | "client") => void;
 }) {
-  const [tab, setTab] = useState<"admin" | "client">("admin");
+  const opt = clientOptions?.find((o) => o.key === activeClient) ?? clientOptions?.[0];
+  const client = opt ? opt.node : clientProp;
+  const surface = opt ? opt.surface : surfaceProp;
+  const url = opt ? opt.url : urlProp;
+  const clientLabel = opt ? opt.label : clientLabelProp ?? (surface === "phone" ? "Application mobile" : "Site web client");
+  const [tabState, setTabState] = useState<"admin" | "client">("admin");
+  const tab = mobileTab ?? tabState;
+  const setTab = (t: "admin" | "client") => {
+    setTabState(t);
+    onMobileTabChange?.(t);
+  };
   const [full, setFull] = useState<null | "admin" | "client">(null);
   const ClientIcon = surface === "phone" ? Smartphone : Globe;
+  const switcher =
+    clientOptions && clientOptions.length > 1 ? (
+      <div role="tablist" aria-label="Surface usager" className="inline-flex rounded-full border border-white/10 bg-white/5 p-0.5 text-[11px]" data-tour="client-switch">
+        {clientOptions.map((o) => {
+          const on = o.key === opt?.key;
+          const Icon = o.surface === "phone" ? Smartphone : Globe;
+          return (
+            <button
+              key={o.key}
+              role="tab"
+              aria-selected={on}
+              onClick={() => onClientChange?.(o.key)}
+              className={cn("inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 font-medium transition", on ? "bg-navy-100 text-navy-950" : "text-white/60 hover:text-white")}
+            >
+              <Icon className="h-3.5 w-3.5" />
+              {o.label}
+              {o.badge && <span className={cn("rounded-full px-1.5 text-[9px] uppercase", on ? "bg-navy-950/10" : "bg-white/10")}>{o.badge}</span>}
+            </button>
+          );
+        })}
+      </div>
+    ) : null;
 
   const renderClient = (fullBleed?: boolean) =>
     surface === "phone" ? (
@@ -44,9 +98,14 @@ export function SplitView({
           <PanelChrome icon={<Monitor className="h-3.5 w-3.5 text-sky-400" />} label="Back-office web" onExpand={() => setFull("admin")} />
           {admin}
         </section>
-        <aside aria-label={clientLabel} className="sticky top-20">
-          <div className="mb-2 flex justify-center">
-            <PanelChrome icon={<ClientIcon className="h-3.5 w-3.5 text-sky-400" />} label={clientLabel} onExpand={() => setFull("client")} inline />
+        <aside aria-label={clientLabel} className="sticky top-20" data-tour="client-panel">
+          <div className="mb-2 flex flex-wrap items-center justify-center gap-2">
+            {switcher ?? <PanelChrome icon={<ClientIcon className="h-3.5 w-3.5 text-sky-400" />} label={clientLabel} onExpand={() => setFull("client")} inline />}
+            {switcher && (
+              <button onClick={() => setFull("client")} aria-label={`Ouvrir ${clientLabel} en plein écran`} className="rounded-full border border-white/10 bg-white/5 p-1.5 text-white/50 transition hover:text-white">
+                <Maximize2 className="h-3.5 w-3.5" />
+              </button>
+            )}
           </div>
           {renderClient()}
         </aside>
@@ -59,7 +118,7 @@ export function SplitView({
             Back-office
           </TabButton>
           <TabButton active={tab === "client"} onClick={() => setTab("client")} icon={<ClientIcon className="h-4 w-4" />}>
-            {surface === "phone" ? "App mobile" : "Site client"}
+            {clientOptions ? "Côté habitant" : surface === "phone" ? "App mobile" : "Site client"}
           </TabButton>
         </div>
 
@@ -72,6 +131,7 @@ export function SplitView({
           </section>
         ) : (
           <section aria-label={clientLabel} className="flex flex-col items-center">
+            {switcher && <div className="mb-1">{switcher}</div>}
             <button onClick={() => setFull("client")} className="mb-1 inline-flex min-h-[44px] items-center gap-1.5 text-xs text-sky-300">
               <Maximize2 className="h-3.5 w-3.5" /> Plein écran
             </button>

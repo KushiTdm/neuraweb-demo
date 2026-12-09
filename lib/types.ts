@@ -135,6 +135,39 @@ export interface Procedure {
   messages: ProcedureMessage[];
 }
 
+/* ── Publications de la mairie (site + application) ──────────────────────── */
+export type PostKind = "actu" | "alerte" | "evenement";
+export type PostChannel = "site" | "app" | "panneau";
+
+export interface CityPost {
+  id: string;
+  kind: PostKind;
+  title: string;
+  body: string;
+  /** ISO — date de mise en ligne */
+  publishedAt: string;
+  /** ISO — fin d'affichage (alertes) */
+  until?: string;
+  /** retirée à la main (« Fin d'affichage ») */
+  ended?: boolean;
+  channels: PostChannel[];
+  author: string;
+}
+
+/** Actes publiés en ligne : délibérations, arrêtés, procès-verbal, liste des délibérations. */
+export type ActKind = "deliberation" | "arrete" | "proces_verbal" | "liste_deliberations";
+export interface CityAct {
+  id: string;
+  ref: string;
+  kind: ActKind;
+  title: string;
+  /** ISO (jour) — séance du conseil, ou signature pour un arrêté */
+  actDate: string;
+  /** ISO — mise en ligne sur le site ; absent = pas encore publié */
+  publishedAt?: string;
+  pages: number;
+}
+
 /* ── Restaurant ──────────────────────────────────────────────────────────── */
 // en_attente : reçue, en attente de validation par le restaurant
 export type OrderStatus = "en_attente" | "en_preparation" | "prete" | "recuperee" | "refusee";

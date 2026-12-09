@@ -24,6 +24,8 @@ export function AdminShell({
   children,
   headerRight,
   standalone = false,
+  orgName,
+  light = false,
 }: {
   vertical: VerticalId;
   modules: AdminModule[];
@@ -35,22 +37,27 @@ export function AdminShell({
   headerRight?: React.ReactNode;
   /** true = page autonome plein écran (hauteur viewport) */
   standalone?: boolean;
+  /** nom de l'organisation sous le nom de la console (sinon celui du secteur) */
+  orgName?: string;
+  /** thème clair du back-office (variables de couleur inversées, voir .bo-light dans globals.css) */
+  light?: boolean;
 }) {
   const v = VERTICALS[vertical];
   return (
     <div
       className={cn(
         "glass bg-grid flex overflow-hidden rounded-2xl border border-white/10",
+        light && "bo-light",
         standalone ? "h-[calc(100vh-7rem)]" : "h-[640px] lg:h-[704px]",
       )}
     >
       {/* sidebar */}
-      <nav className="flex w-14 shrink-0 flex-col items-center gap-1 border-r border-white/8 bg-navy-950/40 py-3 sm:w-52 sm:items-stretch sm:px-2.5">
+      <nav data-tour="bo-nav" className="flex w-14 shrink-0 flex-col items-center gap-1 border-r border-white/8 bg-navy-950/40 py-3 sm:w-52 sm:items-stretch sm:px-2.5">
         <div className="mb-3 flex items-center gap-2 px-1.5 sm:px-2">
           <VerticalIcon id={vertical} className={cn("h-6 w-6", v.styles.text)} />
           <span className="hidden min-w-0 sm:block">
             <span className="block truncate text-sm font-semibold text-white">{v.adminName}</span>
-            <span className="block truncate text-[11px] text-white/40">{v.name}</span>
+            <span className="block truncate text-[11px] text-white/40">{orgName ?? v.name}</span>
           </span>
         </div>
         {modules.map((m) => {

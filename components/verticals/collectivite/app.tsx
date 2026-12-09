@@ -33,7 +33,10 @@ import {
   Leaf,
 } from "lucide-react";
 import { AppShell, AppSection, AppCard, type AppTab } from "@/components/app-shell";
-import { RealMap, NEAUVILLE_CENTER, latLngToXY } from "@/components/real-map";
+import { RealMap, latLngToXY } from "@/components/real-map";
+import { aCommune, mairieDe } from "@/lib/commune";
+import { useCommuneStore } from "@/lib/commune-store";
+import { useNow } from "@/lib/use-mounted";
 import { Thumb } from "@/components/asset-image";
 import { DemoLink } from "@/components/demo-link";
 import { LightSheet } from "@/components/light-sheet";
@@ -43,16 +46,16 @@ import { useDemoStore } from "@/lib/store";
 import { toast } from "@/lib/ui-store";
 import { RESERVATION_STATUS_LABEL, WASTE_KIND_EMOJI, WASTE_KIND_LABEL, WASTE_STATUS_LABEL } from "@/lib/verticals";
 import type { Procedure, ProcedureStatus, ReportCategory, ReportStatus, RoomBooking, WasteKind, WasteStatus } from "@/lib/types";
-import { cn, shortDate, sleep } from "@/lib/utils";
+import { cn, isPostActive, shortDate, sleep } from "@/lib/utils";
 
 /* ── Données de démonstration (contenus éditoriaux) ──────────────────────── */
 type Activite = { e: string; t: string; d: string; grad: string; desc: string; image?: string };
 const ANIMATIONS: Activite[] = [
-  { e: "🎶", t: "Fête de la musique", d: "21 juin", grad: "from-violet-500 to-indigo-500", image: "anim-musique", desc: "Concerts gratuits dans toute la ville de 18h à minuit. Scènes place du Marché, parvis de la médiathèque et square Voltaire. Restauration sur place." },
-  { e: "🎬", t: "Cinéma plein air", d: "5 juillet", grad: "from-sky-500 to-cyan-500", image: "anim-cinema", desc: "Projection en plein air au parc municipal dès la tombée de la nuit (~22h). Apportez plaid et coussins. Buvette de l'association des parents d'élèves." },
-  { e: "🏃", t: "Foulées de la ville", d: "30 juin", grad: "from-coral to-orange-500", image: "anim-foulees", desc: "Course solidaire de 5 et 10 km au profit du CCAS. Départ 9h30 devant l'hôtel de ville. Inscription en ligne ou sur place." },
-  { e: "📚", t: "Nuit de la lecture", d: "12 juillet", grad: "from-teal-500 to-emerald-500", image: "anim-lecture", desc: "Lectures, contes et jeux à la médiathèque jusqu'à 23h. Animations pour petits et grands, entrée libre." },
-  { e: "🎨", t: "Expo street-art", d: "Tout l'été", grad: "from-amber-500 to-rose-500", image: "anim-streetart", desc: "Parcours d'œuvres murales dans le centre-ville réalisées par des artistes locaux. Plan disponible à l'office de tourisme." },
+  { e: "🎶", t: "Concert de l'harmonie", d: "Samedi prochain · 17 h", grad: "from-violet-500 to-indigo-500", image: "anim-musique", desc: "Concert gratuit de l'harmonie municipale à l'église, suivi d'un verre de l'amitié offert par le comité des fêtes." },
+  { e: "🎬", t: "Séance de cinéma", d: "Vendredi dans 15 jours · 20 h 30", grad: "from-sky-500 to-cyan-500", image: "anim-cinema", desc: "Projection tout public à la salle des fêtes. Buvette tenue par l'association des parents d'élèves." },
+  { e: "🏃", t: "Course solidaire", d: "Dimanche dans 3 semaines", grad: "from-coral to-orange-500", image: "anim-foulees", desc: "Course solidaire de 5 et 10 km au profit du CCAS. Départ 9h30 devant l'hôtel de ville. Inscription en ligne ou sur place." },
+  { e: "📚", t: "Nuit de la lecture", d: "Le mois prochain", grad: "from-teal-500 to-emerald-500", image: "anim-lecture", desc: "Lectures, contes et jeux à la médiathèque jusqu'à 23h. Animations pour petits et grands, entrée libre." },
+  { e: "🎨", t: "Expo street-art", d: "Tout le mois", grad: "from-amber-500 to-rose-500", image: "anim-streetart", desc: "Parcours d'œuvres murales dans le centre-ville réalisées par des artistes locaux. Plan disponible à l'office de tourisme." },
 ];
 
 type Commerce = {
@@ -62,7 +65,7 @@ type Commerce = {
 const COMMERCES: Commerce[] = [
   { e: "🥐", t: "Boulangerie du Beffroi", cat: "Boulangerie", tagline: "Pain & viennoiseries", desc: "Pains au levain, viennoiseries maison et sandwichs le midi. Une institution du centre-ville.", hours: "Mar–Dim · 7h–13h30 / 16h–19h30", addr: "3 place du Beffroi", image: "commerce-boulangerie", offer: "Le 6ᵉ croissant offert ce week-end", featured: true },
   { e: "🍽️", t: "La Table d'Henri", cat: "Restaurant", tagline: "Cuisine de saison", desc: "Cuisine de saison, click & collect et réservation en ligne. Partenaire de la ville.", hours: "Mar–Sam · 12h–14h / 19h–22h", addr: "14 rue du Beffroi", image: "commerce-resto", offer: "Café offert sur présentation de l'app" },
-  { e: "💐", t: "Fleurs de Néauville", cat: "Fleuriste", tagline: "Bouquets & compositions", desc: "Bouquets, plantes et compositions sur-mesure. Livraison locale en moins de 2h.", hours: "Lun–Sam · 9h–19h", addr: "18 rue des Lilas", image: "commerce-fleuriste", offer: "−10 % sur les plantes d'intérieur" },
+  { e: "💐", t: "Fleurs du Beffroi", cat: "Fleuriste", tagline: "Bouquets & compositions", desc: "Bouquets, plantes et compositions sur-mesure. Livraison locale en moins de 2h.", hours: "Lun–Sam · 9h–19h", addr: "18 rue des Lilas", image: "commerce-fleuriste", offer: "−10 % sur les plantes d'intérieur" },
   { e: "🚲", t: "Cycles & Co", cat: "Vélo", tagline: "Vente & réparation", desc: "Vente, réparation express et location de vélos électriques. Atelier participatif le samedi.", hours: "Mar–Sam · 9h30–18h30", addr: "7 avenue de la Gare", image: "commerce-velo", offer: "Diagnostic vélo gratuit" },
   { e: "📚", t: "Librairie des Tilleuls", cat: "Culture", tagline: "Livres & papeterie", desc: "Librairie indépendante : romans, jeunesse, BD et idées cadeaux. Commandes en 24h.", hours: "Mar–Sam · 10h–19h", addr: "5 allée des Tilleuls" },
   { e: "🧀", t: "La Cave & Fromagerie", cat: "Épicerie fine", tagline: "Fromages & vins locaux", desc: "Affineur et caviste : produits du terroir, paniers garnis et conseils d'accord.", hours: "Mer–Dim · 9h–13h / 15h–19h30", addr: "21 place du Marché", offer: "Dégustation offerte le dimanche" },
@@ -71,9 +74,9 @@ const COMMERCES: Commerce[] = [
 type Actu = { e: string; t: string; d: string; desc: string; image?: string };
 const ACTUALITES: Actu[] = [
   { e: "🥕", t: "Marché de producteurs ce samedi", d: "Place du Marché · 8h-13h", image: "actu-marche", desc: "Une trentaine de producteurs locaux vous attendent : fruits et légumes de saison, fromages, miel, pain et fleurs. Animation musicale dès 10h et atelier cuisine pour les enfants." },
-  { e: "🎒", t: "Inscriptions périscolaires ouvertes", d: "Jusqu'au 15 juillet en ligne", image: "actu-periscolaire", desc: "Les inscriptions à la cantine, à la garderie et aux activités périscolaires pour l'année 2026-2027 sont ouvertes depuis l'espace citoyen. Pensez à joindre le justificatif de domicile et l'attestation d'assurance." },
-  { e: "🏛️", t: "Conseil municipal — séance publique", d: "Lundi 23 juin · 19h", image: "actu-conseil", desc: "La prochaine séance du conseil municipal se tient en mairie, salle du conseil, et est ouverte au public. À l'ordre du jour : budget participatif, rénovation de la médiathèque et plan vélo." },
-  { e: "♻️", t: "Nouveau calendrier de collecte des déchets", d: "À partir du 1ᵉʳ juillet", desc: "La collecte des emballages passe au mardi matin. Les encombrants sont désormais sur rendez-vous via l'application. Des composteurs partagés sont installés dans 4 nouveaux quartiers." },
+  { e: "🎒", t: "Inscriptions périscolaires ouvertes", d: "En ligne, depuis l'espace habitant", image: "actu-periscolaire", desc: "Les inscriptions à la cantine, à la garderie et aux activités périscolaires pour l'année scolaire prochaine sont ouvertes depuis l'espace citoyen. Pensez à joindre le justificatif de domicile et l'attestation d'assurance." },
+  { e: "🏛️", t: "Conseil municipal — séance publique", d: "Prochaine séance · 19 h", image: "actu-conseil", desc: "La prochaine séance du conseil municipal se tient en mairie, salle du conseil, et est ouverte au public. À l'ordre du jour : budget participatif, rénovation de la médiathèque et plan vélo." },
+  { e: "♻️", t: "Nouveau calendrier de collecte des déchets", d: "À partir du mois prochain", desc: "La collecte des emballages passe au mardi matin. Les encombrants sont désormais sur rendez-vous via l'application. Des composteurs partagés sont installés dans 4 nouveaux quartiers." },
 ];
 
 /* ── Configuration des onglets ───────────────────────────────────────────── */
@@ -163,9 +166,11 @@ function LightSteps({ steps }: { steps: LightStep[] }) {
 }
 
 export function CollectiviteApp() {
-  const [tab, setTab] = useState("accueil");
+  const tab = useCommuneStore((s) => s.appTab);
+  const setTab = useCommuneStore((s) => s.setAppTab);
+  const name = useCommuneStore((s) => s.profile.name);
   return (
-    <AppShell vertical="collectivite" tabs={TABS} active={tab} onSelect={setTab}>
+    <AppShell vertical="collectivite" tabs={TABS} active={tab} onSelect={setTab} appName={`${name} & moi`}>
       {tab === "accueil" && <Accueil onGo={setTab} />}
       {tab === "signaler" && <Signaler onTrack={() => setTab("demarches")} />}
       {tab === "demarches" && <Demarches />}
@@ -211,6 +216,10 @@ function CommerceSheet({ shop, onClose }: { shop: Commerce | null; onClose: () =
 
 /* ── Accueil ─────────────────────────────────────────────────────────────── */
 function Accueil({ onGo }: { onGo: (t: string) => void }) {
+  const name = useCommuneStore((s) => s.profile.name);
+  const posts = useDemoStore((s) => s.posts);
+  const now = useNow();
+  const alert = now ? posts.find((p) => p.kind === "alerte" && p.channels.includes("app") && isPostActive(p, now)) : undefined;
   const [anim, setAnim] = useState<Activite | null>(null);
   const [shop, setShop] = useState<Commerce | null>(null);
   const [actu, setActu] = useState<Actu | null>(null);
@@ -227,23 +236,26 @@ function Accueil({ onGo }: { onGo: (t: string) => void }) {
   return (
     <div>
       <div className="relative overflow-hidden px-4 pb-7 pt-3 text-white">
-        <Thumb name="hero" alt="Ville de Néauville" className="absolute inset-0" sizes="440px" priority />
+        <Thumb name="hero" alt="" className="absolute inset-0" sizes="440px" priority />
         <div className="absolute inset-0 bg-gradient-to-b from-indigo-700/85 to-sky-600/80" />
         <div className="relative">
           <p className="text-sm/relaxed text-white/85">Bonjour 👋</p>
-          <h2 className="font-display text-xl font-bold drop-shadow">Bienvenue à Néauville</h2>
+          <h2 className="font-display text-xl font-bold drop-shadow">Bienvenue {aCommune(name)}</h2>
           <p className="mt-0.5 text-sm text-white/80">Votre ville, dans votre poche.</p>
         </div>
       </div>
 
-      <div className="-mt-4 px-4">
-        <div className="flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 p-3 shadow-sm">
-          <Megaphone className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-          <p className="text-xs text-amber-900">
-            <span className="font-semibold">Alerte :</span> travaux rue des Lilas jusqu'au 28/06. Circulation alternée.
-          </p>
+      {alert && (
+        <div className="-mt-4 px-4">
+          <div className="flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 p-3 shadow-sm">
+            <Megaphone className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+            <p className="text-xs text-amber-900">
+              <span className="font-semibold">Alerte :</span> {alert.title}
+              {alert.until ? ` — jusqu'au ${new Date(alert.until).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}` : ""}. {alert.body}
+            </p>
+          </div>
         </div>
-      </div>
+      )}
 
       <AppSection title="Accès rapides">
         <div className="grid grid-cols-5 gap-1.5">
@@ -483,8 +495,9 @@ function WasteFlow({ kind, onBack, onDone }: { kind: WasteKind; onBack: () => vo
     let live = true;
     sleep(900).then(() => {
       if (!live) return;
+      const c = useCommuneStore.getState().profile.center;
       setAddress("Square Voltaire, côté aire de jeux");
-      setPos({ lat: NEAUVILLE_CENTER.lat - 0.0016, lng: NEAUVILLE_CENTER.lng + 0.0011 });
+      setPos({ lat: c.lat - 0.0016, lng: c.lng + 0.0011 });
       setLocated(true);
     });
     return () => { live = false; };
@@ -567,7 +580,7 @@ function WasteFlow({ kind, onBack, onDone }: { kind: WasteKind; onBack: () => vo
           ) : (
             <RealMap
               className="h-40 overflow-hidden rounded-2xl border border-navy-900/10"
-              center={pos ?? NEAUVILLE_CENTER}
+              center={pos ?? undefined}
               zoom={16}
               pin={pos}
               onPick={(p) => {
@@ -973,6 +986,7 @@ function Demarches() {
 function ProcedureSheet({ proc, onClose }: { proc: Procedure | null; onClose: () => void }) {
   const uploadDoc = useDemoStore((s) => s.uploadProcedureDocument);
   const submitComplement = useDemoStore((s) => s.submitProcedureComplement);
+  const communeName = useCommuneStore((s) => s.profile.name);
   const [downloading, setDownloading] = useState<string | null>(null);
 
   if (!proc) return <LightSheet open={false} onClose={onClose} title="">{null}</LightSheet>;
@@ -1093,7 +1107,7 @@ function ProcedureSheet({ proc, onClose }: { proc: Procedure | null; onClose: ()
               {proc.messages.map((m) => (
                 <div key={m.id} className={cn("rounded-xl p-2.5 text-sm", m.from === "administration" ? "bg-surface text-navy-700" : "bg-indigo-50 text-indigo-900")}>
                   <p className="mb-0.5 flex items-center justify-between text-[11px] font-medium text-navy-400">
-                    <span>{m.from === "administration" ? "🏛️ Mairie de Néauville" : "🙋 Vous"}</span>
+                    <span>{m.from === "administration" ? `🏛️ ${mairieDe(communeName)}` : "🙋 Vous"}</span>
                     <RelativeTime iso={m.ts} />
                   </p>
                   {m.body}

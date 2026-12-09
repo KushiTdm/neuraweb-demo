@@ -106,10 +106,10 @@ const GENERAL: AssistantScript = {
 const SCRIPTS: Record<VerticalId, AssistantScript> = {
   collectivite: {
     greeting:
-      "Bonjour 👋 Assistant de **démonstration** — Ville de Néauville. Cette maquette illustre une mairie connectée (signalement, démarche, réservation). Posez-moi vos questions, et pour un vrai projet utilisez « Discuter de votre projet ».",
+      "Bonjour 👋 Assistant de **démonstration** — mairie fictive. Cette maquette montre le site d'une commune, son back-office et, en option, son application (alertes, salle des fêtes, délibérations, signalements). Posez-moi vos questions, et pour un vrai projet utilisez « Discuter de votre projet ».",
     suggestions: ["Comment signaler un problème ?", "Réserver une salle", "Vos tarifs ?", "Qu'est-ce que cette démo ?"],
     rules: [
-      { keywords: ["signal", "voirie", "problème", "probleme", "nid"], answer: "Pour signaler (démo) : onglet « Signaler » de l'app → photo + catégorie + localisation. Votre signalement arrive aussitôt dans la console de la mairie, qui suit son avancement jusqu'à résolution. 📍" },
+      { keywords: ["signal", "voirie", "problème", "probleme", "nid"], answer: "Pour signaler (démo) : rubrique « Signaler » du site ou onglet « Signaler » de l'app → photo + catégorie + localisation. Votre signalement arrive aussitôt dans la console de la mairie, qui suit son avancement jusqu'à résolution. 📍" },
       { keywords: ["réserv", "reserv", "salle", "gymnase", "atelier"], answer: "Dans « Réserver » : salle des fêtes, gymnase, atelier médiathèque… Choisissez un créneau ; la mairie valide et vous êtes notifié·e (démo). 🎉" },
       { keywords: ["démarche", "demarche", "dossier", "urbanisme", "état civil", "etat civil"], answer: "Vos démarches (état civil, urbanisme, inscriptions) sont suivies dans « Mes démarches » avec un statut clair : déposé, en instruction, complément demandé, validé." },
       { keywords: ["horaire", "ouvert", "mairie"], answer: "Mairie ouverte du lundi au vendredi, 8h30–12h et 13h30–17h, samedi matin sur rendez-vous (données de démonstration)." },

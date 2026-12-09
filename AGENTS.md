@@ -10,7 +10,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # NeuraWeb Connected Suite — notes pour agents
 
-Démo **entièrement mockée** (aucun back-end). Voir `README.md` pour l'architecture complète.
+Démo **mockée côté interface** (store Zustand). Seuls le formulaire (`/api/lead`), l'assistant
+de choix (`/api/wizard/*`) et les espaces d'essai (fonction Supabase `portfolio`) passent par un
+serveur. Voir `README.md` pour l'architecture complète et la section « Sécurité ».
 
 - **Source de vérité de l'état** : `lib/store.ts` (Zustand `persist` + `localStorage`, `skipHydration`
   réhydraté par `components/store-hydrator.tsx`). Les scénarios de synchro web ↔ mobile et le
@@ -19,4 +21,7 @@ Démo **entièrement mockée** (aucun back-end). Voir `README.md` pour l'archite
 - **Temps relatif** : toujours via `<RelativeTime>` / `useMounted()` pour éviter les mismatchs
   d'hydratation (le store et `Date.now()` ne sont fiables que côté client).
 - **Thème** : tokens dans `app/globals.css` (`@theme` Tailwind v4). Back-offices sombres, apps claires.
+- **Heure courante** : jamais `Date.now()` pendant le rendu (règle du compilateur React) : `useNow()`.
+- **Assistant** : `lib/catalog.ts` est la liste blanche des API ; aucun prix dans la démo (les
+  montants « à partir de » restent sur neuraweb.fr, le sur-mesure n'en a jamais).
 - **Vérifs** : `npm run typecheck && npm run lint && npm run build` doivent rester verts.

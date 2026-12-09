@@ -4,6 +4,7 @@ import { create } from "zustand";
 import { uid } from "./utils";
 
 export type ToastTone = "info" | "success" | "warn";
+export type ContactSource = "contact" | "assistant" | "wizard";
 export interface Toast {
   id: string;
   message: string;
@@ -16,9 +17,9 @@ interface UIState {
   dismiss: (id: string) => void;
   contactOpen: boolean;
   contactContext?: string;
-  /** Origine de l'ouverture : 'contact' (CTA) ou 'assistant' (escalade chat). */
-  contactSource?: "contact" | "assistant";
-  openContact: (context?: string, source?: "contact" | "assistant") => void;
+  /** Origine de l'ouverture : 'contact' (CTA), 'assistant' (escalade chat) ou 'wizard' (assistant de choix). */
+  contactSource?: ContactSource;
+  openContact: (context?: string, source?: ContactSource) => void;
   closeContact: () => void;
 }
 
@@ -42,6 +43,6 @@ export function toast(message: string, tone: ToastTone = "info") {
 }
 
 /** Ouvre la fenêtre de contact (formulaire de lead réel → /api/lead). */
-export function openContact(context?: string, source: "contact" | "assistant" = "contact") {
+export function openContact(context?: string, source: ContactSource = "contact") {
   useUIStore.getState().openContact(context, source);
 }

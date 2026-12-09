@@ -5,9 +5,9 @@ import { HOME_FAQ } from "@/lib/faq";
 import { DEMO_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Démo d'application web et mobile connectées : hôtel, restaurant, mairie",
+  title: "Démos interactives : mairie, restaurant, hôtel, salon, boutique",
   description:
-    "Testez en direct une démo NeuraWeb : back-office web et application mobile synchronisés en temps réel pour un hôtel, un restaurant ou une mairie. Données fictives.",
+    "Trouvez en 30 secondes la démo NeuraWeb faite pour votre métier : site, espace de gestion et application connectés, réservation, commande. Données fictives.",
   alternates: { canonical: "/" },
   // Seule la page d'accueil est indexée ; les écrans interactifs sont en noindex (en-têtes dans next.config.ts).
   robots: { index: true, follow: true },

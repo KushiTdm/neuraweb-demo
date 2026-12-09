@@ -15,7 +15,7 @@ export const NEURAWEB_LINKS = {
   /** Bouton principal de l'accueil : « Demander un devis ». */
   booking: `${SITE}/fr/booking`,
   /** Bouton secondaire de l'accueil : « Voir les tarifs ». */
-  services: `${SITE}/fr/services`,
+  services: `${SITE}/fr/developpement-web`,
   contact: `${SITE}/fr/contact`,
   blog: `${SITE}/fr/blog`,
   team: `${SITE}/fr/equipe`,
@@ -23,7 +23,8 @@ export const NEURAWEB_LINKS = {
   mobile: `${SITE}/fr/mobile-app-development`,
   automation: `${SITE}/fr/automatisation`,
   ai: `${SITE}/fr/integration-ia`,
-  sectors: `${SITE}/fr/secteurs`,
+  /** Le hub /secteurs a été supprimé (déc. 2026) : section « secteurs » de l'accueil. */
+  sectors: `${SITE}/fr#secteurs`,
   health: `${SITE}/fr/secteurs/sante`,
   restaurants: `${SITE}/fr/secteurs/restaurants-hotels`,
   publicSector: `${SITE}/fr/secteurs/collectivites`,

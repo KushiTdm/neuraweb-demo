@@ -36,6 +36,7 @@ export function AppShell({
   onSelect,
   children,
   hideHeader = false,
+  appName,
 }: {
   vertical: VerticalId;
   tabs: AppTab[];
@@ -43,6 +44,8 @@ export function AppShell({
   onSelect: (key: string) => void;
   children: React.ReactNode;
   hideHeader?: boolean;
+  /** nom affiché dans l'en-tête (sinon celui du secteur) */
+  appName?: string;
 }) {
   const v = VERTICALS[vertical];
   return (
@@ -52,7 +55,7 @@ export function AppShell({
       {!hideHeader && (
         <header className={cn("flex items-center gap-2 bg-gradient-to-r px-4 py-3 text-white", HEADER_GRADIENT[vertical])}>
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold leading-tight">{v.appName}</p>
+            <p className="truncate text-sm font-semibold leading-tight">{appName ?? v.appName}</p>
             <p className="truncate text-[11px] text-white/80">Application mobile · démo</p>
           </div>
           <div className="ml-auto">

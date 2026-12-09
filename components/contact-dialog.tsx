@@ -1,11 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Send, Loader2, MailCheck } from "lucide-react";
 import { ChatIcon } from "@/components/brand/icons";
 import { getAttribution } from "@/components/attribution";
 import { Modal } from "./modal";
 import { useUIStore } from "@/lib/ui-store";
+import { useWizardStore } from "@/lib/wizard-store";
+import { ApiError, prepareChallenge, securePost } from "@/lib/secure-fetch";
 
 /** Secteurs affichés → valeur envoyée à l'API (`demo_leads.sector`). */
 const SECTORS: { label: string; value: string }[] = [
@@ -22,7 +24,7 @@ export function ContactDialog() {
   const source = useUIStore((s) => s.contactSource);
   const close = useUIStore((s) => s.closeContact);
 
-  const [sector, setSector] = useState("collectivite");
+  const [sectorChoice, setSector] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -31,6 +33,16 @@ export function ContactDialog() {
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const wizardSector = useWizardStore((s) => s.sector);
+  // Secteur repris de l'assistant de choix tant que le visiteur n'en a pas choisi un autre
+  const sector =
+    sectorChoice ??
+    (wizardSector === "collectivite" || wizardSector === "restaurant" || wizardSector === "hotel" ? wizardSector : wizardSector ? "general" : "collectivite");
+
+  // À l'ouverture : défi anti-robots préparé en arrière-plan
+  useEffect(() => {
+    if (open) prepareChallenge("lead");
+  }, [open]);
 
   const reset = () => {
     setSent(false);
@@ -50,29 +62,29 @@ export function ContactDialog() {
     }
     setSending(true);
     try {
-      const res = await fetch("/api/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      await securePost(
+        "/api/lead",
+        {
           name,
           email,
           message,
           sector,
           source: source ?? "contact",
           context: [context, getAttribution()].filter(Boolean).join(" · ").slice(0, 300) || undefined,
+          profileRef: useWizardStore.getState().ref ?? undefined,
           company, // honeypot
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setError(data?.error || "L'envoi a échoué. Réessayez ou écrivez à contact@neuraweb.fr.");
-        setSending(false);
-        return;
-      }
+        },
+        "lead",
+      );
       setSending(false);
       setSent(true);
-    } catch {
-      setError("Connexion impossible. Réessayez ou écrivez à contact@neuraweb.fr.");
+    } catch (e) {
+      const code = e instanceof ApiError ? e.code : "";
+      setError(
+        code && code !== "pow" && code !== "forbidden" && code !== "server" && code.length > 12
+          ? code
+          : "L'envoi a échoué. Réessayez ou écrivez à contact@neuraweb.fr.",
+      );
       setSending(false);
     }
   };

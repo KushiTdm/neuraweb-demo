@@ -2,12 +2,18 @@
 
 import { useMemo, useState } from "react";
 import {
+  Megaphone,
+  Landmark,
+  Send,
+  Upload,
+  Globe,
+  Smartphone,
+  MonitorSmartphone,
   LayoutDashboard,
   TriangleAlert,
   CalendarCheck,
   FileText,
   Accessibility,
-  Newspaper,
   MapPin,
   Clock,
   ShieldCheck,
@@ -28,7 +34,6 @@ import {
 import { AdminShell, type AdminModule } from "@/components/admin-shell";
 import { ActivityFeed } from "@/components/activity-feed";
 import { Thumb } from "@/components/asset-image";
-import { DemoLink } from "@/components/demo-link";
 import { Modal } from "@/components/modal";
 import { KpiCard } from "@/components/ui/kpi-card";
 import { Card, CardHeader, Button } from "@/components/ui/primitives";
@@ -36,6 +41,11 @@ import { DataTable, type Column } from "@/components/ui/data-table";
 import { StatusBadge, reportTone, reservationTone, wastePriorityTone, wasteTone } from "@/components/ui/status-badge";
 import { RelativeTime } from "@/components/relative-time";
 import { useDemoStore } from "@/lib/store";
+import { useCommuneStore } from "@/lib/commune-store";
+import { ADMIN_MODULES_BY_SIZE, mairieDe, type AdminModuleKey } from "@/lib/commune";
+import { useMounted, useNow } from "@/lib/use-mounted";
+import { toast } from "@/lib/ui-store";
+import type { ActKind, PostChannel, PostKind } from "@/lib/types";
 import {
   REPORT_STATUS_LABEL,
   RESERVATION_STATUS_LABEL,
@@ -48,17 +58,29 @@ import {
 import { EQUIPMENT_BY_KIND, WASTE_BLACKSPOTS, WASTE_WEEKLY_TREND } from "@/lib/mocks";
 import { RealMap, xyToLatLng, type MapCircle, type MapPoint } from "@/components/real-map";
 import type { Report, ReportStatus, WasteFiliere, WastePriority, WasteReport } from "@/lib/types";
-import { cn, shortDate } from "@/lib/utils";
+import { cn, isPostActive, shortDate } from "@/lib/utils";
 
-const MODULES: AdminModule[] = [
-  { key: "dashboard", label: "Tableau de bord", icon: LayoutDashboard },
-  { key: "proprete", label: "Propreté & déchets", icon: Trash2 },
-  { key: "signalements", label: "Signalements", icon: TriangleAlert },
-  { key: "reservations", label: "Réservations", icon: CalendarCheck },
-  { key: "demarches", label: "Démarches", icon: FileText },
-  { key: "conformite", label: "Conformité", icon: Accessibility },
-  { key: "contenu", label: "Actualités", icon: Newspaper },
-];
+const ALL_MODULES: Record<AdminModuleKey, AdminModule> = {
+  dashboard: { key: "dashboard", label: "Tableau de bord", icon: LayoutDashboard },
+  publier: { key: "publier", label: "Publier", icon: Megaphone },
+  salle: { key: "salle", label: "Salle & réservations", icon: CalendarCheck },
+  conseil: { key: "conseil", label: "Conseil municipal", icon: Landmark },
+  signalements: { key: "signalements", label: "Signalements", icon: TriangleAlert },
+  demarches: { key: "demarches", label: "Démarches", icon: FileText },
+  proprete: { key: "proprete", label: "Propreté & déchets", icon: Trash2 },
+  conformite: { key: "conformite", label: "Conformité", icon: Accessibility },
+};
+
+const MODULE_TITLE: Record<AdminModuleKey, string> = {
+  dashboard: "Tableau de bord",
+  publier: "Publier une actualité ou une alerte",
+  salle: "Salle des fêtes & réservations",
+  conseil: "Conseil municipal : actes publiés",
+  signalements: "Signalements des habitants",
+  demarches: "Démarches en ligne",
+  proprete: "Propreté & déchets",
+  conformite: "Conformité & accessibilité",
+};
 
 /** Équipes / tournées disponibles pour l'assignation des interventions propreté. */
 const WASTE_TEAMS = ["Tournée propreté A", "Tournée propreté B", "Régie propreté"];
@@ -96,120 +118,183 @@ const NEXT_STATUS: Partial<Record<ReportStatus, ReportStatus>> = {
 };
 
 export function CollectiviteAdmin({ standalone = false }: { standalone?: boolean }) {
-  const [module, setModule] = useState("dashboard");
-  const titleMap: Record<string, string> = {
-    dashboard: "Tableau de bord",
-    proprete: "Propreté & déchets",
-    signalements: "Signalements citoyens",
-    reservations: "Réservations municipales",
-    demarches: "Démarches en ligne",
-    conformite: "Conformité & accessibilité",
-    contenu: "Actualités & agenda",
-  };
+  const size = useCommuneStore((s) => s.profile.size);
+  const name = useCommuneStore((s) => s.profile.name);
+  const light = useCommuneStore((s) => s.backofficeLight);
+  const active = useCommuneStore((s) => s.adminModule);
+  const setModule = useCommuneStore((s) => s.setAdminModule);
+  const keys = ADMIN_MODULES_BY_SIZE[size];
+  const current: AdminModuleKey = keys.includes(active) ? active : "dashboard";
 
   return (
     <AdminShell
       vertical="collectivite"
-      modules={MODULES}
-      active={module}
-      onSelect={setModule}
-      title={titleMap[module]}
-      subtitle="Ville de Néauville · console interne"
+      modules={keys.map((k) => ALL_MODULES[k])}
+      active={current}
+      onSelect={(k) => setModule(k as AdminModuleKey)}
+      title={MODULE_TITLE[current]}
+      subtitle={`${mairieDe(name)} · console interne`}
+      orgName={mairieDe(name)}
+      light={light}
       standalone={standalone}
     >
-      {module === "dashboard" && <Dashboard onGo={setModule} />}
-      {module === "proprete" && <Proprete />}
-      {module === "signalements" && <Signalements />}
-      {module === "reservations" && <Reservations />}
-      {module === "demarches" && <Demarches />}
-      {module === "conformite" && <Conformite />}
-      {module === "contenu" && <Contenu />}
+      {current === "dashboard" && <Dashboard onGo={setModule} />}
+      {current === "publier" && <Publier />}
+      {current === "salle" && <Reservations />}
+      {current === "conseil" && <Conseil />}
+      {current === "proprete" && <Proprete />}
+      {current === "signalements" && <Signalements />}
+      {current === "demarches" && <Demarches />}
+      {current === "conformite" && <Conformite />}
     </AdminShell>
   );
 }
 
 /* ── Dashboard ───────────────────────────────────────────────────────────── */
-function Dashboard({ onGo }: { onGo: (m: string) => void }) {
+function Dashboard({ onGo }: { onGo: (m: AdminModuleKey) => void }) {
+  const size = useCommuneStore((s) => s.profile.size);
   const reports = useDemoStore((s) => s.reports);
   const wasteReports = useDemoStore((s) => s.wasteReports);
   const procedures = useDemoStore((s) => s.procedures);
-  const openWaste = wasteReports.filter((w) => w.moderation === "validee" && w.status !== "resolu").length;
+  const posts = useDemoStore((s) => s.posts);
+  const acts = useDemoStore((s) => s.acts);
+  const bookings = useDemoStore((s) => s.roomBookings);
+  const openWaste = size === "ville" ? wasteReports.filter((w) => w.moderation === "validee" && w.status !== "resolu").length : 0;
   const open = reports.filter((r) => r.status !== "resolu").length + openWaste;
+  const hallPending = bookings.filter((b) => b.status === "demande").length;
+  const actsOnline = acts.filter((a) => a.publishedAt).length;
+  const actsDraft = acts.length - actsOnline;
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-        <KpiCard label="Demandes en cours" value={open} delta={8} icon={TriangleAlert} spark={[4, 6, 5, 8, 7, 9, open]} accentClass="text-indigo-300" />
-        <KpiCard label="Délai moyen (jours)" value={2.4} decimals={1} delta={-12} icon={Clock} spark={[3.2, 3, 2.8, 2.6, 2.5, 2.4]} accentClass="text-sky-300" />
-        <KpiCard label="Conformité site" value={92} suffix=" %" delta={3} icon={ShieldCheck} spark={[84, 86, 88, 90, 91, 92]} accentClass="text-lime" />
-        <KpiCard label="Démarches en ligne / sem." value={318} delta={21} icon={Users} spark={[180, 210, 240, 260, 290, 318]} accentClass="text-cyan-300" />
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4" data-tour="bo-kpis">
+        {size === "village" ? (
+          <>
+            <KpiCard label="Publications en ligne" value={posts.length} delta={12} icon={Megaphone} spark={[1, 2, 2, 3, 3, posts.length]} accentClass="text-indigo-300" />
+            <KpiCard label="Demandes de salle" value={hallPending} delta={0} icon={CalendarCheck} spark={[1, 0, 2, 1, 2, hallPending]} accentClass="text-sky-300" />
+            <KpiCard label="Actes en ligne" value={actsOnline} delta={25} icon={Landmark} spark={[1, 2, 2, 3, 4, actsOnline]} accentClass="text-lime" />
+            <KpiCard label="Conformité site" value={92} suffix=" %" delta={3} icon={ShieldCheck} spark={[84, 86, 88, 90, 91, 92]} accentClass="text-cyan-300" />
+          </>
+        ) : (
+          <>
+            <KpiCard label="Demandes en cours" value={open} delta={8} icon={TriangleAlert} spark={[4, 6, 5, 8, 7, 9, open]} accentClass="text-indigo-300" />
+            <KpiCard label="Délai moyen (jours)" value={2.4} decimals={1} delta={-12} icon={Clock} spark={[3.2, 3, 2.8, 2.6, 2.5, 2.4]} accentClass="text-sky-300" />
+            <KpiCard label="Conformité site" value={92} suffix=" %" delta={3} icon={ShieldCheck} spark={[84, 86, 88, 90, 91, 92]} accentClass="text-lime" />
+            {size === "ville" ? (
+              <KpiCard label="Démarches en ligne / sem." value={318} delta={21} icon={Users} spark={[180, 210, 240, 260, 290, 318]} accentClass="text-cyan-300" />
+            ) : (
+              <KpiCard label="Actes en ligne" value={actsOnline} delta={25} icon={Landmark} spark={[1, 2, 2, 3, 4, actsOnline]} accentClass="text-cyan-300" />
+            )}
+          </>
+        )}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      {/* À faire aujourd'hui : ce qui attend la secrétaire de mairie */}
+      <Card>
+        <CardHeader title="À faire aujourd'hui" subtitle="Ce qui attend une réponse de la mairie" icon={<Check className="h-4 w-4" />} />
+        <div className="grid gap-2 p-3 sm:grid-cols-3">
+          <TodoTile label="Demandes de salle" count={hallPending} onClick={() => onGo("salle")} />
+          <TodoTile label="Actes à publier" count={actsDraft} onClick={() => onGo("conseil")} />
+          {size === "village" ? (
+            <TodoTile label="Nouvelle publication" count={null} onClick={() => onGo("publier")} />
+          ) : (
+            <TodoTile label="Signalements nouveaux" count={reports.filter((r) => r.status === "nouveau").length} onClick={() => onGo("signalements")} />
+          )}
+        </div>
+      </Card>
+
+      {size !== "village" && (
         <Card>
           <CardHeader
-            title="Cartographie de la ville"
-            subtitle={`${reports.length + wasteReports.filter((w) => w.moderation === "validee").length} signalements · ${WASTE_BLACKSPOTS.length} points noirs`}
+            title="Carte des signalements"
+            subtitle={`${reports.length + (size === "ville" ? wasteReports.filter((w) => w.moderation === "validee").length : 0)} signalements${size === "ville" ? ` · ${WASTE_BLACKSPOTS.length} points noirs` : ""}`}
             icon={<MapPin className="h-4 w-4" />}
-            action={<button onClick={() => onGo("proprete")} className="text-xs text-sky-300 hover:underline">Module propreté</button>}
+            action={<button onClick={() => onGo(size === "ville" ? "proprete" : "signalements")} className="shrink-0 text-xs text-sky-300 hover:underline">Voir le détail</button>}
           />
           <div className="p-3">
-            <CityMap reports={reports} wasteReports={wasteReports} />
+            <CityMap reports={reports} wasteReports={size === "ville" ? wasteReports : []} showBlackspots={size === "ville"} />
             <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5">
               {Object.entries(CATEGORY_LABEL).map(([k, label]) => (
                 <span key={k} className="flex items-center gap-1.5 text-xs text-white/55">
                   <span className={cn("h-2.5 w-2.5 rounded-full", CATEGORY_COLOR[k])} /> {label}
                 </span>
               ))}
-              {(Object.keys(WASTE_KIND_LABEL) as WasteReport["kind"][]).slice(0, 3).map((k) => (
-                <span key={k} className="flex items-center gap-1.5 text-xs text-white/55">
-                  <span className="h-2.5 w-2.5 rounded-full" style={{ background: WASTE_KIND_HEX[k] }} /> {WASTE_KIND_LABEL[k]}
+              {size === "ville" &&
+                (Object.keys(WASTE_KIND_LABEL) as WasteReport["kind"][]).slice(0, 3).map((k) => (
+                  <span key={k} className="flex items-center gap-1.5 text-xs text-white/55">
+                    <span className="h-2.5 w-2.5 rounded-full" style={{ background: WASTE_KIND_HEX[k] }} /> {WASTE_KIND_LABEL[k]}
+                  </span>
+                ))}
+              {size === "ville" && (
+                <span className="flex items-center gap-1.5 text-xs text-white/55">
+                  <span className="h-2.5 w-2.5 rounded-full border border-coral bg-coral/25" /> Point noir
                 </span>
-              ))}
-              <span className="flex items-center gap-1.5 text-xs text-white/55">
-                <span className="h-2.5 w-2.5 rounded-full border border-coral bg-coral/25" /> Point noir
-              </span>
+              )}
             </div>
           </div>
         </Card>
+      )}
 
+      <div className="grid gap-4 xl:grid-cols-2">
         <ActivityFeed vertical="collectivite" />
+        <Card>
+          <CardHeader title="Dernières demandes" subtitle="Salle, signalements & démarches récents" icon={<FileText className="h-4 w-4" />} />
+          <div className="divide-y divide-white/5">
+            {bookings.slice(0, 2).map((b) => (
+              <div key={b.id} className="flex items-center gap-3 px-4 py-2.5">
+                <CalendarCheck className="h-3.5 w-3.5 shrink-0 text-indigo-300" />
+                <span className="min-w-0 flex-1 truncate text-sm text-white/80">{b.resource} — {b.applicant}</span>
+                <StatusBadge tone={reservationTone[b.status]}>{RESERVATION_STATUS_LABEL[b.status]}</StatusBadge>
+              </div>
+            ))}
+            {size === "ville" &&
+              wasteReports.filter((w) => w.moderation === "validee").slice(0, 2).map((w) => (
+                <div key={w.id} className="flex items-center gap-3 px-4 py-2.5">
+                  <span className="text-sm leading-none">{WASTE_KIND_EMOJI[w.kind]}</span>
+                  <span className="min-w-0 flex-1 truncate text-sm text-white/80">{w.title}</span>
+                  <StatusBadge tone={wasteTone[w.status]}>{WASTE_STATUS_LABEL[w.status]}</StatusBadge>
+                  <RelativeTime iso={w.createdAt} className="hidden w-20 shrink-0 text-right text-[11px] text-white/35 sm:block" />
+                </div>
+              ))}
+            {size !== "village" &&
+              reports.slice(0, 3).map((r) => (
+                <div key={r.id} className="flex items-center gap-3 px-4 py-2.5">
+                  <span className={cn("h-2 w-2 rounded-full", CATEGORY_COLOR[r.category])} />
+                  <span className="min-w-0 flex-1 truncate text-sm text-white/80">{r.title}</span>
+                  <StatusBadge tone={reportTone[r.status]}>{REPORT_STATUS_LABEL[r.status]}</StatusBadge>
+                  <RelativeTime iso={r.createdAt} className="hidden w-20 shrink-0 text-right text-[11px] text-white/35 sm:block" />
+                </div>
+              ))}
+            {size !== "village" &&
+              procedures.slice(0, 2).map((p) => (
+                <div key={p.id} className="flex items-center gap-3 px-4 py-2.5">
+                  <span className="h-2 w-2 rounded-full bg-indigo-400" />
+                  <span className="min-w-0 flex-1 truncate text-sm text-white/80">{p.type} — {p.citizen}</span>
+                  <StatusBadge tone="info">{p.ref}</StatusBadge>
+                </div>
+              ))}
+          </div>
+        </Card>
       </div>
-
-      <Card>
-        <CardHeader title="Dernières demandes" subtitle="Propreté, signalements & démarches récents" icon={<FileText className="h-4 w-4" />} action={<button onClick={() => onGo("proprete")} className="text-xs text-sky-300 hover:underline">Module propreté</button>} />
-        <div className="divide-y divide-white/5">
-          {wasteReports.filter((w) => w.moderation === "validee").slice(0, 2).map((w) => (
-            <div key={w.id} className="flex items-center gap-3 px-4 py-2.5">
-              <span className="text-sm leading-none">{WASTE_KIND_EMOJI[w.kind]}</span>
-              <span className="min-w-0 flex-1 truncate text-sm text-white/80">{w.title}</span>
-              <StatusBadge tone={wasteTone[w.status]}>{WASTE_STATUS_LABEL[w.status]}</StatusBadge>
-              <RelativeTime iso={w.createdAt} className="hidden w-20 shrink-0 text-right text-[11px] text-white/35 sm:block" />
-            </div>
-          ))}
-          {reports.slice(0, 3).map((r) => (
-            <div key={r.id} className="flex items-center gap-3 px-4 py-2.5">
-              <span className={cn("h-2 w-2 rounded-full", CATEGORY_COLOR[r.category])} />
-              <span className="min-w-0 flex-1 truncate text-sm text-white/80">{r.title}</span>
-              <StatusBadge tone={reportTone[r.status]}>{REPORT_STATUS_LABEL[r.status]}</StatusBadge>
-              <RelativeTime iso={r.createdAt} className="hidden w-20 shrink-0 text-right text-[11px] text-white/35 sm:block" />
-            </div>
-          ))}
-          {procedures.slice(0, 2).map((p) => (
-            <div key={p.id} className="flex items-center gap-3 px-4 py-2.5">
-              <span className="h-2 w-2 rounded-full bg-indigo-400" />
-              <span className="min-w-0 flex-1 truncate text-sm text-white/80">{p.type} — {p.citizen}</span>
-              <StatusBadge tone="info">{p.ref}</StatusBadge>
-            </div>
-          ))}
-        </div>
-      </Card>
     </div>
   );
 }
 
+function TodoTile({ label, count, onClick }: { label: string; count: number | null; onClick: () => void }) {
+  return (
+    <button onClick={onClick} className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-left text-sm text-white/80 transition hover:border-sky-400/40 hover:bg-white/8">
+      <span>{label}</span>
+      {count === null ? (
+        <ArrowRight className="h-4 w-4 text-sky-300" />
+      ) : (
+        <span className={cn("rounded-full px-2 py-0.5 text-xs font-semibold", count > 0 ? "bg-coral/20 text-coral" : "bg-white/10 text-white/50")}>{count}</span>
+      )}
+    </button>
+  );
+}
+
 /** Cartographie réelle (OSM) : signalements classiques + propreté + points noirs. */
-function CityMap({ reports, wasteReports, className }: { reports: Report[]; wasteReports: WasteReport[]; className?: string }) {
+function CityMap({ reports, wasteReports, className, showBlackspots = true }: { reports: Report[]; wasteReports: WasteReport[]; className?: string; showBlackspots?: boolean }) {
   const points: MapPoint[] = [
     ...reports.map((r) => ({
       id: r.id,
@@ -228,7 +313,7 @@ function CityMap({ reports, wasteReports, className }: { reports: Report[]; wast
         pulse: w.status === "nouveau",
       })),
   ];
-  const circles: MapCircle[] = WASTE_BLACKSPOTS.map((b) => ({
+  const circles: MapCircle[] = (showBlackspots ? WASTE_BLACKSPOTS : []).map((b) => ({
     id: b.place,
     ...xyToLatLng(b.x, b.y),
     color: "#ff7a59",
@@ -239,7 +324,8 @@ function CityMap({ reports, wasteReports, className }: { reports: Report[]; wast
     <RealMap
       points={points}
       circles={circles}
-      className={className ?? "h-56 overflow-hidden rounded-xl border border-white/10"}
+      fit
+      className={className ?? "h-72 overflow-hidden rounded-xl border border-white/10"}
     />
   );
 }
@@ -955,9 +1041,10 @@ function Demarches() {
 /* ── Conformité (signature NeuraWeb) ────────────────────────────────────── */
 function Conformite() {
   const [modal, setModal] = useState<null | "rgaa" | "rgpd">(null);
+  const name = useCommuneStore((s) => s.profile.name);
   return (
     <div className="space-y-4">
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-3" data-tour="bo-conformite">
         <Card className="p-5 text-center">
           <div className="relative mx-auto h-24 w-24">
             <svg viewBox="0 0 36 36" className="h-24 w-24 -rotate-90">
@@ -972,7 +1059,7 @@ function Conformite() {
         <Card className="p-5">
           <Accessibility className="h-5 w-5 text-indigo-300" />
           <p className="mt-2 text-sm font-semibold text-white">Déclaration d'accessibilité</p>
-          <p className="mt-1 text-xs text-white/50">Schéma pluriannuel 2026-2029 publié. Plan d'action annuel suivi par la DSI.</p>
+          <p className="mt-1 text-xs text-white/50">Schéma pluriannuel 2026-2029 publié. Plan d'action annuel suivi par le secrétariat.</p>
           <button onClick={() => setModal("rgaa")} className="mt-3 inline-block text-xs text-sky-300 hover:underline">Consulter la déclaration →</button>
         </Card>
         <Card className="p-5">
@@ -983,7 +1070,7 @@ function Conformite() {
         </Card>
       </div>
 
-      <Modal open={modal === "rgaa"} onClose={() => setModal(null)} title="Déclaration d'accessibilité (RGAA)" subtitle="Ville de Néauville — extrait" icon={<Accessibility className="h-5 w-5" />}>
+      <Modal open={modal === "rgaa"} onClose={() => setModal(null)} title="Déclaration d'accessibilité (RGAA)" subtitle={`${mairieDe(name)} — extrait`} icon={<Accessibility className="h-5 w-5" />}>
         <div className="space-y-3 text-sm text-white/70">
           <p>Le site et l'application sont en <span className="font-semibold text-white">conformité partielle</span> avec le RGAA 4.1 (taux global : 92 %).</p>
           <div>
@@ -1002,7 +1089,7 @@ function Conformite() {
         </div>
       </Modal>
 
-      <Modal open={modal === "rgpd"} onClose={() => setModal(null)} title="Registre des traitements (RGPD)" subtitle="Ville de Néauville — extrait" icon={<ShieldCheck className="h-5 w-5" />}>
+      <Modal open={modal === "rgpd"} onClose={() => setModal(null)} title="Registre des traitements (RGPD)" subtitle={`${mairieDe(name)} — extrait`} icon={<ShieldCheck className="h-5 w-5" />}>
         <div className="space-y-2 text-sm text-white/70">
           {[
             { t: "Gestion des signalements", b: "Identité, photo, géoloc", d: "3 ans" },
@@ -1032,17 +1119,213 @@ function Conformite() {
   );
 }
 
-function Contenu() {
+/* ── Publier : actualités & alertes (site + application + panneau) ─────── */
+const POST_TEMPLATES: { label: string; kind: PostKind; title: string; body: string; untilDays?: number }[] = [
+  { label: "Coupure d'eau", kind: "alerte", title: "Coupure d'eau demain de 8 h à 12 h", body: "Intervention sur le réseau rue de l'Église et rue du Moulin. Pensez à faire des réserves.", untilDays: 2 },
+  { label: "Travaux", kind: "alerte", title: "Travaux : circulation alternée", body: "Réfection de la chaussée pendant une semaine. Merci de votre patience.", untilDays: 7 },
+  { label: "Mairie fermée", kind: "actu", title: "Fermeture exceptionnelle de la mairie", body: "Le secrétariat sera fermé samedi matin. Pour une urgence d'état civil, appelez la permanence des élus." },
+  { label: "Conseil municipal", kind: "evenement", title: "Conseil municipal — séance publique", body: "Séance ouverte au public, salle du conseil, à 19 h.", untilDays: 10 },
+];
+
+const KIND_LABEL: Record<PostKind, string> = { actu: "Actualité", alerte: "Alerte", evenement: "Événement" };
+const CHANNEL_META: Record<PostChannel, { label: string; icon: typeof Globe }> = {
+  site: { label: "Site", icon: Globe },
+  app: { label: "Application", icon: Smartphone },
+  panneau: { label: "Écran en mairie", icon: MonitorSmartphone },
+};
+
+function Publier() {
+  const posts = useDemoStore((s) => s.posts);
+  const publishPost = useDemoStore((s) => s.publishPost);
+  const endPost = useDemoStore((s) => s.endPost);
+  const setClientView = useCommuneStore((s) => s.setClientView);
+  const setSiteSection = useCommuneStore((s) => s.setSiteSection);
+  const now = useNow();
+  const [kind, setKind] = useState<PostKind>("actu");
+  const [title, setTitle] = useState("");
+  const [body, setBody] = useState("");
+  const [untilDays, setUntilDays] = useState(2);
+  const [channels, setChannels] = useState<PostChannel[]>(["site", "app"]);
+
+  const toggle = (c: PostChannel) => setChannels((cs) => (cs.includes(c) ? cs.filter((x) => x !== c) : [...cs, c]));
+  const submit = () => {
+    if (!title.trim()) return toast("Donnez un titre à la publication", "warn");
+    if (!channels.length) return toast("Choisissez au moins un canal", "warn");
+    publishPost({ kind, title, body, channels, untilDays: kind === "actu" ? undefined : untilDays });
+    toast(kind === "alerte" ? "Alerte publiée ⚠️ — visible sur le site" : "Publication en ligne ✅", "success");
+    setTitle("");
+    setBody("");
+    setClientView("site");
+    setSiteSection("accueil");
+  };
+
   return (
-    <Card className="p-6 text-center">
-      <Newspaper className="mx-auto h-8 w-8 text-indigo-300" />
-      <p className="mt-3 font-semibold text-white">Éditeur d'actualités & agenda</p>
-      <p className="mx-auto mt-1 max-w-md text-sm text-white/50">
-        Rédigez actualités et événements publiés instantanément sur le site et l'app citoyenne. Module maquetté dans la version finale.
-      </p>
-      <DemoLink feature="Éditeur d'actualités" className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-indigo-500/20 px-4 py-2 text-sm font-medium text-indigo-200 ring-1 ring-indigo-400/40">
-        Ouvrir l'éditeur <ArrowRight className="h-4 w-4" />
-      </DemoLink>
-    </Card>
+    <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
+      <Card>
+        <CardHeader title="Nouvelle publication" subtitle="Rédigée une fois, publiée partout" icon={<Megaphone className="h-4 w-4" />} />
+        <div className="space-y-3 p-4" data-tour="bo-publier">
+          <div className="flex flex-wrap gap-1.5">
+            {POST_TEMPLATES.map((t) => (
+              <button
+                key={t.label}
+                onClick={() => {
+                  setKind(t.kind);
+                  setTitle(t.title);
+                  setBody(t.body);
+                  if (t.untilDays) setUntilDays(t.untilDays);
+                }}
+                className="rounded-full border border-white/12 bg-white/5 px-2.5 py-1 text-[11px] text-white/70 transition hover:border-sky-400/40 hover:text-white"
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+          <div className="flex rounded-xl border border-white/10 bg-white/5 p-1 text-xs">
+            {(Object.keys(KIND_LABEL) as PostKind[]).map((k) => (
+              <button key={k} onClick={() => setKind(k)} aria-pressed={kind === k} className={cn("flex-1 rounded-lg px-2 py-1.5 font-medium transition", kind === k ? (k === "alerte" ? "bg-coral text-white" : "bg-navy-100 text-navy-950") : "text-white/60 hover:text-white")}>
+                {KIND_LABEL[k]}
+              </button>
+            ))}
+          </div>
+          <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} placeholder="Titre" className="h-10 w-full rounded-xl border border-white/12 bg-white/5 px-3 text-sm text-white placeholder:text-white/35 focus:border-sky-400/50 focus:outline-none" />
+          <textarea value={body} onChange={(e) => setBody(e.target.value)} maxLength={600} rows={3} placeholder="Texte (quelques lignes suffisent)" className="w-full resize-none rounded-xl border border-white/12 bg-white/5 px-3 py-2 text-sm text-white placeholder:text-white/35 focus:border-sky-400/50 focus:outline-none" />
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="mr-1 text-xs text-white/50">Publier sur :</span>
+            {(Object.keys(CHANNEL_META) as PostChannel[]).map((c) => {
+              const M = CHANNEL_META[c];
+              const on = channels.includes(c);
+              return (
+                <button key={c} onClick={() => toggle(c)} aria-pressed={on} className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs transition", on ? "bg-sky-400/20 text-sky-200 ring-1 ring-sky-400/40" : "bg-white/5 text-white/50")}>
+                  <M.icon className="h-3.5 w-3.5" /> {M.label}
+                </button>
+              );
+            })}
+          </div>
+          {kind !== "actu" && (
+            <label className="flex items-center gap-2 text-xs text-white/60">
+              Affichée pendant
+              <select value={untilDays} onChange={(e) => setUntilDays(Number(e.target.value))} className="h-8 rounded-lg border border-white/12 bg-navy-900 px-2 text-xs text-white">
+                {[1, 2, 3, 7, 10, 14].map((d) => (
+                  <option key={d} value={d}>{d} jour{d > 1 ? "s" : ""}</option>
+                ))}
+              </select>
+            </label>
+          )}
+          <Button onClick={submit} className="w-full">
+            <Send className="h-4 w-4" /> Publier maintenant
+          </Button>
+          <p className="text-[11px] text-white/40">Aucune compétence technique : un titre, deux lignes, un clic. Le site, l&apos;application et l&apos;écran en mairie se mettent à jour ensemble.</p>
+        </div>
+      </Card>
+
+      <Card className="overflow-hidden">
+        <CardHeader title="En ligne" subtitle="Publications et alertes" icon={<Globe className="h-4 w-4" />} />
+        <div className="divide-y divide-white/5">
+          {posts.map((p) => {
+            const ended = now > 0 && !isPostActive(p, now);
+            return (
+              <div key={p.id} className={cn("flex items-start gap-3 px-4 py-3", ended && "opacity-45")}>
+                <div className="min-w-0 flex-1">
+                  <p className="flex flex-wrap items-center gap-1.5 text-[11px] text-white/45">
+                    <span className={cn("rounded-full px-1.5 py-px font-semibold", p.kind === "alerte" ? "bg-coral/20 text-coral" : "bg-white/10 text-white/70")}>{KIND_LABEL[p.kind]}</span>
+                    {p.channels.map((c) => {
+                      const M = CHANNEL_META[c];
+                      return <M.icon key={c} className="h-3 w-3" aria-label={M.label} />;
+                    })}
+                    <RelativeTime iso={p.publishedAt} />
+                    {ended && <span>· terminée</span>}
+                  </p>
+                  <p className="mt-0.5 truncate text-sm font-medium text-white">{p.title}</p>
+                </div>
+                {!ended && p.until && (
+                  <Button size="sm" variant="soft" onClick={() => endPost(p.id)}>Fin d&apos;affichage</Button>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </Card>
+    </div>
+  );
+}
+
+/* ── Conseil municipal : dépôt et mise en ligne des actes ───────────────── */
+const ACT_KIND_LABEL: Record<ActKind, string> = {
+  deliberation: "Délibération",
+  arrete: "Arrêté",
+  proces_verbal: "Procès-verbal",
+  liste_deliberations: "Liste des délibérations",
+};
+
+function Conseil() {
+  const acts = useDemoStore((s) => s.acts);
+  const addAct = useDemoStore((s) => s.addAct);
+  const publishAct = useDemoStore((s) => s.publishAct);
+  const setClientView = useCommuneStore((s) => s.setClientView);
+  const setSiteSection = useCommuneStore((s) => s.setSiteSection);
+  const mounted = useMounted();
+  const [kind, setKind] = useState<ActKind>("deliberation");
+  const [title, setTitle] = useState("");
+  const [file, setFile] = useState(false);
+
+  const sorted = [...acts].sort((a, b) => (b.actDate > a.actDate ? 1 : -1));
+  const deposit = () => {
+    if (!title.trim()) return toast("Indiquez l'objet de l'acte", "warn");
+    if (!file) return toast("Joignez le PDF signé", "warn");
+    addAct({ kind, title, pages: 2 });
+    toast("Acte déposé — prêt à publier", "success");
+    setTitle("");
+    setFile(false);
+  };
+
+  return (
+    <div className="grid gap-4 xl:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)]">
+      <Card>
+        <CardHeader title="Déposer un acte" subtitle="PDF signé, puis mise en ligne en un clic" icon={<Upload className="h-4 w-4" />} />
+        <div className="space-y-3 p-4">
+          <select value={kind} onChange={(e) => setKind(e.target.value as ActKind)} className="h-10 w-full rounded-xl border border-white/12 bg-navy-900 px-3 text-sm text-white">
+            {(Object.keys(ACT_KIND_LABEL) as ActKind[]).map((k) => (
+              <option key={k} value={k}>{ACT_KIND_LABEL[k]}</option>
+            ))}
+          </select>
+          <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={140} placeholder="Objet (ex. Tarifs de la cantine)" className="h-10 w-full rounded-xl border border-white/12 bg-white/5 px-3 text-sm text-white placeholder:text-white/35 focus:border-sky-400/50 focus:outline-none" />
+          <button onClick={() => setFile(true)} className={cn("flex w-full items-center gap-2 rounded-xl border border-dashed px-3 py-2.5 text-xs", file ? "border-lime/50 bg-lime/10 text-lime" : "border-white/20 text-white/60 hover:bg-white/5")}>
+            {file ? <Check className="h-4 w-4" /> : <Upload className="h-4 w-4" />} {file ? "deliberation-signee.pdf (démo)" : "Choisir le PDF signé"}
+          </button>
+          <Button onClick={deposit} className="w-full">Déposer</Button>
+          <p className="text-[11px] text-white/40">La date de mise en ligne est enregistrée et affichée à côté de chaque acte sur le site.</p>
+        </div>
+      </Card>
+
+      <Card className="overflow-hidden">
+        <CardHeader
+          title="Actes"
+          subtitle={`${acts.filter((a) => a.publishedAt).length} en ligne · ${acts.filter((a) => !a.publishedAt).length} à publier`}
+          icon={<Landmark className="h-4 w-4" />}
+          action={
+            <button onClick={() => { setClientView("site"); setSiteSection("mairie"); }} className="shrink-0 text-xs text-sky-300 hover:underline">
+              Voir sur le site
+            </button>
+          }
+        />
+        <div className="divide-y divide-white/5" data-tour="bo-conseil">
+          {sorted.map((a) => (
+            <div key={a.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] text-white/45">{ACT_KIND_LABEL[a.kind]} · {a.ref}</p>
+                <p className="truncate text-sm font-medium text-white">{a.title}</p>
+              </div>
+              {a.publishedAt ? (
+                <StatusBadge tone="success" dot>{mounted ? `En ligne · ${shortDate(a.publishedAt)}` : "En ligne"}</StatusBadge>
+              ) : (
+                <Button size="sm" onClick={() => publishAct(a.id)}>
+                  <Upload className="h-3.5 w-3.5" /> Publier
+                </Button>
+              )}
+            </div>
+          ))}
+        </div>
+      </Card>
+    </div>
   );
 }

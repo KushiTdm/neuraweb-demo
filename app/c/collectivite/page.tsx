@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { HubShell } from "@/components/hub-shell";
-import { CollectiviteAdmin } from "@/components/verticals/collectivite/admin";
-import { CollectiviteApp } from "@/components/verticals/collectivite/app";
+import { CollectiviteHub } from "@/components/verticals/collectivite/hub";
 
 export const metadata: Metadata = {
-  title: "Collectivité — Ville de Néauville",
-  description: "Back-office mairie + application citoyenne connectés en temps réel. Démo NeuraWeb.",
+  title: "Collectivité — site de mairie, back-office et application",
+  description:
+    "Démo NeuraWeb : site de la mairie, back-office du secrétariat et application citoyenne reliés en temps réel, adaptés à la taille de la commune.",
 };
 
-export default function CollectiviteHub() {
-  return <HubShell vertical="collectivite" admin={<CollectiviteAdmin />} client={<CollectiviteApp />} />;
+export default function Page() {
+  return <CollectiviteHub />;
 }

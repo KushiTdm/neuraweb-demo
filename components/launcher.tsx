@@ -12,6 +12,7 @@ import { VERTICAL_LIST } from "@/lib/verticals";
 import { HOME_FAQ } from "@/lib/faq";
 import type { VerticalId } from "@/lib/types";
 import { NEURAWEB_URL, NEURAWEB_LINKS } from "@/lib/site";
+import { DemoCatalogue, DemoWizard } from "@/components/wizard/demo-wizard";
 
 const CARD_ART: Record<VerticalId, string> = {
   collectivite: "/assets/demo-collectivite.webp",
@@ -35,7 +36,7 @@ const CAPABILITIES = [
 ];
 
 const STEPS = [
-  { n: "01", title: "Choisissez un métier", text: "Collectivité, restaurant ou hôtel — chacun a son écosystème dédié." },
+  { n: "01", title: "Dites-nous qui vous êtes", text: "Mairie, restaurant, hôtel, salon, cabinet, boutique : l'assistant vous montre les démos utiles." },
   { n: "02", title: "Agissez côté client", text: "Signalez, commandez, réservez depuis l'app citoyenne ou le site web." },
   { n: "03", title: "Observez le back-office", text: "L'action remonte instantanément. L'établissement valide → le client est notifié." },
 ];
@@ -74,7 +75,7 @@ export function Launcher() {
           <div className="text-center lg:text-left">
             <motion.div initial="hidden" animate="show" variants={fade} custom={0}>
               <Eyebrow>
-                <Sparkles className="h-3.5 w-3.5" /> Démo interactive — web + mobile connectés
+                <Sparkles className="h-3.5 w-3.5" /> Démos interactives : site, gestion et appli connectés
               </Eyebrow>
             </motion.div>
             <motion.h1
@@ -84,9 +85,9 @@ export function Launcher() {
               custom={1}
               className="mt-5 font-impact text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-6xl"
             >
-              Une démo, trois métiers,
+              Voyez ce que votre site peut faire,
               <br />
-              <span className="text-gradient">un même savoir-faire connecté.</span>
+              <span className="text-gradient">avant même d&apos;en parler.</span>
             </motion.h1>
             <motion.p
               initial="hidden"
@@ -95,8 +96,8 @@ export function Launcher() {
               custom={2}
               className="mx-auto mt-5 max-w-xl text-base text-white/70 sm:text-lg lg:mx-0"
             >
-              NeuraWeb conçoit des écosystèmes sur-mesure où le back-office et l'expérience client — application mobile ou
-              site web — parlent en temps réel. Choisissez un secteur et voyez la connexion en direct.
+              Collectivité, restaurant, hôtel, salon, cabinet de santé ou boutique : dites-nous qui vous êtes et ce que vous
+              cherchez, nous vous montrons les démos qui vous correspondent. Site, espace de gestion et application parlent en temps réel.
             </motion.p>
             <motion.div
               initial="hidden"
@@ -106,17 +107,17 @@ export function Launcher() {
               className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
             >
               <Link
-                href="#secteurs"
+                href="#guide"
                 className="inline-flex min-h-11 items-center gap-2 rounded-full bg-navy-100 px-7 py-3 text-sm font-semibold text-navy-950 shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-white"
               >
-                Explorer la démo
+                Trouver ma démo
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <a
-                href={NEURAWEB_LINKS.booking}
+                href="#secteurs"
                 className="inline-flex min-h-11 items-center gap-2 rounded-full border border-navy-100/30 px-7 py-3 text-sm font-semibold text-navy-100 transition hover:border-navy-100/60 hover:bg-white/10"
               >
-                Demander un devis
+                Voir toutes les démos
               </a>
             </motion.div>
           </div>
@@ -138,10 +139,13 @@ export function Launcher() {
           </motion.div>
         </section>
 
+        {/* assistant de choix */}
+        <DemoWizard />
+
         {/* secteurs */}
         <section id="secteurs" aria-labelledby="secteurs-titre" className="relative z-10 mx-auto max-w-6xl scroll-mt-20 px-5 pb-8">
           <h2 id="secteurs-titre" className="mb-6 text-center font-display text-2xl font-bold text-white sm:text-3xl">
-            Trois secteurs à explorer
+            Démos connectées : site, gestion et application
           </h2>
           <div className="grid gap-5 md:grid-cols-3">
             {VERTICAL_LIST.map((v, i) => (
@@ -195,6 +199,9 @@ export function Launcher() {
             ))}
           </div>
         </section>
+
+        {/* sites de démonstration (portfolio) */}
+        <DemoCatalogue />
 
         {/* capacités */}
         <section className="relative z-10 mx-auto max-w-6xl px-5 py-12">

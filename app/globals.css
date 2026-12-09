@@ -231,3 +231,47 @@ h2, h3, h4, h5, h6 {
     display: none !important;
   }
 }
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Back-office en mode clair (.bo-light) — même code, couleurs inversées.
+   Tailwind v4 lit les couleurs dans des variables CSS : on les redéfinit
+   dans le conteneur (blanc → encre, fonds marine → papier, accents clairs →
+   accents foncés lisibles sur fond blanc, contraste AA).
+   ────────────────────────────────────────────────────────────────────────── */
+.bo-light {
+  --color-white: #1d1a48;
+  --color-navy-950: #f7f7f2;
+  --color-navy-900: #ffffff;
+  --color-navy-100: #191265;
+  --color-sky-200: #2c2670;
+  --color-sky-300: #3b3579;
+  --color-sky-400: #4b4682;
+  --color-sky-500: #3b3579;
+  --color-cyan-300: #33437f;
+  --color-indigo-200: #2c2679;
+  --color-indigo-300: #3c3498;
+  --color-indigo-400: #4b43ad;
+  --color-lime: #3b7a12;
+  --color-coral: #d4532b;
+  --color-coral-soft: #b5431f;
+  --color-amber-200: #8a4b06;
+  --color-amber-300: #9a5507;
+  --color-red-300: #b42318;
+  background-color: #f3f3ee;
+  color: var(--color-white);
+}
+.bo-light.glass,
+.bo-light .glass {
+  background: #ffffff;
+  border-color: rgb(25 18 101 / 0.12);
+  backdrop-filter: none;
+}
+.bo-light.bg-grid {
+  background-image:
+    linear-gradient(rgb(25 18 101 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(25 18 101 / 0.04) 1px, transparent 1px);
+}
+.bo-light select,
+.bo-light option {
+  color-scheme: light;
+}

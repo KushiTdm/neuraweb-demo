@@ -5,9 +5,13 @@ import { persist, createJSONStorage } from "zustand/middleware";
 import { isoFromNow, uid } from "./utils";
 import { EQUIPMENT_BY_KIND, makeSeed, procedureDocuments, procedureRef, type DemoSeed } from "./mocks";
 import { SERVICE_KIND_LABEL } from "./verticals";
+import { useCommuneStore } from "./commune-store";
 import type {
+  ActKind,
   Audience,
   AppNotification,
+  PostChannel,
+  PostKind,
   OrderItem,
   OrderStatus,
   ProcedureStatus,
@@ -26,9 +30,13 @@ import type {
 } from "./types";
 import { ORDER_STATUS_LABEL, WASTE_KIND_LABEL, WASTE_PRIORITY_LABEL, WASTE_STATUS_LABEL } from "./verticals";
 
+/** Scénarios joués par le « Mode présentation » de la démo Collectivité. */
+export type CollectiviteScenario = "alerte" | "salle" | "conseil" | "signalement";
+
 interface PresentationState {
   running: boolean;
   vertical: VerticalId | null;
+  scenario?: string | null;
   step: number;
   total: number;
   caption: string;
@@ -52,6 +60,12 @@ interface DemoState extends DemoSeed {
   closeWasteReport: (id: string) => void;
   redirectWasteFiliere: (id: string, filiere: WasteFiliere) => void;
   moderateWasteReport: (id: string, decision: Exclude<WasteModeration, "en_attente">) => void;
+
+  /* Collectivité — publications & actes */
+  publishPost: (input: { kind: PostKind; title: string; body: string; untilDays?: number; channels: PostChannel[]; author?: string }) => string;
+  endPost: (id: string) => void;
+  addAct: (input: { kind: ActKind; title: string; pages?: number }) => string;
+  publishAct: (id: string) => void;
 
   /* Collectivité */
   createReport: (input: { title: string; category: ReportCategory; address: string; citizen?: string }) => string;
@@ -89,9 +103,12 @@ interface DemoState extends DemoSeed {
   resetDemo: () => void;
 
   /* Présentation */
-  startPresentation: (vertical: VerticalId) => void;
+  startPresentation: (vertical: VerticalId, scenario?: string) => void;
   stopPresentation: () => void;
 }
+
+/** Durée de vie d'un jeu de données de démonstration dans le navigateur. */
+const STALE_AFTER_MS = 12 * 60 * 60 * 1000;
 
 /** Clé localStorage du store persisté — utilisée aussi pour la synchro entre onglets. */
 export const STORE_STORAGE_KEY = "neuraweb-connected-suite";
@@ -107,7 +124,7 @@ export const useDemoStore = create<DemoState>()(
     (set, get) => ({
       ...makeSeed(),
       _hydrated: false,
-      presentation: { running: false, vertical: null, step: 0, total: 0, caption: "" },
+      presentation: { running: false, vertical: null, scenario: null, step: 0, total: 0, caption: "" },
 
       _emit: (n) =>
         set((s) => ({
@@ -124,6 +141,67 @@ export const useDemoStore = create<DemoState>()(
             ...s.activity,
           ].slice(0, 60),
         })),
+
+      /* ── Collectivité : publications (site + app) & actes ───────────── */
+      publishPost: (input) => {
+        const id = uid("post");
+        const now = new Date().toISOString();
+        const post = {
+          id,
+          kind: input.kind,
+          title: input.title.trim().slice(0, 120) || "Information de la mairie",
+          body: input.body.trim().slice(0, 600),
+          publishedAt: now,
+          until: input.untilDays ? isoFromNow(input.untilDays * 1440) : undefined,
+          channels: input.channels.length ? input.channels : (["site"] as PostChannel[]),
+          author: input.author ?? "Secrétariat de mairie",
+        };
+        set((s) => ({ posts: [post, ...s.posts].slice(0, 30) }));
+        const { _emit, _log } = get();
+        const where = post.channels.map((c) => (c === "site" ? "site" : c === "app" ? "application" : "panneau")).join(" + ");
+        _log("collectivite", "admin", `${post.kind === "alerte" ? "Alerte" : "Actualité"} publiée « ${post.title} » (${where})`);
+        if (post.channels.includes("app")) {
+          _emit({
+            vertical: "collectivite",
+            audience: "app",
+            title: post.kind === "alerte" ? `⚠️ ${post.title}` : post.title,
+            body: post.body.slice(0, 140),
+            tone: post.kind === "alerte" ? "warn" : "info",
+          });
+        }
+        return id;
+      },
+      endPost: (id) => {
+        const p = get().posts.find((x) => x.id === id);
+        if (!p) return;
+        set((s) => ({ posts: s.posts.map((x) => (x.id === id ? { ...x, ended: true, until: new Date(Date.now() - 1000).toISOString() } : x)) }));
+        get()._log("collectivite", "admin", `Fin d'affichage « ${p.title} »`);
+      },
+      addAct: (input) => {
+        const id = uid("act");
+        const year = new Date().getFullYear();
+        const prefix = input.kind === "arrete" ? "ARR" : input.kind === "proces_verbal" ? "PV" : input.kind === "liste_deliberations" ? "LST" : "DEL";
+        const act = {
+          id,
+          ref: `${prefix}-${year}-${String(100 + Math.floor(Math.random() * 800))}`,
+          kind: input.kind,
+          title: input.title.trim().slice(0, 140) || "Acte de la commune",
+          actDate: new Date().toISOString(),
+          pages: input.pages ?? 1,
+        };
+        set((s) => ({ acts: [act, ...s.acts].slice(0, 40) }));
+        get()._log("collectivite", "admin", `Acte déposé ${act.ref} — en attente de publication`);
+        return id;
+      },
+      publishAct: (id) => {
+        const a = get().acts.find((x) => x.id === id);
+        if (!a || a.publishedAt) return;
+        const now = new Date().toISOString();
+        set((s) => ({ acts: s.acts.map((x) => (x.id === id ? { ...x, publishedAt: now } : x)) }));
+        const { _emit, _log } = get();
+        _log("collectivite", "admin", `${a.ref} publié sur le site (date de mise en ligne conservée)`);
+        _emit({ vertical: "collectivite", audience: "admin", title: "Acte publié", body: `${a.ref} — ${a.title}`, tone: "success" });
+      },
 
       /* ── Collectivité : propreté & déchets ───────────────────────────── */
       createWasteReport: (input) => {
@@ -554,14 +632,50 @@ export const useDemoStore = create<DemoState>()(
       },
 
       /* ── Présentation mains-libres ───────────────────────────────────── */
-      startPresentation: (vertical) => {
+      startPresentation: (vertical, scenario) => {
         clearPresentationTimers();
         const { _emit, _log } = get();
         type Step = { caption: string; run: () => void };
         let steps: Step[] = [];
+        const nav = useCommuneStore.getState();
 
-        if (vertical === "collectivite") {
+        if (vertical === "collectivite" && scenario === "alerte") {
           let id = "";
+          steps = [
+            { caption: "🖥️ La secrétaire de mairie ouvre « Publier » depuis son poste ou son téléphone…", run: () => { nav.setAdminModule("publier"); nav.setClientView("site"); nav.setSiteSection("accueil"); } },
+            { caption: "⚠️ Elle publie une alerte « Coupure d'eau demain matin » en 30 secondes", run: () => { id = get().publishPost({ kind: "alerte", title: "Coupure d'eau demain de 8 h à 12 h", body: "Intervention sur le réseau rue de l'Église et rue du Moulin. Pensez à faire des réserves.", untilDays: 2, channels: ["site", "app", "panneau"] }); } },
+            { caption: "🌐 Le bandeau d'alerte apparaît aussitôt en haut du site de la mairie", run: () => { nav.setClientView("site"); nav.setSiteSection("accueil"); } },
+            { caption: "📱 Les habitants qui ont l'application reçoivent la notification", run: () => { nav.setClientView("app"); nav.setAppTab("accueil"); } },
+            { caption: "✅ Fin de l'alerte en un clic : elle disparaît du site, l'historique reste", run: () => { get().endPost(id); nav.setClientView("site"); } },
+          ];
+        } else if (vertical === "collectivite" && scenario === "salle") {
+          let id = "";
+          steps = [
+            { caption: "🌐 Un habitant consulte le calendrier de la salle des fêtes sur le site", run: () => { nav.setClientView("site"); nav.setSiteSection("salle"); } },
+            { caption: "📝 Il demande la salle pour un anniversaire (40 personnes)", run: () => { get().createRoomBooking({ resource: "Salle des fêtes", date: isoFromNow(10 * 1440), slot: "18:00 – 23:00", applicant: "Famille Martin", people: 40 }); id = get().roomBookings[0]?.id ?? ""; nav.setAdminModule("salle"); } },
+            { caption: "🖥️ La demande arrive dans le back-office : la secrétaire la valide", run: () => { if (id) get().setRoomBookingStatus(id, "validee"); } },
+            { caption: "📅 Le calendrier public se met à jour : la date apparaît « réservée »", run: () => { nav.setSiteSection("salle"); } },
+          ];
+        } else if (vertical === "collectivite" && scenario === "conseil") {
+          let id = "";
+          steps = [
+            { caption: "🏛️ Après le conseil municipal, la secrétaire dépose la délibération (PDF)", run: () => { nav.setAdminModule("conseil"); id = get().addAct({ kind: "deliberation", title: "Travaux de rénovation de l'école", pages: 3 }); } },
+            { caption: "📤 Un clic sur « Publier » : l'acte est mis en ligne, avec sa date", run: () => get().publishAct(id) },
+            { caption: "🌐 Il apparaît dans « Vie municipale » sur le site, consultable par tous", run: () => { nav.setClientView("site"); nav.setSiteSection("mairie"); } },
+          ];
+        } else if (vertical === "collectivite" && nav.profile.size !== "ville") {
+          // Bourg / village : signalement simple (pas de module propreté dédié)
+          let id = "";
+          steps = [
+            { caption: "📱 Un habitant signale un nid-de-poule avec photo, depuis le site ou l'application", run: () => { nav.setClientView("site"); nav.setSiteSection("signaler"); id = get().createReport({ title: "Nid-de-poule devant l'école", category: "voirie", address: "Rue de l'École" }); nav.setAdminModule("signalements"); } },
+            { caption: "🖥️ La mairie le reçoit et l'assigne aux services techniques", run: () => get().assignReport(id, "Services techniques") },
+            { caption: "🔧 Intervention en cours : l'habitant suit l'avancement", run: () => get().setReportStatus(id, "en_cours") },
+            { caption: "✅ Réparé : l'habitant est prévenu, sans appeler la mairie", run: () => get().setReportStatus(id, "resolu") },
+          ];
+        } else if (vertical === "collectivite") {
+          let id = "";
+          nav.setAdminModule("proprete");
+          nav.setClientView("app");
           steps = [
             { caption: "📱 Un citoyen photographie un dépôt sauvage et le signale en 3 étapes…", run: () => { id = get().createWasteReport({ kind: "depot_sauvage", title: "Dépôt sauvage signalé en direct", address: "Rue de la Démo", anonymous: true }); } },
             { caption: "👀 Un agent examine la photo et qualifie la priorité (l'humain décide)", run: () => get().qualifyWasteReport(id, "moyenne") },
@@ -585,13 +699,13 @@ export const useDemoStore = create<DemoState>()(
           ];
         }
 
-        set({ presentation: { running: true, vertical, step: 0, total: steps.length, caption: "Préparation du scénario…" } });
+        set({ presentation: { running: true, vertical, scenario: scenario ?? null, step: 0, total: steps.length, caption: "Préparation du scénario…" } });
 
         steps.forEach((stp, i) => {
           presentationTimers.push(
             setTimeout(() => {
               stp.run();
-              set({ presentation: { running: true, vertical, step: i + 1, total: steps.length, caption: stp.caption } });
+              set({ presentation: { running: true, vertical, scenario: scenario ?? null, step: i + 1, total: steps.length, caption: stp.caption } });
               if (i === steps.length - 1) {
                 presentationTimers.push(
                   setTimeout(() => {
@@ -599,7 +713,7 @@ export const useDemoStore = create<DemoState>()(
                   }, 2400),
                 );
               }
-            }, 600 + i * 2600),
+            }, 600 + i * 3200),
           );
         });
         void _emit;
@@ -612,13 +726,25 @@ export const useDemoStore = create<DemoState>()(
     }),
     {
       name: STORE_STORAGE_KEY,
-      // v3 : module « Propreté & déchets » (wasteReports).
+      // v4 : publications & actes de la mairie, horodatage du jeu de données.
       // On repart d'un seed frais pour les états persistés antérieurs (démo, donnée non critique).
-      version: 3,
+      version: 4,
       migrate: () => makeSeed() as unknown as DemoState,
       storage: createJSONStorage(() => localStorage),
       skipHydration: true,
+      // Un jeu de données de plus de 12 h repart à neuf : un prospect qui revient
+      // ne voit jamais « il y a 132 jours » ni des dates passées.
+      merge: (persisted, current) => {
+        const p = persisted as Partial<DemoState> | undefined;
+        if (!p || typeof p.seededAt !== "number" || Date.now() - p.seededAt > STALE_AFTER_MS) {
+          return { ...current, ...makeSeed() };
+        }
+        return { ...current, ...p };
+      },
       partialize: (s) => ({
+        seededAt: s.seededAt,
+        posts: s.posts,
+        acts: s.acts,
         reports: s.reports,
         wasteReports: s.wasteReports,
         roomBookings: s.roomBookings,

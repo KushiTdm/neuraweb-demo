@@ -43,9 +43,9 @@ export const VERTICALS: Record<VerticalId, VerticalConfig> = {
   collectivite: {
     id: "collectivite",
     slug: "c/collectivite",
-    name: "Ville de Néauville",
+    name: "Mairie de Néauville",
     sector: "Collectivité",
-    tagline: "Back-office mairie + application citoyenne connectés",
+    tagline: "Site de la mairie, back-office et application reliés",
     emoji: "🏛️",
     accent: "indigo",
     styles: {
@@ -59,7 +59,7 @@ export const VERTICALS: Record<VerticalId, VerticalConfig> = {
     },
     appName: "Néauville & moi",
     adminName: "Console mairie",
-    features: ["Propreté & déchets", "Signalements citoyens", "Réservations municipales", "Démarches en ligne"],
+    features: ["Site de la mairie", "Alertes & actualités", "Salle des fêtes", "Délibérations en ligne", "Signalements"],
     clientSurface: "phone",
     clientLabel: "Application citoyenne",
   },
