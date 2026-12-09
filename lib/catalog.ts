@@ -97,6 +97,8 @@ export interface DemoDef {
   shows: NeedId[];
   /** démo branchée sur le back-end portfolio : on peut créer une copie personnelle temporaire */
   template?: string;
+  /** autres secteurs pour lesquels cette démo reste un exemple parlant (sinon : son secteur seulement) */
+  alsoFor?: SectorId[];
 }
 
 export const DEMOS: DemoDef[] = [
@@ -124,6 +126,7 @@ export const DEMOS: DemoDef[] = [
     id: "hotel",
     name: "Hôtel Lumen",
     sectors: ["hotel"],
+    alsoFor: ["tourisme"],
     kind: "suite",
     url: "/h/hotel",
     image: "/assets/demo-hotel.webp",
@@ -134,6 +137,7 @@ export const DEMOS: DemoDef[] = [
     id: "maison-eclat",
     name: "Maison Éclat",
     sectors: ["hotel"],
+    alsoFor: ["tourisme"],
     kind: "site",
     url: "https://maison-eclat.san3neb.workers.dev",
     image: "/assets/portfolio/maison-eclat.webp",
@@ -155,6 +159,7 @@ export const DEMOS: DemoDef[] = [
     id: "loree-spa",
     name: "L'Orée",
     sectors: ["beaute"],
+    alsoFor: ["sante"],
     kind: "site",
     url: "https://loree-spa.san3neb.workers.dev",
     image: "/assets/portfolio/loree-spa.webp",
@@ -177,6 +182,7 @@ export const DEMOS: DemoDef[] = [
     id: "osteo-paris",
     name: "OstéoParis",
     sectors: ["sante"],
+    alsoFor: ["autre"],
     kind: "site",
     url: "https://neuraweb-sante.san3neb.workers.dev/",
     image: "/assets/portfolio/osteo-paris.webp",
@@ -188,6 +194,7 @@ export const DEMOS: DemoDef[] = [
     id: "box-crossfit",
     name: "The Box CrossFit",
     sectors: ["sport"],
+    alsoFor: ["autre"],
     kind: "site",
     url: "https://project-crossfit.san3neb.workers.dev",
     image: "/assets/portfolio/crossfit-box.webp",
@@ -210,6 +217,7 @@ export const DEMOS: DemoDef[] = [
     id: "urbx",
     name: "UrbX",
     sectors: ["commerce"],
+    alsoFor: ["autre"],
     kind: "site",
     url: "https://urbx.san3neb.workers.dev",
     image: "/assets/portfolio/urbx.webp",
@@ -221,6 +229,7 @@ export const DEMOS: DemoDef[] = [
     id: "minimal-store",
     name: "Minimal Store",
     sectors: ["commerce"],
+    alsoFor: ["autre"],
     kind: "site",
     url: "https://neuraweb-ecommerce.san3neb.workers.dev/",
     image: "/assets/portfolio/ecommerce.webp",
@@ -269,14 +278,15 @@ const SECTOR_OFFER: Partial<Record<SectorId, string>> = { collectivite: "collect
 export function recommendDemos(sector: SectorId | null, needs: NeedId[], limit = 4): DemoDef[] {
   const scored = DEMOS.map((d, i) => {
     const inSector = sector ? d.sectors.includes(sector) : false;
+    // Hors secteur : seulement les démos déclarées parlantes pour ce secteur (pas la mairie pour un salon)
+    const related = sector ? (d.alsoFor?.includes(sector) ?? false) : true;
     const covered = needs.filter((n) => d.shows.includes(n)).length;
-    return { d, score: (inSector ? 100 : 0) + covered * 10 - i * 0.01, inSector, covered };
+    return { d, score: (inSector ? 100 : 0) + covered * 10 - i * 0.01, inSector, related, covered };
   })
-    .filter((x) => x.inSector || x.covered > 0)
+    // … et qui couvrent au moins deux des besoins cochés (un seul s'il n'y en a qu'un)
+    .filter((x) => x.inSector || (x.related && x.covered > 0 && x.covered >= Math.min(2, needs.length)))
     .sort((a, b) => b.score - a.score);
-  // Hors secteur, on ne garde que des démos qui couvrent au moins deux besoins
-  const out = scored.filter((x) => x.inSector || x.covered >= Math.min(2, needs.length)).map((x) => x.d);
-  return out.slice(0, limit);
+  return scored.map((x) => x.d).slice(0, limit);
 }
 
 /** Offres utiles, sans doublon, la page du secteur en premier. */
