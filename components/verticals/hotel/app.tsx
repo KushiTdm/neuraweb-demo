@@ -15,7 +15,8 @@ import {
   Coffee,
   Clock3,
   Car,
-  Sparkles,
+  SprayCan,
+  Flower2,
   X,
   Send,
   Lock,
@@ -43,7 +44,7 @@ const TABS: SiteTab[] = [
 const ROOM_TYPES = [
   { type: "Classique", price: 89, emoji: "🛏️", room: "103", image: "chambre-classique" },
   { type: "Supérieure", price: 129, emoji: "🌆", room: "201", image: "chambre-superieure" },
-  { type: "Suite Lumen", price: 189, emoji: "✨", room: "202", image: "suite-lumen" },
+  { type: "Suite Lumen", price: 189, emoji: "🛏️", room: "202", image: "suite-lumen" },
   { type: "Suite Panorama", price: 259, emoji: "🌅", room: "302", image: "suite-panorama" },
 ];
 
@@ -51,8 +52,8 @@ const SERVICE_KINDS: { kind: ServiceKind; icon: typeof Coffee; label: string }[]
   { kind: "room_service", icon: Coffee, label: "Room service" },
   { kind: "late_checkout", icon: Clock3, label: "Late check-out" },
   { kind: "taxi", icon: Car, label: "Taxi / navette" },
-  { kind: "menage", icon: Sparkles, label: "Ménage" },
-  { kind: "spa", icon: Sparkles, label: "Spa & bien-être" },
+  { kind: "menage", icon: SprayCan, label: "Ménage" },
+  { kind: "spa", icon: Flower2, label: "Spa & bien-être" },
 ];
 
 export function HotelSite() {
@@ -125,7 +126,7 @@ function Reserver({ onBooked }: { onBooked: () => void }) {
         <span className="font-display text-xl font-bold">{room.price * nights} €</span>
       </div>
 
-      <button onClick={book} disabled={paying} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-500 py-3 text-sm font-semibold text-white shadow-lg shadow-teal-500/25 disabled:opacity-60">
+      <button onClick={book} disabled={paying} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 py-3 text-sm font-semibold text-white disabled:opacity-60">
         {paying ? <><Loader2 className="h-4 w-4 animate-spin" /> Paiement…</> : <><CreditCard className="h-4 w-4" /> Réserver (paiement simulé)</>}
       </button>
     </div>
@@ -161,7 +162,7 @@ function Sejour({ onServices }: { onServices: () => void }) {
     <div className="px-4 py-4">
       <div className="relative overflow-hidden rounded-3xl text-white shadow-lg">
         <Thumb name="hero-hotel" alt="Hôtel Lumen" className="absolute inset-0" sizes="440px" priority />
-        <div className="absolute inset-0 bg-gradient-to-br from-teal-700/90 to-cyan-600/80" />
+        <div className="absolute inset-0 bg-teal-700/90" />
         <div className="relative p-5">
           <p className="text-sm text-white/85">Votre séjour · Hôtel Lumen</p>
           <p className="font-display text-2xl font-bold">Chambre {stay.room}</p>
@@ -190,10 +191,10 @@ function Sejour({ onServices }: { onServices: () => void }) {
 
       {confirmed && (
         <>
-          <button onClick={() => checkIn(stay.id)} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-500 py-3 text-sm font-semibold text-white shadow-lg shadow-teal-500/25">
+          <button onClick={() => checkIn(stay.id)} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 py-3 text-sm font-semibold text-white">
             <KeyRound className="h-4 w-4" /> Faire mon check-in en ligne
           </button>
-          <p className="mt-2 text-center text-xs text-navy-400">💡 Le check-in prévient la réception et débloque la clé — visible côté back-office.</p>
+          <p className="mt-2 text-center text-xs text-navy-400"> Le check-in prévient la réception et débloque la clé — visible côté back-office.</p>
         </>
       )}
 
@@ -268,7 +269,7 @@ function Services() {
             ))}
           </div>
         )}
-        <p className="mt-2 text-center text-xs text-navy-400">💡 La réception fait avancer le statut → vous êtes notifié·e ici.</p>
+        <p className="mt-2 text-center text-xs text-navy-400"> La réception fait avancer le statut → vous êtes notifié·e ici.</p>
       </AppSection>
 
       {/* sheet */}
@@ -282,7 +283,7 @@ function Services() {
               </div>
               <p className="text-xs text-navy-500">Chambre {myRoom}</p>
               <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} placeholder="Précisez votre demande (optionnel)" className="mt-2 w-full resize-none rounded-xl border border-navy-900/12 bg-white px-3 py-2 text-sm text-navy-900 placeholder:text-navy-300 focus:border-teal-400 focus:outline-none" />
-              <button onClick={send} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-cyan-500 py-3 text-sm font-semibold text-white"><Send className="h-4 w-4" /> Envoyer à la réception</button>
+              <button onClick={send} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-teal-600 py-3 text-sm font-semibold text-white"><Send className="h-4 w-4" /> Envoyer à la réception</button>
             </motion.div>
           </motion.div>
         )}
@@ -304,7 +305,7 @@ function Decouvrir() {
   return (
     <div className="relative">
       <AppSection title="Conciergerie IA">
-        <AppCard className="border-teal-200 bg-gradient-to-br from-teal-50 to-cyan-50">
+        <AppCard className="border-teal-200 bg-teal-50">
           <div className="flex items-start gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-teal-600 shadow-sm"><Bot className="h-5 w-5" /></span>
             <div>
@@ -342,7 +343,7 @@ function Decouvrir() {
             <Thumb name={reco.image} emoji={reco.e} alt={reco.n} className="h-32 w-full rounded-2xl" sizes="400px" />
             <p className="text-sm text-navy-600">{reco.desc}</p>
             <div className="rounded-xl bg-surface p-3 text-sm text-navy-700">{reco.info}</div>
-            <button onClick={() => { toast("Recommandation transmise à la conciergerie 🛎️", "success"); setReco(null); }} className="mt-1 w-full rounded-xl bg-gradient-to-r from-teal-600 to-cyan-500 py-2.5 text-sm font-semibold text-white">
+            <button onClick={() => { toast("Recommandation transmise à la conciergerie", "success"); setReco(null); }} className="mt-1 w-full rounded-xl bg-teal-600 py-2.5 text-sm font-semibold text-white">
               Demander à la conciergerie
             </button>
           </div>

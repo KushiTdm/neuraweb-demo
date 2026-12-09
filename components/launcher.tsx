@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
-import { ArrowRight, ArrowLeft, Smartphone, Monitor, Zap, Bot, ShieldCheck, Download, Sparkles, RefreshCw, ChevronDown } from "lucide-react";
+import { ArrowRight, ArrowLeft, Smartphone, Monitor, Bot, ShieldCheck, Download, RefreshCw, ChevronDown } from "lucide-react";
 import { Logo } from "@/components/brand";
 import { VerticalIcon } from "@/components/brand/icons";
 import { ContactButton } from "@/components/contact-button";
@@ -29,7 +29,7 @@ const USE_CASE: Record<VerticalId, string> = {
 
 const CAPABILITIES = [
   { icon: Monitor, label: "Web + Mobile", hint: "Back-office + app mobile ou site web client" },
-  { icon: Zap, label: "Temps réel", hint: "État partagé, synchro instantanée" },
+  { icon: RefreshCw, label: "Temps réel", hint: "État partagé, synchro instantanée" },
   { icon: Bot, label: "IA intégrée", hint: "Assistant & suggestions contextuelles" },
   { icon: ShieldCheck, label: "RGPD / Accessibilité", hint: "RGAA, transparence IA" },
   { icon: Download, label: "PWA", hint: "Installable, mobile-first" },
@@ -75,7 +75,7 @@ export function Launcher() {
           <div className="text-center lg:text-left">
             <motion.div initial="hidden" animate="show" variants={fade} custom={0}>
               <Eyebrow>
-                <Sparkles className="h-3.5 w-3.5" /> Démos interactives : site, gestion et appli connectés
+                Démos interactives : site, gestion et appli connectés
               </Eyebrow>
             </motion.div>
             <motion.h1
@@ -208,12 +208,11 @@ export function Launcher() {
           <div className="glass rounded-3xl p-6 sm:p-8">
             <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
               {CAPABILITIES.map((c) => (
-                <div key={c.label} className="flex flex-col items-center gap-2 text-center">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-navy-100/10 text-sky-300 ring-1 ring-inset ring-navy-100/15">
-                    <c.icon className="h-5 w-5" />
+                <div key={c.label} className="border-l border-white/15 pl-3">
+                  <span className="flex items-center gap-1.5 text-sm font-semibold text-white">
+                    <c.icon className="h-4 w-4 text-navy-300" aria-hidden /> {c.label}
                   </span>
-                  <span className="text-sm font-semibold text-white">{c.label}</span>
-                  <span className="text-xs text-white/60">{c.hint}</span>
+                  <span className="mt-0.5 block text-xs text-white/60">{c.hint}</span>
                 </div>
               ))}
             </div>
@@ -223,15 +222,13 @@ export function Launcher() {
         {/* comment ça marche */}
         <section className="relative z-10 mx-auto max-w-6xl px-5 pb-14">
           <div className="mb-7 text-center">
-            <Eyebrow>
-              <Zap className="h-3.5 w-3.5" /> La démonstration « connectée »
-            </Eyebrow>
+            <Eyebrow>La démonstration « connectée »</Eyebrow>
             <h2 className="mt-3 font-display text-2xl font-bold text-white sm:text-3xl">Web ↔ mobile, en temps réel</h2>
           </div>
           <div className="grid gap-5 md:grid-cols-3">
             {STEPS.map((s) => (
               <div key={s.n} className="glass rounded-2xl p-5">
-                <span className="font-impact text-3xl font-black text-gradient">{s.n}</span>
+                <span className="font-impact text-2xl font-semibold text-navy-300">{s.n}</span>
                 <h3 className="mt-2 font-semibold text-white">{s.title}</h3>
                 <p className="mt-1 text-sm text-white/65">{s.text}</p>
               </div>

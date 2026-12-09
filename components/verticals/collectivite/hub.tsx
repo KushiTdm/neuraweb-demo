@@ -213,7 +213,7 @@ function BeforeAfter() {
               <p className="text-sm font-bold">{mairieDe(profile.name)}</p>
               <p className="text-[10px] opacity-80">Démarches · Salle des fêtes · Vie municipale · Infos pratiques</p>
             </div>
-            <div className="bg-[#b42318] px-4 py-1.5 text-[10px] font-semibold text-white">⚠️ Coupure d&apos;eau demain de 8 h à 12 h — rue de l&apos;Église</div>
+            <div className="bg-[#b42318] px-4 py-1.5 text-[10px] font-semibold text-white"> Coupure d&apos;eau demain de 8 h à 12 h — rue de l&apos;Église</div>
             <div className="grid grid-cols-3 gap-2 p-4">
               {["Horaires", "Salle des fêtes", "Délibérations", "Collectes", "Démarches", "Contact"].map((x) => (
                 <div key={x} className="rounded-lg border border-black/8 bg-white p-2 text-center text-[10px] font-semibold text-[#2a2721] shadow-sm">

@@ -164,7 +164,7 @@ export const useDemoStore = create<DemoState>()(
           _emit({
             vertical: "collectivite",
             audience: "app",
-            title: post.kind === "alerte" ? `⚠️ ${post.title}` : post.title,
+            title: post.kind === "alerte" ? ` ${post.title}` : post.title,
             body: post.body.slice(0, 140),
             tone: post.kind === "alerte" ? "warn" : "info",
           });
@@ -312,7 +312,7 @@ export const useDemoStore = create<DemoState>()(
         const w = get().wasteReports.find((x) => x.id === id);
         if (!w) return;
         get()._log("collectivite", "admin", `${w.ref} clôturé — photo du lieu propre jointe`);
-        get()._emit({ vertical: "collectivite", audience: "app", title: "Signalement résolu ✅", body: `${w.ref} — ${w.title} : lieu nettoyé, photo « après » disponible. Merci pour votre vigilance 🌱`, tone: "success" });
+        get()._emit({ vertical: "collectivite", audience: "app", title: "Signalement résolu", body: `${w.ref} — ${w.title} : lieu nettoyé, photo « après » disponible. Merci pour votre vigilance`, tone: "success" });
       },
       redirectWasteFiliere: (id, filiere) => {
         set((s) => ({ wasteReports: s.wasteReports.map((w) => (w.id === id ? { ...w, filiere } : w)) }));
@@ -374,7 +374,7 @@ export const useDemoStore = create<DemoState>()(
           get()._emit({
             vertical: "collectivite",
             audience: "app",
-            title: status === "resolu" ? "Signalement résolu ✅" : "Signalement pris en charge",
+            title: status === "resolu" ? "Signalement résolu" : "Signalement pris en charge",
             body: `${r.ref} — ${r.title} : ${labels[status]}.`,
             tone: status === "resolu" ? "success" : "info",
           });
@@ -392,7 +392,7 @@ export const useDemoStore = create<DemoState>()(
         get()._emit({
           vertical: "collectivite",
           audience: "app",
-          title: status === "validee" ? "Réservation confirmée 🎉" : "Réservation refusée",
+          title: status === "validee" ? "Réservation confirmée" : "Réservation refusée",
           body: `${b.resource} — ${b.slot}`,
           tone: status === "validee" ? "success" : "warn",
         });
@@ -454,7 +454,7 @@ export const useDemoStore = create<DemoState>()(
         if (status === "instruction" || status === "valide") {
           get()._emit({
             vertical: "collectivite", audience: "app",
-            title: status === "valide" ? "Démarche validée ✅" : "Démarche en instruction",
+            title: status === "valide" ? "Démarche validée" : "Démarche en instruction",
             body: `${p.type} — ${p.ref} : ${labels[status]}.`,
             tone: status === "valide" ? "success" : "info",
           });
@@ -522,7 +522,7 @@ export const useDemoStore = create<DemoState>()(
         get()._log("restaurant", "admin", `Commande #${o.code} → ${ORDER_STATUS_LABEL[status]}`);
         const notif: Partial<Record<OrderStatus, Omit<AppNotification, "id" | "ts" | "read" | "vertical" | "audience">>> = {
           en_preparation: { title: "Commande confirmée 👨‍🍳", body: `#${o.code} acceptée — en préparation.`, tone: "success" },
-          prete: { title: `Commande prête 🛍️ Code ${o.code}`, body: `Présentez le code ${o.code} au comptoir.`, tone: "success" },
+          prete: { title: `Commande prête Code ${o.code}`, body: `Présentez le code ${o.code} au comptoir.`, tone: "success" },
           refusee: { title: "Commande refusée", body: `Désolé, #${o.code} n'a pas pu être acceptée. Vous n'avez pas été débité (démo).`, tone: "warn" },
         };
         if (notif[status]) get()._emit({ vertical: "restaurant", audience: "app", ...notif[status]! });
@@ -546,7 +546,7 @@ export const useDemoStore = create<DemoState>()(
         get()._emit({
           vertical: "restaurant",
           audience: "app",
-          title: status === "validee" ? "Table confirmée 🎉" : "Réservation refusée",
+          title: status === "validee" ? "Table confirmée" : "Réservation refusée",
           body: `${b.name} — ${b.covers} couverts · ${b.slot}`,
           tone: status === "validee" ? "success" : "warn",
         });
@@ -575,7 +575,7 @@ export const useDemoStore = create<DemoState>()(
           get()._emit({
             vertical: "hotel",
             audience: "app",
-            title: status === "traitee" ? "Votre demande est traitée ✅" : "Demande prise en charge",
+            title: status === "traitee" ? "Votre demande est traitée" : "Demande prise en charge",
             body: `${SERVICE_KIND_LABEL[r.kind]} — chambre ${r.room}`,
             tone: status === "traitee" ? "success" : "info",
           });
@@ -616,7 +616,7 @@ export const useDemoStore = create<DemoState>()(
         get()._emit({
           vertical: "hotel",
           audience: "app",
-          title: status === "confirmee" ? "Réservation confirmée 🎉" : "Réservation refusée",
+          title: status === "confirmee" ? "Réservation confirmée" : "Réservation refusée",
           body: `${r.ref} — chambre ${r.room}. ${status === "confirmee" ? "Check-in en ligne disponible." : "Vous n'avez pas été débité (démo)."}`,
           tone: status === "confirmee" ? "success" : "warn",
         });
@@ -643,10 +643,10 @@ export const useDemoStore = create<DemoState>()(
           let id = "";
           steps = [
             { caption: "🖥️ La secrétaire de mairie ouvre « Publier » depuis son poste ou son téléphone…", run: () => { nav.setAdminModule("publier"); nav.setClientView("site"); nav.setSiteSection("accueil"); } },
-            { caption: "⚠️ Elle publie une alerte « Coupure d'eau demain matin » en 30 secondes", run: () => { id = get().publishPost({ kind: "alerte", title: "Coupure d'eau demain de 8 h à 12 h", body: "Intervention sur le réseau rue de l'Église et rue du Moulin. Pensez à faire des réserves.", untilDays: 2, channels: ["site", "app", "panneau"] }); } },
+            { caption: " Elle publie une alerte « Coupure d'eau demain matin » en 30 secondes", run: () => { id = get().publishPost({ kind: "alerte", title: "Coupure d'eau demain de 8 h à 12 h", body: "Intervention sur le réseau rue de l'Église et rue du Moulin. Pensez à faire des réserves.", untilDays: 2, channels: ["site", "app", "panneau"] }); } },
             { caption: "🌐 Le bandeau d'alerte apparaît aussitôt en haut du site de la mairie", run: () => { nav.setClientView("site"); nav.setSiteSection("accueil"); } },
-            { caption: "📱 Les habitants qui ont l'application reçoivent la notification", run: () => { nav.setClientView("app"); nav.setAppTab("accueil"); } },
-            { caption: "✅ Fin de l'alerte en un clic : elle disparaît du site, l'historique reste", run: () => { get().endPost(id); nav.setClientView("site"); } },
+            { caption: " Les habitants qui ont l'application reçoivent la notification", run: () => { nav.setClientView("app"); nav.setAppTab("accueil"); } },
+            { caption: " Fin de l'alerte en un clic : elle disparaît du site, l'historique reste", run: () => { get().endPost(id); nav.setClientView("site"); } },
           ];
         } else if (vertical === "collectivite" && scenario === "salle") {
           let id = "";
@@ -667,35 +667,35 @@ export const useDemoStore = create<DemoState>()(
           // Bourg / village : signalement simple (pas de module propreté dédié)
           let id = "";
           steps = [
-            { caption: "📱 Un habitant signale un nid-de-poule avec photo, depuis le site ou l'application", run: () => { nav.setClientView("site"); nav.setSiteSection("signaler"); id = get().createReport({ title: "Nid-de-poule devant l'école", category: "voirie", address: "Rue de l'École" }); nav.setAdminModule("signalements"); } },
+            { caption: " Un habitant signale un nid-de-poule avec photo, depuis le site ou l'application", run: () => { nav.setClientView("site"); nav.setSiteSection("signaler"); id = get().createReport({ title: "Nid-de-poule devant l'école", category: "voirie", address: "Rue de l'École" }); nav.setAdminModule("signalements"); } },
             { caption: "🖥️ La mairie le reçoit et l'assigne aux services techniques", run: () => get().assignReport(id, "Services techniques") },
             { caption: "🔧 Intervention en cours : l'habitant suit l'avancement", run: () => get().setReportStatus(id, "en_cours") },
-            { caption: "✅ Réparé : l'habitant est prévenu, sans appeler la mairie", run: () => get().setReportStatus(id, "resolu") },
+            { caption: " Réparé : l'habitant est prévenu, sans appeler la mairie", run: () => get().setReportStatus(id, "resolu") },
           ];
         } else if (vertical === "collectivite") {
           let id = "";
           nav.setAdminModule("proprete");
           nav.setClientView("app");
           steps = [
-            { caption: "📱 Un citoyen photographie un dépôt sauvage et le signale en 3 étapes…", run: () => { id = get().createWasteReport({ kind: "depot_sauvage", title: "Dépôt sauvage signalé en direct", address: "Rue de la Démo", anonymous: true }); } },
+            { caption: " Un citoyen photographie un dépôt sauvage et le signale en 3 étapes…", run: () => { id = get().createWasteReport({ kind: "depot_sauvage", title: "Dépôt sauvage signalé en direct", address: "Rue de la Démo", anonymous: true }); } },
             { caption: "👀 Un agent examine la photo et qualifie la priorité (l'humain décide)", run: () => get().qualifyWasteReport(id, "moyenne") },
             { caption: "🚛 Assignation à la tournée propreté — matériel préparé (gants, pelle, benne)", run: () => get().assignWasteAgent(id, "Tournée propreté A") },
             { caption: "🔧 L'équipe est sur place, intervention en cours", run: () => get().setWasteStatus(id, "en_cours") },
-            { caption: "✅ Lieu nettoyé : clôture avec photo « après » — le citoyen est notifié 🌱", run: () => get().closeWasteReport(id) },
+            { caption: " Lieu nettoyé : clôture avec photo « après » — le citoyen est notifié", run: () => get().closeWasteReport(id) },
           ];
         } else if (vertical === "restaurant") {
           let id = "";
           steps = [
             { caption: "🌐 Un client commande sur le site web (click & collect)…", run: () => { id = get().createOrder({ items: [{ name: "Burger maison & frites", qty: 1, price: 16 }, { name: "Fondant au chocolat", qty: 1, price: 8 }], customer: "Client démo" }).id; } },
             { caption: "🖥️ Le restaurant accepte la commande", run: () => get().setOrderStatus(id, "en_preparation") },
-            { caption: "🛍️ Plat prêt — le client reçoit son code de retrait", run: () => get().setOrderStatus(id, "prete") },
+            { caption: " Plat prêt — le client reçoit son code de retrait", run: () => get().setOrderStatus(id, "prete") },
           ];
         } else {
           let id = "";
           steps = [
             { caption: "🌐 Un voyageur réserve une chambre sur le site web…", run: () => { id = get().createReservation({ guest: "Voyageur démo", room: "202", checkIn: isoFromNow(180), checkOut: isoFromNow(2880) }); } },
             { caption: "🖥️ La réception valide la réservation", run: () => get().setReservationStatus(id, "confirmee") },
-            { caption: "🔑 Le voyageur fait son check-in en ligne — clé débloquée", run: () => get().checkInOnline(id) },
+            { caption: " Le voyageur fait son check-in en ligne — clé débloquée", run: () => get().checkInOnline(id) },
           ];
         }
 

@@ -29,7 +29,7 @@ export function DemoStub() {
           transition={{ duration: 0.45 }}
           className="glass w-full rounded-3xl p-8"
         >
-          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400/20 to-cyan-500/20 text-sky-300">
+          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-sky-400/20 text-sky-300">
             <FlaskConical className="h-8 w-8" />
           </span>
           <h1 className="mt-5 font-display text-2xl font-bold text-white">Ceci est une démonstration</h1>

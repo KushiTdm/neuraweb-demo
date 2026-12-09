@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { Send, Sparkles, X, RotateCcw } from "lucide-react";
+import { Send, X, RotateCcw } from "lucide-react";
 import { ChatIcon, ChatLauncherIcon } from "@/components/brand/icons";
 import { verticalFromPath, VERTICALS } from "@/lib/verticals";
 import { answerFor, getScript, wantsHuman } from "@/lib/assistant";
@@ -113,7 +113,7 @@ export function AssistantWidget() {
             aria-label="Assistant IA de démonstration"
           >
             {/* header */}
-            <div className="flex items-center gap-2.5 border-b border-white/10 bg-gradient-to-r from-navy-900 to-navy-800 px-4 py-3">
+            <div className="flex items-center gap-2.5 border-b border-white/10 bg-navy-900 px-4 py-3">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-navy-100 text-navy-800">
                 <ChatIcon className="h-5 w-5" />
               </span>
@@ -122,7 +122,7 @@ export function AssistantWidget() {
                 <p className="truncate text-xs text-white/45">{vertical ? VERTICALS[vertical].name : "NeuraWeb Connected Suite"}</p>
               </div>
               <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-white/8 px-2 py-0.5 text-[10px] text-sky-300">
-                <Sparkles className="h-3 w-3" /> simulé
+                simulé
               </span>
             </div>
 

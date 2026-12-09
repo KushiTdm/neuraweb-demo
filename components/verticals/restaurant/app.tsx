@@ -84,7 +84,7 @@ function Vitrine({ onOrder }: { onOrder: () => void }) {
       </div>
 
       <div className="px-4">
-        <button onClick={onOrder} className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 py-3 text-sm font-semibold text-white shadow-lg shadow-amber-500/25">
+        <button onClick={onOrder} className="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 py-3 text-sm font-semibold text-white">
           <ShoppingBag className="h-4 w-4" /> Commander en click & collect
         </button>
         <p className="mt-2 text-center text-xs text-navy-400">Aucune application à installer — commande 100 % en ligne.</p>
@@ -201,7 +201,7 @@ function Commander({
             animate={{ y: 0 }}
             exit={{ y: 80 }}
             onClick={() => setOpenCart(true)}
-            className="sticky bottom-2 z-30 mx-3 flex w-[calc(100%-1.5rem)] items-center gap-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 px-4 py-3 text-white shadow-xl"
+            className="sticky bottom-2 z-30 mx-3 flex w-[calc(100%-1.5rem)] items-center gap-3 rounded-2xl bg-amber-500 px-4 py-3 text-white shadow-xl"
           >
             <span className="flex h-7 min-w-7 items-center justify-center rounded-full bg-white/25 px-2 text-sm font-bold">{count}</span>
             <span className="text-sm font-semibold">Voir le panier</span>
@@ -237,7 +237,7 @@ function Commander({
                 <span className="font-display text-xl font-bold text-navy-900">{euros(total)}</span>
               </div>
               <p className="mt-1 text-xs text-navy-400">Retrait estimé dans ~20 min · paiement simulé (aucune transaction).</p>
-              <button onClick={pay} disabled={paying} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 py-3 text-sm font-semibold text-white shadow-lg shadow-amber-500/25 disabled:opacity-60">
+              <button onClick={pay} disabled={paying} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 py-3 text-sm font-semibold text-white disabled:opacity-60">
                 {paying ? <><Loader2 className="h-4 w-4 animate-spin" /> Paiement…</> : <><CreditCard className="h-4 w-4" /> Payer {euros(total)}</>}
               </button>
             </motion.div>
@@ -304,7 +304,7 @@ function Suivi({ lastOrderId, onOrder }: { lastOrderId: string | null; onOrder: 
 
   return (
     <div className="px-4 py-4">
-      <div className="rounded-3xl bg-gradient-to-br from-amber-500 to-orange-500 p-5 text-center text-white shadow-lg">
+      <div className="rounded-3xl bg-amber-500 p-5 text-center text-white shadow-lg">
         <p className="text-sm text-white/85">Code de retrait</p>
         <p className="font-display text-5xl font-bold tracking-[0.2em]">{order.code}</p>
         <p className="mt-1 text-xs text-white/85">Présentez ce code au comptoir</p>
@@ -316,7 +316,7 @@ function Suivi({ lastOrderId, onOrder }: { lastOrderId: string | null; onOrder: 
       </AppCard>
 
       <p className="mt-3 text-center text-xs text-navy-400">
-        💡 Côté back-office, le restaurant accepte puis fait avancer la commande : ce suivi se met à jour instantanément.
+        Côté back-office, le restaurant accepte puis fait avancer la commande : ce suivi se met à jour instantanément.
       </p>
 
       <AppCard className="mt-4">
@@ -368,7 +368,7 @@ function Reserver() {
           <button key={s} onClick={() => setSlot(s)} className={cn("rounded-xl border py-2 text-sm font-medium transition", slot === s ? "border-amber-500 bg-amber-50 text-navy-900" : "border-navy-900/10 bg-white text-navy-600")}>{s}</button>
         ))}
       </div>
-      <button onClick={() => { createTableBooking({ name: "Vous (client démo)", date: new Date().toISOString(), slot, covers }); setDone(true); }} className="mt-5 w-full rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 py-3 text-sm font-semibold text-white shadow-lg shadow-amber-500/25">
+      <button onClick={() => { createTableBooking({ name: "Vous (client démo)", date: new Date().toISOString(), slot, covers }); setDone(true); }} className="mt-5 w-full rounded-xl bg-amber-500 py-3 text-sm font-semibold text-white">
         Demander la réservation
       </button>
     </div>
@@ -381,14 +381,14 @@ function Fidelite() {
   const next = 250;
   return (
     <div className="px-4 py-4">
-      <div className="rounded-3xl bg-gradient-to-br from-navy-900 to-navy-800 p-5 text-white">
+      <div className="rounded-3xl bg-navy-900 p-5 text-white">
         <div className="flex items-center justify-between">
           <span className="text-sm text-white/70">Carte fidélité</span>
           <Star className="h-5 w-5 fill-amber-400 text-amber-400" />
         </div>
         <p className="mt-3 font-display text-4xl font-bold">{pts} <span className="text-lg font-normal text-white/60">pts</span></p>
         <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/15">
-          <div className="h-full rounded-full bg-gradient-to-r from-amber-400 to-orange-500" style={{ width: `${(pts / next) * 100}%` }} />
+          <div className="h-full rounded-full bg-amber-400" style={{ width: `${(pts / next) * 100}%` }} />
         </div>
         <p className="mt-1.5 text-xs text-white/70">Plus que {next - pts} pts → dessert offert 🍰</p>
       </div>

@@ -14,6 +14,8 @@ import {
   Dumbbell,
   ExternalLink,
   KeyRound,
+  Layers,
+  Lock,
   Landmark,
   Loader2,
   MessageSquareText,
@@ -23,11 +25,31 @@ import {
   Scissors,
   ShieldCheck,
   ShoppingBag,
-  Sparkles,
+  Compass,
   Stethoscope,
   UtensilsCrossed,
 } from "lucide-react";
-import { DEMOS, NEEDS, SECTORS, needHint, recommendDemos, recommendOffers, sectorDef, type DemoDef, type NeedId, type SectorId } from "@/lib/catalog";
+import {
+  ALL_DEMOS,
+  KIT_LIVE,
+  NEED_MODULES,
+  NEED_OFFER,
+  NEEDS,
+  SECTOR_SKIN,
+  SECTORS,
+  TIER_LABEL,
+  kitUrl,
+  demoHref,
+  needHint,
+  otherVariants,
+  recommendDemos,
+  recommendOffers,
+  sectorDef,
+  uncoveredNeeds,
+  type DemoDef,
+  type NeedId,
+  type SectorId,
+} from "@/lib/catalog";
 import { useWizardStore, type PickedCommune } from "@/lib/wizard-store";
 import { prepareChallenge, securePost } from "@/lib/secure-fetch";
 import { createTrial, trialErrorText, TrialError, useTrialStore, type Trial } from "@/lib/instances";
@@ -91,7 +113,7 @@ export function DemoWizard() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-lime">
-              <Sparkles className="h-3.5 w-3.5" /> Trouvez votre démo en 30 secondes
+              <Compass className="h-3.5 w-3.5" /> Trouvez votre démo en 30 secondes
             </p>
             <h2 id="guide-titre" className="mt-2 font-display text-2xl font-bold text-white sm:text-3xl">
               {current === 0 ? "Vous êtes…" : current === 1 ? "Vous souhaitez…" : "Nos démos pour vous"}
@@ -204,6 +226,10 @@ function Results({ sector, needs, onEdit, onRestart }: { sector: SectorId; needs
   const setProfile = useWizardStore((s) => s.setProfile);
   const demos = useMemo(() => recommendDemos(sector, needs), [sector, needs]);
   const offers = useMemo(() => recommendOffers(sector, needs), [sector, needs]);
+  const variants = useMemo(() => otherVariants(sector, demos), [sector, demos]);
+  const missing = useMemo(() => uncoveredNeeds(needs, demos), [needs, demos]);
+  const skin = SECTOR_SKIN[sector];
+  const kitMissing = KIT_LIVE && skin ? missing.filter((n) => NEED_MODULES[n].length > 0) : [];
   const def = sectorDef(sector)!;
   const [saving, setSaving] = useState(false);
 
@@ -281,6 +307,66 @@ function Results({ sector, needs, onEdit, onRestart }: { sector: SectorId; needs
         </ul>
       )}
 
+      {variants.length > 0 && (
+        <div className="mt-6">
+          <h3 className="flex items-center gap-2 font-display text-base font-semibold text-white">
+            <Layers className="h-4 w-4 text-sky-300" /> Autres variantes pour votre activité
+          </h3>
+          <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+            {variants.map((d) => (
+              <li key={d.id}>
+                <a
+                  href={demoHref(d, needs, ref)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => track("demo_open", d.id)}
+                  className="flex min-h-16 items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-3 transition hover:bg-white/[0.08]"
+                >
+                  <span className="relative h-12 w-20 shrink-0 overflow-hidden rounded-lg bg-navy-100">
+                    <Image src={d.image} alt="" fill sizes="80px" className="object-cover" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold text-white">{d.name}</span>
+                    <span className="block text-xs text-sky-300">{TIER_LABEL[d.tier]}</span>
+                  </span>
+                  <ExternalLink className="ml-auto h-4 w-4 shrink-0 text-white/40" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {missing.length > 0 && demos.length > 0 && (
+        <div className="mt-6 rounded-2xl border border-dashed border-white/20 p-4">
+          <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
+            <Lock className="h-4 w-4 text-amber-300" /> Ce que ces démos ne montrent pas encore
+          </h3>
+          <ul className="mt-2 space-y-1.5 text-sm text-white/70">
+            {missing.map((n) => (
+              <li key={n} className="flex flex-wrap items-baseline gap-x-2">
+                <span className="text-white">{NEEDS[n].label}</span>
+                <span className="text-white/40">·</span>
+                <a href={NEED_OFFER[n].href} className="text-xs text-sky-300 hover:text-sky-200">
+                  {NEED_OFFER[n].name}
+                </a>
+              </li>
+            ))}
+          </ul>
+          {skin && kitMissing.length > 0 && (
+            <a
+              href={kitUrl(skin, needs, ref)}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track("demo_open", `carte-${skin}`)}
+              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-navy-100 px-5 text-sm font-semibold text-navy-950 transition hover:bg-white"
+            >
+              Les voir dans la démo à la carte <ExternalLink className="h-4 w-4" />
+            </a>
+          )}
+        </div>
+      )}
+
       {offers.length > 0 && (
         <div className="mt-8">
           <h3 className="font-display text-lg font-semibold text-white">Ce que NeuraWeb peut faire pour vous</h3>
@@ -298,7 +384,7 @@ function Results({ sector, needs, onEdit, onRestart }: { sector: SectorId; needs
         </div>
       )}
 
-      <div className="mt-8 rounded-3xl bg-gradient-to-br from-lime/90 to-[#9be06a] p-6 text-navy-950 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-7">
+      <div className="mt-8 rounded-3xl bg-lime/90 p-6 text-navy-950 sm:flex sm:items-center sm:justify-between sm:gap-6 sm:p-7">
         <div>
           <p className="font-impact text-2xl font-black leading-tight sm:text-3xl">Un de ces services vous plaît ?</p>
           <p className="mt-1 text-sm text-navy-950/75">Prenez rendez-vous : 30 minutes pour parler de votre projet. Vos choix ci-dessus nous seront transmis.</p>
@@ -345,9 +431,14 @@ function DemoCard({
   /** Seule recommandation : image et texte côte à côte sur grand écran. */
   wide?: boolean;
 }) {
+  const ref = useWizardStore((s) => s.ref);
   const matched = demo.shows.filter((n) => needs.includes(n));
   const internal = demo.kind === "suite";
-  const href = demo.id === "collectivite" && commune ? `${demo.url}?commune=${commune.code}` : demo.url;
+  const href = demo.skin || demo.modules
+    ? demoHref(demo, needs, ref)
+    : demo.id === "collectivite" && commune
+      ? `${demo.url}?commune=${commune.code}`
+      : demo.url;
   const open = () => track("demo_open", demo.id);
 
   return (
@@ -355,8 +446,9 @@ function DemoCard({
       <div className={cn("relative aspect-[16/9] bg-navy-100", wide && "md:aspect-auto md:min-h-72 md:w-1/2 md:shrink-0")}>
         <Image src={demo.image} alt="" fill sizes={wide ? "(max-width: 768px) 92vw, 560px" : "(max-width: 768px) 92vw, 460px"} className="object-cover" />
         <span className="absolute left-3 top-3 rounded-full bg-navy-950/80 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur">
-          {internal ? "Démo connectée : site, gestion et appli" : demo.template ? "Site + espace de gestion" : "Site de démonstration"}
+          {internal ? "Démo connectée : site, gestion et appli" : demo.skin || demo.modules ? "Démo à la carte" : demo.template ? "Site + espace de gestion" : "Site de démonstration"}
         </span>
+        <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-navy-950">{TIER_LABEL[demo.tier]}</span>
       </div>
       <div className={cn("flex flex-1 flex-col p-4", wide && "md:p-6")}>
         <h3 className="font-display text-lg font-semibold text-white">{demo.name}</h3>
@@ -455,7 +547,7 @@ function TrialBox({ trial }: { trial: Trial }) {
 
 /* ── Catalogue complet (cible du lien « Passer ») ───────────────────────── */
 export function DemoCatalogue() {
-  const sites = DEMOS.filter((d) => d.kind === "site");
+  const sites = ALL_DEMOS.filter((d) => d.kind === "site");
   return (
     <section id="toutes-les-demos" aria-labelledby="sites-titre" className="relative z-10 mx-auto max-w-6xl scroll-mt-20 px-5 pb-10">
       <h2 id="sites-titre" className="mb-2 text-center font-display text-2xl font-bold text-white sm:text-3xl">

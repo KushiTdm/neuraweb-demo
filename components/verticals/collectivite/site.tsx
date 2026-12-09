@@ -24,7 +24,6 @@ import {
   Phone,
   Recycle,
   Send,
-  Sparkles,
   Type,
   Utensils,
 } from "lucide-react";
@@ -49,7 +48,7 @@ const SECTION_META: Record<SiteSection, { label: string; icon: typeof Home }> = 
   mairie: { label: "Vie municipale", icon: Landmark },
   demarches: { label: "Démarches", icon: FileText },
   salle: { label: "Salle des fêtes", icon: CalendarDays },
-  agenda: { label: "Agenda", icon: Sparkles },
+  agenda: { label: "Agenda", icon: CalendarDays },
   pratique: { label: "Infos pratiques", icon: Info },
   signaler: { label: "Signaler", icon: Camera },
   contact: { label: "Contact", icon: Mail },
@@ -304,7 +303,7 @@ function Accueil({ onGo, sections }: { onGo: (s: SiteSection) => void; sections:
   return (
     <div>
       {/* Bandeau d'accueil : dégradé + silhouette générique (aucune photo réelle de la commune) */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-[var(--c-primary)] to-[var(--c-dark)] px-4 pb-16 pt-6 text-white">
+      <div className="relative overflow-hidden bg-[var(--c-primary)] px-4 pb-16 pt-6 text-white">
         <p className="text-xs font-medium uppercase tracking-[0.18em] text-white/75">Bienvenue à</p>
         <h1 className={cn("mt-1 text-[1.65rem] font-bold leading-tight", t.serif ? "font-impact tracking-wide" : "font-display")}>{profile.name}</h1>
         {profile.population ? (
@@ -827,7 +826,7 @@ function Signaler() {
     const id = createReport({ title: desc.trim().slice(0, 80), category: cat, address: address.trim().slice(0, 80), citizen: "Habitant (site)" });
     setRef(useDemoStore.getState().reports.find((r) => r.id === id)?.ref ?? "SIG");
     setSending(false);
-    toast("Signalement transmis à la mairie ✅", "success");
+    toast("Signalement transmis à la mairie", "success");
   };
 
   return (

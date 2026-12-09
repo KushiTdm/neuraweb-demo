@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FlaskConical, RotateCcw, X, Sparkles, ArrowLeft } from "lucide-react";
+import { FlaskConical, RotateCcw, X, Check, ArrowLeft } from "lucide-react";
 import { useDemoStore } from "@/lib/store";
 import { NEURAWEB_URL } from "@/lib/site";
 
@@ -42,7 +42,7 @@ export function DemoBanner() {
     <div
       role="region"
       aria-label="Bandeau de démonstration"
-      className="no-print sticky top-0 z-[60] flex items-center gap-3 border-b border-white/10 bg-gradient-to-r from-navy-950 via-navy-900 to-navy-950 px-3 py-1.5 text-xs sm:px-4"
+      className="no-print sticky top-0 z-[60] flex items-center gap-3 border-b border-white/10 bg-navy-950 px-3 py-1.5 text-xs sm:px-4"
     >
       <span className="flex items-center gap-1.5 font-medium text-sky-300">
         <FlaskConical className="h-3.5 w-3.5 shrink-0" />
@@ -54,7 +54,7 @@ export function DemoBanner() {
       <div className="ml-auto flex items-center gap-1.5">
         {flash && (
           <span className="flex items-center gap-1 text-lime">
-            <Sparkles className="h-3.5 w-3.5" /> Réinitialisée
+            <Check className="h-3.5 w-3.5" /> Réinitialisée
           </span>
         )}
         <a

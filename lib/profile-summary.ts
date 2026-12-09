@@ -1,5 +1,5 @@
 // Résumé lisible d'un profil de l'assistant (e-mails internes). Serveur et client.
-import { DEMOS, NEEDS, SECTORS, type NeedId, type SectorId } from "./catalog";
+import { ALL_DEMOS, NEEDS, SECTORS, type NeedId, type SectorId } from "./catalog";
 
 export interface ProfileRow {
   sector: string;
@@ -14,7 +14,7 @@ export interface ProfileRow {
 export function describeProfile(p: ProfileRow): string {
   const sector = SECTORS.find((s) => s.id === (p.sector as SectorId))?.label ?? p.sector;
   const needs = (p.needs ?? []).map((n) => NEEDS[n as NeedId]?.label ?? n);
-  const opened = (p.demos_opened ?? []).map((d) => DEMOS.find((x) => x.id === d)?.name ?? d);
+  const opened = (p.demos_opened ?? []).map((d) => ALL_DEMOS.find((x) => x.id === d)?.name ?? d);
   const parts = [`Vous êtes : ${sector}`];
   if (needs.length) parts.push(`Souhaite : ${needs.join(", ")}`);
   if (p.commune_name) parts.push(`Commune : ${p.commune_name}${p.commune_insee ? ` (${p.commune_insee})` : ""}`);

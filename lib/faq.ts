@@ -10,7 +10,7 @@ export const HOME_FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Puis-je faire réaliser un projet comparable ?",
-    a: "Oui. NeuraWeb conçoit des sites web, des applications mobiles, des automatisations et des assistants IA pour les PME, hôtels, restaurants et collectivités. Les packs web sont affichés à partir de 1 490 € sur neuraweb.fr ; un projet connecté comme ces démos est chiffré sur devis, gratuit, avec réponse sous 48 h ouvrées.",
+    a: "Oui. NeuraWeb conçoit des sites web, des applications mobiles, des automatisations et des assistants IA pour les PME, hôtels, restaurants et collectivités. Les tarifs des packs web sont publiés sur neuraweb.fr ; un projet connecté comme ces démos est chiffré sur devis, gratuit, avec réponse sous 48 h ouvrées.",
   },
   {
     q: "Qui est derrière cette démo ?",

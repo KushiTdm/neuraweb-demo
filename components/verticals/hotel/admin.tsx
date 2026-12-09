@@ -17,7 +17,8 @@ import {
   Car,
   Coffee,
   Clock3,
-  Sparkles,
+  SprayCan,
+  Flower2,
 } from "lucide-react";
 import { AdminShell, type AdminModule } from "@/components/admin-shell";
 import { ActivityFeed } from "@/components/activity-feed";
@@ -43,8 +44,8 @@ const SERVICE_ICON: Record<ServiceKind, typeof Coffee> = {
   room_service: Coffee,
   late_checkout: Clock3,
   taxi: Car,
-  menage: Sparkles,
-  spa: Sparkles,
+  menage: SprayCan,
+  spa: Flower2,
 };
 const NEXT_SVC: Partial<Record<ServiceStatus, ServiceStatus>> = { nouvelle: "en_cours", en_cours: "traitee" };
 const ROOM_CYCLE: Record<RoomStatus, RoomStatus> = { libre: "occupee", occupee: "menage", menage: "libre" };

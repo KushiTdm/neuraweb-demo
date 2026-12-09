@@ -23,9 +23,9 @@ const ACCENT_BG: Record<VerticalId, string> = {
   hotel: "bg-teal-50",
 };
 const HEADER_GRADIENT: Record<VerticalId, string> = {
-  collectivite: "from-indigo-600 to-sky-500",
-  restaurant: "from-amber-500 to-orange-500",
-  hotel: "from-teal-600 to-cyan-500",
+  collectivite: "bg-indigo-600",
+  restaurant: "bg-amber-500",
+  hotel: "bg-teal-600",
 };
 
 /** Coque d'application mobile (claire) à placer dans <PhoneFrame>. Header + onglets bas. */
@@ -53,7 +53,7 @@ export function AppShell({
       <LiveToast vertical={vertical} audience="app" theme="light" />
 
       {!hideHeader && (
-        <header className={cn("flex items-center gap-2 bg-gradient-to-r px-4 py-3 text-white", HEADER_GRADIENT[vertical])}>
+        <header className={cn("flex items-center gap-2 px-4 py-3 text-white", HEADER_GRADIENT[vertical])}>
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold leading-tight">{appName ?? v.appName}</p>
             <p className="truncate text-[11px] text-white/80">Application mobile · démo</p>

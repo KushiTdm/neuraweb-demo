@@ -13,7 +13,7 @@ import {
   CheckCircle2,
   ChevronRight,
   Megaphone,
-  Sparkles,
+  Info,
   Loader2,
   ArrowLeft,
   Download,
@@ -51,11 +51,11 @@ import { cn, isPostActive, shortDate, sleep } from "@/lib/utils";
 /* ── Données de démonstration (contenus éditoriaux) ──────────────────────── */
 type Activite = { e: string; t: string; d: string; grad: string; desc: string; image?: string };
 const ANIMATIONS: Activite[] = [
-  { e: "🎶", t: "Concert de l'harmonie", d: "Samedi prochain · 17 h", grad: "from-violet-500 to-indigo-500", image: "anim-musique", desc: "Concert gratuit de l'harmonie municipale à l'église, suivi d'un verre de l'amitié offert par le comité des fêtes." },
-  { e: "🎬", t: "Séance de cinéma", d: "Vendredi dans 15 jours · 20 h 30", grad: "from-sky-500 to-cyan-500", image: "anim-cinema", desc: "Projection tout public à la salle des fêtes. Buvette tenue par l'association des parents d'élèves." },
-  { e: "🏃", t: "Course solidaire", d: "Dimanche dans 3 semaines", grad: "from-coral to-orange-500", image: "anim-foulees", desc: "Course solidaire de 5 et 10 km au profit du CCAS. Départ 9h30 devant l'hôtel de ville. Inscription en ligne ou sur place." },
-  { e: "📚", t: "Nuit de la lecture", d: "Le mois prochain", grad: "from-teal-500 to-emerald-500", image: "anim-lecture", desc: "Lectures, contes et jeux à la médiathèque jusqu'à 23h. Animations pour petits et grands, entrée libre." },
-  { e: "🎨", t: "Expo street-art", d: "Tout le mois", grad: "from-amber-500 to-rose-500", image: "anim-streetart", desc: "Parcours d'œuvres murales dans le centre-ville réalisées par des artistes locaux. Plan disponible à l'office de tourisme." },
+  { e: "🎶", t: "Concert de l'harmonie", d: "Samedi prochain · 17 h", grad: "bg-violet-500", image: "anim-musique", desc: "Concert gratuit de l'harmonie municipale à l'église, suivi d'un verre de l'amitié offert par le comité des fêtes." },
+  { e: "🎬", t: "Séance de cinéma", d: "Vendredi dans 15 jours · 20 h 30", grad: "bg-sky-500", image: "anim-cinema", desc: "Projection tout public à la salle des fêtes. Buvette tenue par l'association des parents d'élèves." },
+  { e: "🏃", t: "Course solidaire", d: "Dimanche dans 3 semaines", grad: "bg-coral", image: "anim-foulees", desc: "Course solidaire de 5 et 10 km au profit du CCAS. Départ 9h30 devant l'hôtel de ville. Inscription en ligne ou sur place." },
+  { e: "📚", t: "Nuit de la lecture", d: "Le mois prochain", grad: "bg-teal-500", image: "anim-lecture", desc: "Lectures, contes et jeux à la médiathèque jusqu'à 23h. Animations pour petits et grands, entrée libre." },
+  { e: "🎨", t: "Expo street-art", d: "Tout le mois", grad: "bg-amber-500", image: "anim-streetart", desc: "Parcours d'œuvres murales dans le centre-ville réalisées par des artistes locaux. Plan disponible à l'office de tourisme." },
 ];
 
 type Commerce = {
@@ -201,7 +201,7 @@ function CommerceSheet({ shop, onClose }: { shop: Commerce | null; onClose: () =
             <p className="mt-1 text-navy-700"><span className="font-medium">Adresse :</span> {shop.addr}</p>
           </div>
           <div className="flex gap-2">
-            <button onClick={() => { toast("Ajouté à vos favoris ⭐", "success"); onClose(); }} className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-500 py-2.5 text-sm font-semibold text-white">
+            <button onClick={() => { toast("Ajouté à vos favoris", "success"); onClose(); }} className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white">
               <Star className="h-4 w-4" /> Favori
             </button>
             <button onClick={() => toast(`Itinéraire vers ${shop.t} 🗺️`, "info")} className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-navy-900/15 py-2.5 text-sm font-medium text-navy-700">
@@ -237,7 +237,7 @@ function Accueil({ onGo }: { onGo: (t: string) => void }) {
     <div>
       <div className="relative overflow-hidden px-4 pb-7 pt-3 text-white">
         <Thumb name="hero" alt="" className="absolute inset-0" sizes="440px" priority />
-        <div className="absolute inset-0 bg-gradient-to-b from-indigo-700/85 to-sky-600/80" />
+        <div className="absolute inset-0 bg-indigo-700/85" />
         <div className="relative">
           <p className="text-sm/relaxed text-white/85">Bonjour 👋</p>
           <h2 className="font-display text-xl font-bold drop-shadow">Bienvenue {aCommune(name)}</h2>
@@ -278,7 +278,7 @@ function Accueil({ onGo }: { onGo: (t: string) => void }) {
               onClick={() => setAnim(a)}
               className="w-40 shrink-0 snap-start overflow-hidden rounded-2xl border border-navy-900/8 bg-white text-left shadow-sm transition active:scale-95"
             >
-              <Thumb name={a.image} emoji={a.e} alt={a.t} className={cn("h-20 w-full bg-gradient-to-br", a.grad)} sizes="160px" />
+              <Thumb name={a.image} emoji={a.e} alt={a.t} className={cn("h-20 w-full", a.grad)} sizes="160px" />
               <div className="p-2.5">
                 <p className="truncate text-sm font-semibold text-navy-900">{a.t}</p>
                 <p className="text-xs text-navy-500">{a.d}</p>
@@ -295,7 +295,7 @@ function Accueil({ onGo }: { onGo: (t: string) => void }) {
       >
         <button
           onClick={() => setShop(featured)}
-          className="mb-3 flex w-full items-center gap-3 overflow-hidden rounded-2xl border border-teal-200 bg-gradient-to-br from-teal-50 to-cyan-50 p-3 text-left shadow-sm transition active:scale-[0.99]"
+          className="mb-3 flex w-full items-center gap-3 overflow-hidden rounded-2xl border border-teal-200 bg-teal-50 p-3 text-left shadow-sm transition active:scale-[0.99]"
         >
           <Thumb name={featured.image} emoji={featured.e} alt={featured.t} className="h-14 w-14 shrink-0 rounded-2xl" sizes="56px" />
           <div className="min-w-0 flex-1">
@@ -315,7 +315,7 @@ function Accueil({ onGo }: { onGo: (t: string) => void }) {
               onClick={() => setShop(c)}
               className="w-36 shrink-0 snap-start overflow-hidden rounded-2xl border border-navy-900/8 bg-white text-left shadow-sm transition active:scale-95"
             >
-              <Thumb name={c.image} emoji={c.e} alt={c.t} className="h-16 w-full bg-gradient-to-br from-teal-100 to-cyan-100" sizes="144px" />
+              <Thumb name={c.image} emoji={c.e} alt={c.t} className="h-16 w-full bg-teal-100" sizes="144px" />
               <div className="p-2.5">
                 <p className="truncate text-sm font-semibold text-navy-900">{c.t}</p>
                 <p className="truncate text-[11px] text-navy-500">{c.tagline}</p>
@@ -351,12 +351,12 @@ function Accueil({ onGo }: { onGo: (t: string) => void }) {
       <LightSheet open={!!anim} onClose={() => setAnim(null)} title={anim?.t ?? ""}>
         {anim && (
           <div>
-            <Thumb name={anim.image} emoji={anim.e} alt={anim.t} className={cn("mb-3 h-32 w-full rounded-2xl bg-gradient-to-br", anim.grad)} sizes="400px" />
+            <Thumb name={anim.image} emoji={anim.e} alt={anim.t} className={cn("mb-3 h-32 w-full rounded-2xl", anim.grad)} sizes="400px" />
             <p className="text-sm font-semibold text-indigo-600">{anim.d}</p>
             <p className="mt-1 text-sm text-navy-600">{anim.desc}</p>
             <button
               onClick={() => { toast("Ajouté à votre agenda 📅", "success"); setAnim(null); }}
-              className="mt-4 w-full rounded-xl bg-gradient-to-r from-indigo-600 to-sky-500 py-2.5 text-sm font-semibold text-white"
+              className="mt-4 w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white"
             >
               Ajouter à mon agenda
             </button>
@@ -367,7 +367,7 @@ function Accueil({ onGo }: { onGo: (t: string) => void }) {
       <LightSheet open={!!actu} onClose={() => setActu(null)} title={actu?.t ?? ""}>
         {actu && (
           <div>
-            <Thumb name={actu.image} emoji={actu.e} alt={actu.t} className="mb-3 h-28 w-full rounded-2xl bg-gradient-to-br from-indigo-100 to-sky-100" sizes="400px" />
+            <Thumb name={actu.image} emoji={actu.e} alt={actu.t} className="mb-3 h-28 w-full rounded-2xl bg-indigo-100" sizes="400px" />
             <p className="flex items-center gap-1.5 text-sm font-semibold text-indigo-600"><CalendarClock className="h-4 w-4" /> {actu.d}</p>
             <p className="mt-1.5 text-sm/relaxed text-navy-600">{actu.desc}</p>
             <button
@@ -472,7 +472,7 @@ function AutourDeMoi() {
           );
         })}
       </div>
-      <p className="mt-2 text-[11px] text-navy-400">💡 Un problème déjà signalé ? Votre « +1 » le fait remonter dans la file de la mairie.</p>
+      <p className="mt-2 text-[11px] text-navy-400"> Un problème déjà signalé ? Votre « +1 » le fait remonter dans la file de la mairie.</p>
     </div>
   );
 }
@@ -540,7 +540,7 @@ function WasteFlow({ kind, onBack, onDone }: { kind: WasteKind; onBack: () => vo
             onClick={() => setPhoto((p) => !p)}
             className={cn(
               "flex h-36 w-full items-center justify-center rounded-2xl border-2 border-dashed transition",
-              photo ? "border-indigo-400 bg-gradient-to-br from-indigo-100 to-sky-100" : "border-navy-900/15 bg-white",
+              photo ? "border-indigo-400 bg-indigo-100" : "border-navy-900/15 bg-white",
             )}
           >
             {photo ? (
@@ -562,7 +562,7 @@ function WasteFlow({ kind, onBack, onDone }: { kind: WasteKind; onBack: () => vo
             disabled={!photo}
             className={cn(
               "mt-4 w-full rounded-xl py-3 text-sm font-semibold text-white transition",
-              photo ? "bg-gradient-to-r from-indigo-600 to-sky-500 shadow-lg shadow-indigo-500/25" : "bg-navy-300",
+              photo ? "bg-indigo-600" : "bg-navy-300",
             )}
           >
             Continuer
@@ -595,13 +595,13 @@ function WasteFlow({ kind, onBack, onDone }: { kind: WasteKind; onBack: () => vo
             placeholder={locating ? "Localisation en cours…" : "Adresse du problème"}
             className="mt-3 h-10 w-full rounded-xl border border-navy-900/12 bg-white px-3 text-sm text-navy-900 placeholder:text-navy-300 focus:border-indigo-400 focus:outline-none"
           />
-          <p className="mt-2 text-[11px] text-navy-400">📍 Carte interactive : touchez pour ajuster l'épingle. Position arrondie — votre domicile n'est jamais transmis.</p>
+          <p className="mt-2 text-[11px] text-navy-400"> Carte interactive : touchez pour ajuster l'épingle. Position arrondie — votre domicile n'est jamais transmis.</p>
           <button
             onClick={() => setStep(3)}
             disabled={locating}
             className={cn(
               "mt-4 w-full rounded-xl py-3 text-sm font-semibold text-white transition",
-              !locating ? "bg-gradient-to-r from-indigo-600 to-sky-500 shadow-lg shadow-indigo-500/25" : "bg-navy-300",
+              !locating ? "bg-indigo-600" : "bg-navy-300",
             )}
           >
             Continuer
@@ -649,7 +649,7 @@ function WasteFlow({ kind, onBack, onDone }: { kind: WasteKind; onBack: () => vo
             <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             Photo vérifiée par un agent avant publication. Données conservées le temps du traitement (RGPD).
           </p>
-          <button onClick={submit} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-500 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25">
+          <button onClick={submit} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white">
             <Send className="h-4 w-4" /> Envoyer le signalement
           </button>
         </>
@@ -679,7 +679,7 @@ function WasteDone({ id, onNew, onTrack }: { id: string; onNew: () => void; onTr
         <p className="mb-3 text-sm font-semibold text-navy-900">Suivi en direct</p>
         <LightSteps steps={wasteSteps(report.status)} />
         {report.status === "resolu" && report.photoAfter && (
-          <div className="mt-3 flex items-center gap-2 rounded-xl bg-gradient-to-r from-lime/20 to-emerald-100 px-3 py-2.5">
+          <div className="mt-3 flex items-center gap-2 rounded-xl bg-lime/20 px-3 py-2.5">
             <Camera className="h-4 w-4 shrink-0" style={{ color: "#3f6212" }} />
             <p className="text-xs font-medium" style={{ color: "#3f6212" }}>Photo « après » disponible : le lieu est propre. Merci ! 🌱</p>
           </div>
@@ -712,7 +712,7 @@ function WasteDone({ id, onNew, onTrack }: { id: string; onNew: () => void; onTr
       )}
 
       <p className="mt-3 text-center text-xs text-navy-400">
-        💡 Côté console mairie, qualifiez puis clôturez : le suivi ci-dessus avance tout seul.
+        Côté console mairie, qualifiez puis clôturez : le suivi ci-dessus avance tout seul.
       </p>
       <div className="mt-4 flex gap-2">
         <button onClick={onNew} className="flex-1 rounded-xl border border-navy-900/15 py-2.5 text-sm font-medium text-navy-700">
@@ -767,7 +767,7 @@ function SignalerAutre({ onTrack, onBack }: { onTrack: () => void; onBack: () =>
           <LightSteps steps={reportSteps(created.status)} />
         </AppCard>
         <p className="mt-3 text-center text-xs text-navy-400">
-          💡 Côté back-office, faites avancer le statut : le suivi ci-dessus se met à jour tout seul.
+          Côté back-office, faites avancer le statut : le suivi ci-dessus se met à jour tout seul.
         </p>
         <div className="mt-4 flex gap-2">
           <button onClick={() => { setDoneId(null); setPhoto(false); setAddress(""); setDesc(""); }} className="flex-1 rounded-xl border border-navy-900/15 py-2.5 text-sm font-medium text-navy-700">
@@ -815,7 +815,7 @@ function SignalerAutre({ onTrack, onBack }: { onTrack: () => void; onBack: () =>
         onClick={() => setPhoto((p) => !p)}
         className={cn(
           "flex h-28 w-full items-center justify-center rounded-2xl border-2 border-dashed transition",
-          photo ? "border-indigo-400 bg-gradient-to-br from-indigo-100 to-sky-100" : "border-navy-900/15 bg-white",
+          photo ? "border-indigo-400 bg-indigo-100" : "border-navy-900/15 bg-white",
         )}
       >
         {photo ? (
@@ -854,7 +854,7 @@ function SignalerAutre({ onTrack, onBack }: { onTrack: () => void; onBack: () =>
         className="mt-3 w-full resize-none rounded-xl border border-navy-900/12 bg-white px-3 py-2 text-sm text-navy-900 placeholder:text-navy-300 focus:border-indigo-400 focus:outline-none"
       />
 
-      <button onClick={submit} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-500 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25">
+      <button onClick={submit} className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white">
         <Send className="h-4 w-4" /> Envoyer le signalement
       </button>
     </div>
@@ -974,7 +974,7 @@ function Demarches() {
             </button>
           ))}
         </div>
-        <p className="mt-2 text-xs text-navy-400">💡 La démarche déposée arrive aussitôt côté mairie pour instruction.</p>
+        <p className="mt-2 text-xs text-navy-400"> La démarche déposée arrive aussitôt côté mairie pour instruction.</p>
       </AppSection>
 
       <ProcedureSheet proc={proc} onClose={() => setProcId(null)} />
@@ -1005,7 +1005,7 @@ function ProcedureSheet({ proc, onClose }: { proc: Procedure | null; onClose: ()
 
   const submit = () => {
     submitComplement(proc.id);
-    toast("Compléments transmis à la mairie ✅", "success");
+    toast("Compléments transmis à la mairie", "success");
     onClose();
   };
 
@@ -1092,7 +1092,7 @@ function ProcedureSheet({ proc, onClose }: { proc: Procedure | null; onClose: ()
             disabled={pendingUploads.length > 0}
             className={cn(
               "w-full rounded-xl py-3 text-sm font-semibold text-white",
-              pendingUploads.length > 0 ? "cursor-not-allowed bg-navy-200" : "bg-gradient-to-r from-indigo-600 to-sky-500 shadow-lg shadow-indigo-500/25",
+              pendingUploads.length > 0 ? "cursor-not-allowed bg-navy-200" : "bg-indigo-600",
             )}
           >
             {pendingUploads.length > 0 ? `Fournissez ${pendingUploads.length} pièce(s) pour continuer` : "Envoyer les compléments"}
@@ -1118,7 +1118,7 @@ function ProcedureSheet({ proc, onClose }: { proc: Procedure | null; onClose: ()
         )}
 
         <p className="text-center text-[11px] text-navy-400">
-          💡 Côté mairie, l'agent peut demander un complément : il apparaîtra ici instantanément.
+          Côté mairie, l'agent peut demander un complément : il apparaîtra ici instantanément.
         </p>
       </div>
     </LightSheet>
@@ -1208,7 +1208,7 @@ function Reserver() {
           </div>
         </div>
 
-        <button onClick={() => { createBooking({ resource, date: new Date().toISOString(), slot, applicant: "Vous (citoyen démo)", people }); setDone(true); }} className="mt-5 w-full rounded-xl bg-gradient-to-r from-indigo-600 to-sky-500 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25">
+        <button onClick={() => { createBooking({ resource, date: new Date().toISOString(), slot, applicant: "Vous (citoyen démo)", people }); setDone(true); }} className="mt-5 w-full rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white">
           Demander la réservation
         </button>
       </AppSection>
@@ -1279,7 +1279,7 @@ function ManageBookingSheet({ booking, onClose }: { booking: RoomBooking | null;
 
               {booking.status === "validee" && (
                 <p className="rounded-lg bg-amber-50 px-2.5 py-1.5 text-xs text-amber-800">
-                  ⚠️ Modifier une réservation validée la replace en attente de validation par la mairie.
+                  Modifier une réservation validée la replace en attente de validation par la mairie.
                 </p>
               )}
 
@@ -1287,7 +1287,7 @@ function ManageBookingSheet({ booking, onClose }: { booking: RoomBooking | null;
                 <button onClick={() => setConfirmCancel(true)} className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-red-200 bg-red-50 py-2.5 text-sm font-medium text-red-600">
                   <Trash2 className="h-4 w-4" /> Annuler
                 </button>
-                <button onClick={save} className="flex flex-[1.4] items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-500 py-2.5 text-sm font-semibold text-white">
+                <button onClick={save} className="flex flex-[1.4] items-center justify-center gap-1.5 rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white">
                   <Check className="h-4 w-4" /> Enregistrer
                 </button>
               </div>
@@ -1323,7 +1323,7 @@ function Agenda() {
             {notifications.map((n) => (
               <AppCard key={n.id}>
                 <div className="flex items-start gap-2.5">
-                  <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-indigo-500" />
+                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-indigo-500" />
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold text-navy-900">{n.title}</p>
                     <p className="text-xs text-navy-500">{n.body}</p>

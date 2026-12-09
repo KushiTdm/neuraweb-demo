@@ -14,9 +14,9 @@ export interface SiteTab {
 }
 
 const HEADER_GRADIENT: Record<VerticalId, string> = {
-  collectivite: "from-indigo-600 to-sky-500",
-  restaurant: "from-amber-500 to-orange-500",
-  hotel: "from-teal-600 to-cyan-500",
+  collectivite: "bg-indigo-600",
+  restaurant: "bg-amber-500",
+  hotel: "bg-teal-600",
 };
 const ACCENT_TEXT: Record<VerticalId, string> = {
   collectivite: "text-indigo-700",
@@ -52,7 +52,7 @@ export function SiteShell({
       <LiveToast vertical={vertical} audience="app" theme="light" />
 
       <header className="sticky top-0 z-20 border-b border-navy-900/8 bg-white/95 backdrop-blur">
-        <div className={cn("flex items-center gap-2 bg-gradient-to-r px-4 py-2.5 text-white", HEADER_GRADIENT[vertical])}>
+        <div className={cn("flex items-center gap-2 px-4 py-2.5 text-white", HEADER_GRADIENT[vertical])}>
           <VerticalIcon id={vertical} className="h-6 w-6" />
           <div className="min-w-0">
             <p className="truncate text-sm font-bold leading-tight">{v.appName}</p>

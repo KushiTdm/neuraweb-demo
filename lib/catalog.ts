@@ -85,6 +85,16 @@ export const NEED_IDS = Object.keys(NEEDS) as NeedId[];
 
 /* ── Démos ─────────────────────────────────────────────────────────────── */
 
+/** Variante montrée par une démo, rattachée à une offre de neuraweb.fr (jamais de prix ici). */
+export type Tier = "starter" | "business" | "premium" | "carte";
+
+export const TIER_LABEL: Record<Tier, string> = {
+  starter: "Variante vitrine · Pack Starter",
+  business: "Variante avec gestion · Pack Business",
+  premium: "Variante complète · sur mesure",
+  carte: "À la carte : vos fonctionnalités",
+};
+
 export interface DemoDef {
   id: string;
   name: string;
@@ -99,11 +109,21 @@ export interface DemoDef {
   template?: string;
   /** autres secteurs pour lesquels cette démo reste un exemple parlant (sinon : son secteur seulement) */
   alsoFor?: SectorId[];
+  /** variante / offre que la démo illustre */
+  tier: Tier;
+  /** démo à la carte : habillage du kit (l'adresse reçoit ?s=, ?m= et ?from=) */
+  skin?: KitSkin;
+  /**
+   * Démo modulaire autonome (même contrat que le kit : ?m=, ?v=, ?from=, ?lang=) :
+   * modules du site qui montrent chaque besoin. Sans besoin coché : variante Business.
+   */
+  modules?: Partial<Record<NeedId, string[]>>;
 }
 
 export const DEMOS: DemoDef[] = [
   {
     id: "collectivite",
+    tier: "premium",
     name: "Mairie de Néauville",
     sectors: ["collectivite"],
     kind: "suite",
@@ -114,6 +134,7 @@ export const DEMOS: DemoDef[] = [
   },
   {
     id: "restaurant",
+    tier: "premium",
     name: "La Table d'Henri",
     sectors: ["restaurant"],
     kind: "suite",
@@ -124,6 +145,7 @@ export const DEMOS: DemoDef[] = [
   },
   {
     id: "hotel",
+    tier: "premium",
     name: "Hôtel Lumen",
     sectors: ["hotel"],
     alsoFor: ["tourisme"],
@@ -135,6 +157,7 @@ export const DEMOS: DemoDef[] = [
   },
   {
     id: "maison-eclat",
+    tier: "premium",
     name: "Maison Éclat",
     sectors: ["hotel"],
     alsoFor: ["tourisme"],
@@ -146,6 +169,7 @@ export const DEMOS: DemoDef[] = [
   },
   {
     id: "jardin-dor",
+    tier: "business",
     name: "Le Jardin d'Or",
     sectors: ["restaurant"],
     kind: "site",
@@ -157,6 +181,7 @@ export const DEMOS: DemoDef[] = [
   },
   {
     id: "loree-spa",
+    tier: "business",
     name: "L'Orée",
     sectors: ["beaute"],
     alsoFor: ["sante"],
@@ -169,6 +194,7 @@ export const DEMOS: DemoDef[] = [
   },
   {
     id: "eclat-nails",
+    tier: "business",
     name: "Maison Éclat Nail Studio",
     sectors: ["beaute"],
     kind: "site",
@@ -180,6 +206,7 @@ export const DEMOS: DemoDef[] = [
   },
   {
     id: "osteo-paris",
+    tier: "business",
     name: "OstéoParis",
     sectors: ["sante"],
     alsoFor: ["autre"],
@@ -192,6 +219,7 @@ export const DEMOS: DemoDef[] = [
   },
   {
     id: "box-crossfit",
+    tier: "business",
     name: "The Box CrossFit",
     sectors: ["sport"],
     alsoFor: ["autre"],
@@ -203,7 +231,56 @@ export const DEMOS: DemoDef[] = [
     template: "box-crossfit",
   },
   {
+    id: "may-chieu",
+    tier: "carte",
+    name: "Mây Chiều Homestay",
+    sectors: ["hotel"],
+    alsoFor: ["tourisme"],
+    kind: "site",
+    url: "https://may-chieu-homestay.san3neb.workers.dev",
+    image: "/assets/portfolio/may-chieu.webp",
+    summary: "Maison d'hôtes à Đà Lạt : seules les fonctionnalités cochées s'affichent (réservation à la nuit, extras, messagerie, guide du séjour hors ligne, console de gestion), les autres se débloquent avec l'offre correspondante.",
+    shows: ["vitrine", "visibilite", "reservation", "vente", "gestion", "app", "multilingue", "assistant", "automatisation", "conformite"],
+    modules: {
+      visibilite: ["seo", "avis"],
+      vitrine: ["galerie"],
+      reservation: ["reservation", "extras"],
+      vente: ["extras"],
+      gestion: ["gestion", "messagerie"],
+      app: ["guide"],
+      multilingue: ["multilingue"],
+      assistant: ["assistant"],
+      automatisation: ["automatisation"],
+      conformite: ["conformite"],
+    },
+  },
+  {
+    id: "bep-nha",
+    tier: "carte",
+    name: "Bếp Nhà · atelier de cuisine",
+    sectors: ["tourisme"],
+    alsoFor: ["restaurant"],
+    kind: "site",
+    url: "https://bep-nha-cooking-studio.san3neb.workers.dev",
+    image: "/assets/portfolio/bep-nha.webp",
+    summary: "Cours de cuisine à Hanoï : seules les fonctionnalités cochées s'affichent (sessions à places limitées et liste d'attente, cours privés sur devis, bons cadeaux en PDF, check-in par QR code), les autres se débloquent avec l'offre correspondante.",
+    shows: ["vitrine", "visibilite", "reservation", "vente", "gestion", "app", "multilingue", "assistant", "automatisation", "conformite"],
+    modules: {
+      visibilite: ["seo", "avis"],
+      vitrine: ["galerie"],
+      reservation: ["reservation", "prive"],
+      vente: ["cadeaux"],
+      gestion: ["gestion"],
+      app: ["notifications"],
+      multilingue: ["multilingue"],
+      assistant: ["assistant"],
+      automatisation: ["automatisation"],
+      conformite: ["conformite"],
+    },
+  },
+  {
     id: "beyond-mekong",
+    tier: "business",
     name: "Beyond the Mekong",
     sectors: ["tourisme"],
     kind: "site",
@@ -215,6 +292,7 @@ export const DEMOS: DemoDef[] = [
   },
   {
     id: "urbx",
+    tier: "premium",
     name: "UrbX",
     sectors: ["commerce"],
     alsoFor: ["autre"],
@@ -227,6 +305,7 @@ export const DEMOS: DemoDef[] = [
   },
   {
     id: "minimal-store",
+    tier: "premium",
     name: "Minimal Store",
     sectors: ["commerce"],
     alsoFor: ["autre"],
@@ -239,6 +318,7 @@ export const DEMOS: DemoDef[] = [
   },
   {
     id: "verne-paris",
+    tier: "premium",
     name: "Verne Paris",
     sectors: ["commerce"],
     kind: "site",
@@ -247,9 +327,144 @@ export const DEMOS: DemoDef[] = [
     summary: "Tailleur parisien : on compose sa tenue en touchant les vêtements du modèle, prix mis à jour en direct.",
     shows: ["vente", "vitrine"],
   },
+  {
+    id: "lumiere",
+    tier: "starter",
+    name: "Lumière",
+    sectors: ["commerce"],
+    kind: "site",
+    url: "https://lumiere-bijouterie.san3neb.workers.dev",
+    image: "/assets/portfolio/lumiere-bijouterie.webp",
+    summary: "Bijouterie : collections mises en scène, fiches produits et univers de marque soigné.",
+    shows: ["vitrine"],
+  },
 ];
 
-export const DEMO_IDS = DEMOS.map((d) => d.id);
+/* ── Démo à la carte (kit : un site, plusieurs habillages, modules choisis) ── */
+
+export type KitSkin = "artisan" | "fleuriste" | "coach";
+
+/** Mettre à true une fois le kit déployé sur Cloudflare (sinon : ni carte, ni lien). */
+export const KIT_LIVE = false;
+export const KIT_URL = "https://demo-a-la-carte.san3neb.workers.dev";
+
+/** Habillage du kit le plus parlant pour un secteur (aucun pour la mairie : sa démo couvre tout). */
+export const SECTOR_SKIN: Partial<Record<SectorId, KitSkin>> = {
+  autre: "artisan",
+  commerce: "fleuriste",
+  restaurant: "fleuriste",
+  sport: "coach",
+  beaute: "coach",
+  sante: "coach",
+  hotel: "coach",
+  tourisme: "coach",
+};
+
+/** Modules du kit qui montrent chaque besoin (voir docs/demos-a-la-carte/CONTRAT.md). */
+export const NEED_MODULES: Record<NeedId, string[]> = {
+  visibilite: ["seo", "avis"],
+  vitrine: ["galerie"],
+  menu: [],
+  reservation: ["reservation"],
+  vente: ["boutique", "devis", "cadeaux"],
+  gestion: ["gestion", "espace-client"],
+  information: [],
+  app: ["notifications"],
+  fidelite: ["fidelite"],
+  multilingue: ["multilingue"],
+  assistant: ["assistant"],
+  automatisation: ["automatisation"],
+  conformite: ["conformite"],
+};
+
+/** Offre de neuraweb.fr qui contient chaque besoin (nom + lien, jamais de prix). */
+export const NEED_OFFER: Record<NeedId, { name: string; href: string }> = {
+  visibilite: { name: "Option SEO · Pack de lancement", href: NEURAWEB_LINKS.web },
+  vitrine: { name: "Pack Starter", href: NEURAWEB_LINKS.web },
+  menu: { name: "Offre restaurants", href: NEURAWEB_LINKS.restaurants },
+  reservation: { name: "Pack Business", href: NEURAWEB_LINKS.web },
+  vente: { name: "Module e-commerce ou Pack Premium", href: NEURAWEB_LINKS.web },
+  gestion: { name: "Pack Business", href: NEURAWEB_LINKS.web },
+  information: { name: "Offre collectivités", href: NEURAWEB_LINKS.publicSector },
+  app: { name: "PWA installable · Application mobile", href: NEURAWEB_LINKS.mobile },
+  fidelite: { name: "Pack Premium (sur mesure)", href: NEURAWEB_LINKS.web },
+  multilingue: { name: "Option Version anglaise", href: NEURAWEB_LINKS.web },
+  assistant: { name: "Intégration IA", href: NEURAWEB_LINKS.ai },
+  automatisation: { name: "Automatisation", href: NEURAWEB_LINKS.automation },
+  conformite: { name: "Option Mesure d'audience + consentement", href: NEURAWEB_LINKS.web },
+};
+
+const KIT_SKINS: { skin: KitSkin; name: string; sectors: SectorId[]; summary: string; shows: NeedId[] }[] = [
+  {
+    skin: "artisan",
+    name: "Morel & Fils · à la carte",
+    sectors: ["autre"],
+    summary: "Plombier-chauffagiste : seules les fonctionnalités que vous avez cochées sont affichées, les autres se débloquent d'un clic avec l'offre correspondante.",
+    shows: ["vitrine", "visibilite", "reservation", "vente", "gestion", "app", "multilingue", "assistant", "automatisation", "conformite"],
+  },
+  {
+    skin: "fleuriste",
+    name: "Atelier Pétale · à la carte",
+    sectors: ["commerce"],
+    summary: "Fleuriste : retrait ou livraison, bouquet composé en direct, bons cadeaux, carte de fidélité. Vous choisissez les modules affichés.",
+    shows: ["vitrine", "visibilite", "vente", "gestion", "fidelite", "app", "multilingue", "automatisation", "conformite"],
+  },
+  {
+    skin: "coach",
+    name: "Studio Ancrage · à la carte",
+    sectors: ["sport"],
+    summary: "Coach et yoga : planning à places limitées, liste d'attente, carnets de séances, rappels. Vous choisissez les modules affichés.",
+    shows: ["vitrine", "visibilite", "reservation", "vente", "gestion", "fidelite", "app", "multilingue", "assistant", "automatisation", "conformite"],
+  },
+];
+
+/** Adresse « à la carte » : modules des besoins cochés (sinon variante Business), profil, langue. */
+function carteUrl(
+  base: string,
+  map: Partial<Record<NeedId, string[]>>,
+  needs: NeedId[],
+  ref: string | null | undefined,
+  first: Record<string, string> = {},
+  extra: string[] = [],
+): string {
+  const mods = [...new Set([...needs.flatMap((n) => map[n] ?? []), ...extra])];
+  const q = new URLSearchParams(first);
+  if (mods.length) q.set("m", mods.join(","));
+  else q.set("v", "business");
+  if (ref) q.set("from", ref);
+  q.set("lang", "fr");
+  return `${base.replace(/\/$/, "")}/?${q.toString()}`;
+}
+
+/** Adresse du kit : habillage, modules des besoins cochés (sinon variante Business), profil. */
+export function kitUrl(skin: KitSkin, needs: NeedId[], ref?: string | null, extra: string[] = []): string {
+  return carteUrl(KIT_URL, NEED_MODULES, needs, ref, { s: skin }, extra);
+}
+
+/** Lien d'une démo pour ce visiteur : kit, démo modulaire (modules cochés) ou adresse fixe. */
+export function demoHref(d: DemoDef, needs: NeedId[], ref?: string | null): string {
+  if (d.skin) return kitUrl(d.skin, needs, ref);
+  if (d.modules) return carteUrl(d.url, d.modules, needs, ref);
+  return d.url;
+}
+
+const KIT_DEMOS: DemoDef[] = KIT_LIVE
+  ? KIT_SKINS.map((k) => ({
+      id: `carte-${k.skin}`,
+      tier: "carte" as const,
+      name: k.name,
+      sectors: k.sectors,
+      kind: "site" as const,
+      url: `${KIT_URL}/?s=${k.skin}`,
+      image: `/assets/portfolio/carte-${k.skin}.webp`,
+      summary: k.summary,
+      shows: k.shows,
+      skin: k.skin,
+    }))
+  : [];
+
+export const ALL_DEMOS: DemoDef[] = [...KIT_DEMOS, ...DEMOS];
+export const DEMO_IDS = [...KIT_SKINS.map((k) => `carte-${k.skin}`), ...DEMOS.map((d) => d.id)];
 export const TEMPLATE_IDS = DEMOS.flatMap((d) => (d.template ? [d.template] : []));
 
 /* ── Offres NeuraWeb (sans prix) ───────────────────────────────────────── */
@@ -276,7 +491,7 @@ const SECTOR_OFFER: Partial<Record<SectorId, string>> = { collectivite: "collect
 
 /** Démos recommandées : secteur d'abord, puis nombre de besoins couverts. */
 export function recommendDemos(sector: SectorId | null, needs: NeedId[], limit = 4): DemoDef[] {
-  const scored = DEMOS.map((d, i) => {
+  const scored = ALL_DEMOS.map((d, i) => {
     const inSector = sector ? d.sectors.includes(sector) : false;
     // Hors secteur : seulement les démos déclarées parlantes pour ce secteur (pas la mairie pour un salon)
     const related = sector ? (d.alsoFor?.includes(sector) ?? false) : true;
@@ -287,6 +502,25 @@ export function recommendDemos(sector: SectorId | null, needs: NeedId[], limit =
     .filter((x) => x.inSector || (x.related && x.covered > 0 && x.covered >= Math.min(2, needs.length)))
     .sort((a, b) => b.score - a.score);
   return scored.map((x) => x.d).slice(0, limit);
+}
+
+/** Autres variantes du même secteur (une par niveau absent des recommandations). */
+export function otherVariants(sector: SectorId | null, shown: DemoDef[]): DemoDef[] {
+  if (!sector) return [];
+  const ids = new Set(shown.map((d) => d.id));
+  const tiers = new Set(shown.map((d) => d.tier));
+  const out: DemoDef[] = [];
+  for (const d of ALL_DEMOS) {
+    if (ids.has(d.id) || tiers.has(d.tier) || !d.sectors.includes(sector)) continue;
+    tiers.add(d.tier);
+    out.push(d);
+  }
+  return out;
+}
+
+/** Besoins cochés qu'aucune des démos recommandées ne montre. */
+export function uncoveredNeeds(needs: NeedId[], shown: DemoDef[]): NeedId[] {
+  return needs.filter((n) => !shown.some((d) => d.shows.includes(n)));
 }
 
 /** Offres utiles, sans doublon, la page du secteur en premier. */

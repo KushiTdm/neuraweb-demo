@@ -21,7 +21,7 @@ import {
   ArrowRight,
   Check,
   Cog,
-  Sparkles,
+  Lightbulb,
   Trash2,
   Truck,
   BarChart3,
@@ -723,7 +723,7 @@ function WasteTerrain() {
                   <p className="mt-1 text-center text-[11px] text-white/40">Avant — photo du citoyen</p>
                 </div>
                 <div>
-                  <div className="flex h-28 flex-col items-center justify-center gap-1 rounded-xl border border-lime/25 bg-gradient-to-br from-lime/15 to-emerald-500/10">
+                  <div className="flex h-28 flex-col items-center justify-center gap-1 rounded-xl border border-lime/25 bg-lime/15">
                     <Check className="h-6 w-6 text-lime" />
                     <p className="text-xs font-medium text-lime">Lieu nettoyé</p>
                     {lastDone.resolvedAt && <RelativeTime iso={lastDone.resolvedAt} className="text-[10px] text-white/40" />}
@@ -795,7 +795,7 @@ function WasteStats() {
 
         <div className="space-y-4">
           <Card>
-            <CardHeader title="Points noirs & suggestions" subtitle="Décisions d'équipement fondées sur le comptage" icon={<Sparkles className="h-4 w-4" />} />
+            <CardHeader title="Points noirs & suggestions" subtitle="Décisions d'équipement fondées sur le comptage" icon={<Lightbulb className="h-4 w-4" />} />
             <div className="divide-y divide-white/5">
               {WASTE_BLACKSPOTS.map((b) => (
                 <div key={b.place} className="flex items-start gap-3 px-4 py-3">
@@ -805,7 +805,7 @@ function WasteStats() {
                       {b.place} <span className="text-white/40">· {b.count90d} signalements / 90 j</span>
                     </p>
                     <p className="text-xs text-white/45">{b.context}</p>
-                    <p className="mt-1 inline-flex rounded-full bg-indigo-500/15 px-2 py-0.5 text-[11px] font-medium text-indigo-200">💡 {b.suggestion}</p>
+                    <p className="mt-1 inline-flex rounded-full bg-indigo-500/15 px-2 py-0.5 text-[11px] font-medium text-indigo-200"> {b.suggestion}</p>
                   </div>
                 </div>
               ))}
@@ -1106,7 +1106,7 @@ function Conformite() {
         </div>
       </Modal>
       <Card className="flex items-start gap-3 p-5">
-        <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-cyan-300" />
+        <Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-cyan-300" />
         <div>
           <p className="text-sm font-semibold text-white">Transparence IA (AI Act, art. 50)</p>
           <p className="mt-1 text-sm text-white/55">
@@ -1152,7 +1152,7 @@ function Publier() {
     if (!title.trim()) return toast("Donnez un titre à la publication", "warn");
     if (!channels.length) return toast("Choisissez au moins un canal", "warn");
     publishPost({ kind, title, body, channels, untilDays: kind === "actu" ? undefined : untilDays });
-    toast(kind === "alerte" ? "Alerte publiée ⚠️ — visible sur le site" : "Publication en ligne ✅", "success");
+    toast(kind === "alerte" ? "Alerte publiée — visible sur le site" : "Publication en ligne", "success");
     setTitle("");
     setBody("");
     setClientView("site");
