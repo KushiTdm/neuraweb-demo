@@ -345,7 +345,7 @@ export const DEMOS: DemoDef[] = [
 export type KitSkin = "artisan" | "fleuriste" | "coach";
 
 /** Mettre à true une fois le kit déployé sur Cloudflare (sinon : ni carte, ni lien). */
-export const KIT_LIVE = false;
+export const KIT_LIVE = true;
 export const KIT_URL = "https://demo-a-la-carte.san3neb.workers.dev";
 
 /** Habillage du kit le plus parlant pour un secteur (aucun pour la mairie : sa démo couvre tout). */
