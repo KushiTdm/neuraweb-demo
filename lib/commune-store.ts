@@ -74,7 +74,7 @@ export const useCommuneStore = create<CommuneState>()(
       clientView: "site",
       siteSection: "accueil",
       appTab: "accueil",
-      mobilePanel: "admin",
+      mobilePanel: "client",
       a11yLarge: false,
       a11yContrast: false,
 

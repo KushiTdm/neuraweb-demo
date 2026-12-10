@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Wifi } from "lucide-react";
 import { Logo } from "./brand";
@@ -9,6 +10,8 @@ import { SplitView, type ClientOption } from "./split-view";
 import { VERTICALS } from "@/lib/verticals";
 import type { VerticalId } from "@/lib/types";
 import { VerticalIcon } from "@/components/brand/icons";
+import { BookingCta } from "./booking-cta";
+import { HubHandoff } from "./hub-handoff";
 
 /** Coque d'un hub vertical : barre + Split View (back-office + surface usager) + mode présentation. */
 export function HubShell({
@@ -43,6 +46,13 @@ export function HubShell({
   switcherLabel?: string;
 }) {
   const v = VERTICALS[vertical];
+  // Onglet mobile : piloté par le parent s'il le souhaite, sinon ici (départ côté client)
+  const [tabState, setTabState] = useState<"admin" | "client">("client");
+  const tab = mobileTab ?? tabState;
+  const setTab = (t: "admin" | "client") => {
+    setTabState(t);
+    onMobileTabChange?.(t);
+  };
   const clientWord = v.clientSurface === "phone" ? "l'app mobile" : "le site web";
   return (
     <div className="min-h-screen">
@@ -58,10 +68,11 @@ export function HubShell({
           </div>
           <VerticalSwitcher current={vertical} label={switcherLabel} />
           <div className="ml-auto flex items-center gap-2">
-            <span className="hidden items-center gap-1.5 rounded-full border border-lime/25 bg-lime/10 px-2.5 py-1 text-[11px] font-medium text-lime md:inline-flex">
+            <span className="hidden items-center gap-1.5 rounded-full border border-lime/25 bg-lime/10 px-2.5 py-1 text-[11px] font-medium text-lime xl:inline-flex">
               <Wifi className="h-3.5 w-3.5" /> Synchro temps réel
             </span>
             {presentationControl ?? <PresentationModeButton vertical={vertical} />}
+            <BookingCta />
           </div>
         </div>
       </header>
@@ -86,10 +97,11 @@ export function HubShell({
           clientOptions={clientOptions}
           activeClient={activeClient}
           onClientChange={onClientChange}
-          mobileTab={mobileTab}
-          onMobileTabChange={onMobileTabChange}
+          mobileTab={tab}
+          onMobileTabChange={setTab}
         />
       </main>
+      <HubHandoff vertical={vertical} onShowAdmin={() => setTab("admin")} />
     </div>
   );
 }

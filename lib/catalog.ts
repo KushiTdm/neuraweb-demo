@@ -156,6 +156,72 @@ export const DEMOS: DemoDef[] = [
     shows: ["reservation", "gestion", "app", "assistant"],
   },
   {
+    id: "salon-ondine",
+    tier: "business",
+    name: "Salon Ondine",
+    sectors: ["beaute"],
+    kind: "suite",
+    url: "/n/beaute",
+    image: "/assets/demo-beaute.webp",
+    summary: "Une cliente prend rendez-vous sur son téléphone ; il s'affiche dans le planning de la coiffeuse, qui l'accepte d'un clic.",
+    shows: ["reservation", "gestion", "vitrine", "fidelite"],
+  },
+  {
+    id: "cabinet-tilleuls",
+    tier: "business",
+    name: "Cabinet des Tilleuls",
+    sectors: ["sante"],
+    kind: "suite",
+    url: "/n/sante",
+    image: "/assets/demo-sante.webp",
+    summary: "Un patient demande un premier bilan ; la demande arrive dans l'agenda de la semaine du praticien, qui la valide.",
+    shows: ["reservation", "gestion", "conformite", "vitrine"],
+  },
+  {
+    id: "hangar-21",
+    tier: "business",
+    name: "Hangar 21",
+    sectors: ["sport"],
+    kind: "suite",
+    url: "/n/sport",
+    image: "/assets/demo-sport.webp",
+    summary: "Un futur adhérent réserve une séance d'essai ; la jauge du cours se met à jour et la coach valide l'essai.",
+    shows: ["reservation", "gestion", "app", "vitrine"],
+  },
+  {
+    id: "sentiers-vercors",
+    tier: "business",
+    name: "Sentiers du Vercors",
+    sectors: ["tourisme"],
+    kind: "suite",
+    url: "/n/tourisme",
+    image: "/assets/demo-tourisme.webp",
+    summary: "Un couple réserve deux places sur une sortie ; les places restantes du départ baissent et l'accompagnateur confirme.",
+    shows: ["reservation", "gestion", "vitrine"],
+  },
+  {
+    id: "fromagerie-bastide",
+    tier: "business",
+    name: "Fromagerie Bastide",
+    sectors: ["commerce"],
+    kind: "suite",
+    url: "/n/commerce",
+    image: "/assets/demo-commerce.webp",
+    summary: "Un client commande un plateau à retirer ; la commande arrive dans les colonnes de préparation et le stock baisse.",
+    shows: ["vente", "gestion", "vitrine"],
+  },
+  {
+    id: "verdier-electricite",
+    tier: "business",
+    name: "Verdier Électricité",
+    sectors: ["autre"],
+    kind: "suite",
+    url: "/n/artisan",
+    image: "/assets/demo-artisan.webp",
+    summary: "Une particulière demande une visite avec la photo de son tableau ; l'électricien la place dans sa tournée de la semaine.",
+    shows: ["reservation", "gestion", "vitrine", "automatisation"],
+  },
+  {
     id: "maison-eclat",
     tier: "premium",
     name: "Maison Éclat",
@@ -489,14 +555,23 @@ const OFFERS: Record<string, OfferDef> = {
 
 const SECTOR_OFFER: Partial<Record<SectorId, string>> = { collectivite: "collectivites", restaurant: "restaurants", hotel: "restaurants", sante: "sante" };
 
-/** Démos recommandées : secteur d'abord, puis nombre de besoins couverts. */
-export function recommendDemos(sector: SectorId | null, needs: NeedId[], limit = 4): DemoDef[] {
-  const scored = ALL_DEMOS.map((d, i) => {
+/** Site du portfolio (galerie à part, hors parcours de l'assistant). */
+export function isPortfolio(d: DemoDef): boolean {
+  return d.kind === "site" && !d.skin && !d.modules;
+}
+
+/**
+ * Démos recommandées : la démo connectée phare du secteur en premier, puis la démo à la carte
+ * qui couvre le plus de besoins. Les sites du portfolio n'en font plus partie (galerie à part).
+ */
+export function recommendDemos(sector: SectorId | null, needs: NeedId[], limit = 2): DemoDef[] {
+  const scored = ALL_DEMOS.filter((d) => !isPortfolio(d)).map((d, i) => {
     const inSector = sector ? d.sectors.includes(sector) : false;
     // Hors secteur : seulement les démos déclarées parlantes pour ce secteur (pas la mairie pour un salon)
     const related = sector ? (d.alsoFor?.includes(sector) ?? false) : true;
     const covered = needs.filter((n) => d.shows.includes(n)).length;
-    return { d, score: (inSector ? 100 : 0) + covered * 10 - i * 0.01, inSector, related, covered };
+    const flagship = inSector && d.kind === "suite";
+    return { d, score: (flagship ? 1000 : 0) + (inSector ? 100 : 0) + covered * 10 - i * 0.01, inSector, related, covered };
   })
     // … et qui couvrent au moins deux des besoins cochés (un seul s'il n'y en a qu'un)
     .filter((x) => x.inSector || (x.related && x.covered > 0 && x.covered >= Math.min(2, needs.length)))
@@ -504,18 +579,16 @@ export function recommendDemos(sector: SectorId | null, needs: NeedId[], limit =
   return scored.map((x) => x.d).slice(0, limit);
 }
 
-/** Autres variantes du même secteur (une par niveau absent des recommandations). */
+/** Autres variantes pour ce secteur, hors recommandations et hors portfolio. */
 export function otherVariants(sector: SectorId | null, shown: DemoDef[]): DemoDef[] {
   if (!sector) return [];
   const ids = new Set(shown.map((d) => d.id));
-  const tiers = new Set(shown.map((d) => d.tier));
-  const out: DemoDef[] = [];
-  for (const d of ALL_DEMOS) {
-    if (ids.has(d.id) || tiers.has(d.tier) || !d.sectors.includes(sector)) continue;
-    tiers.add(d.tier);
-    out.push(d);
-  }
-  return out;
+  return ALL_DEMOS.filter((d) => !isPortfolio(d) && !ids.has(d.id) && (d.sectors.includes(sector) || d.alsoFor?.includes(sector)));
+}
+
+/** Sites du portfolio parlants pour un secteur (lien vers la galerie). */
+export function portfolioFor(sector: SectorId | null): DemoDef[] {
+  return DEMOS.filter((d) => isPortfolio(d) && (!sector || d.sectors.includes(sector) || d.alsoFor?.includes(sector)));
 }
 
 /** Besoins cochés qu'aucune des démos recommandées ne montre. */

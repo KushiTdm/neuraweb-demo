@@ -39,7 +39,7 @@ const nextConfig: NextConfig = {
     const noindex = [{ key: "X-Robots-Tag", value: "noindex, follow" }];
     return [
       { source: "/:path*", headers: securityHeaders },
-      ...["/r/:path*", "/c/:path*", "/h/:path*", "/demo"].map((source) => ({ source, headers: noindex })),
+      ...["/r/:path*", "/c/:path*", "/h/:path*", "/n/:path*", "/demo"].map((source) => ({ source, headers: noindex })),
       // API : jamais indexée ni mise en cache
       { source: "/api/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }, { key: "Cache-Control", value: "no-store" }] },
     ];

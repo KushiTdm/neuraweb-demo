@@ -25,7 +25,8 @@ export function PresentationModeButton({ vertical, className }: { vertical: Vert
       )}
     >
       {running ? <Square className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-      {running ? "Arrêter" : "Mode présentation"}
+      <span className="hidden sm:inline">{running ? "Arrêter" : "Lancer la séquence test"}</span>
+      <span className="sm:hidden">{running ? "Stop" : "Séquence"}</span>
     </button>
   );
 }

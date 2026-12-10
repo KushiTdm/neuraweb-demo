@@ -91,7 +91,7 @@ const GENERAL: AssistantScript = {
     {
       keywords: ["démo", "demo", "quoi", "c'est quoi", "cette maquette", "à quoi"],
       answer:
-        "Cette suite est une **démonstration** du savoir-faire NeuraWeb : pour 3 métiers (collectivité, restaurant, hôtel), un back-office web et une app/site client **connectés en temps réel**. Tout est simulé, les données sont fictives. Lancez le « Mode présentation » pour voir la synchro toute seule.",
+        "Cette suite est une **démonstration** du savoir-faire NeuraWeb : pour 9 métiers (mairie, restaurant, hôtel, salon, cabinet de santé, salle de sport, randonnées, commerce, artisan), un outil de gestion et un site ou une app client **connectés en temps réel**. Tout est simulé, les données sont fictives. Lancez la « séquence test » pour voir la synchro toute seule.",
     },
     {
       keywords: ["synchro", "temps réel", "temps reel", "connecté", "connect", "comment ça marche", "comment ca marche"],

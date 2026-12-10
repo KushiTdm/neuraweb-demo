@@ -42,6 +42,8 @@ import {
   demoHref,
   needHint,
   otherVariants,
+  portfolioFor,
+  isPortfolio,
   recommendDemos,
   recommendOffers,
   sectorDef,
@@ -53,11 +55,11 @@ import {
 import { useWizardStore, type PickedCommune } from "@/lib/wizard-store";
 import { prepareChallenge, securePost } from "@/lib/secure-fetch";
 import { createTrial, trialErrorText, TrialError, useTrialStore, type Trial } from "@/lib/instances";
-import { NEURAWEB_LINKS } from "@/lib/site";
 import { openContact, toast } from "@/lib/ui-store";
 import { useMounted } from "@/lib/use-mounted";
 import { cn } from "@/lib/utils";
 import { CommunePicker } from "./commune-picker";
+import { bookingUrl, track } from "@/lib/tracking";
 
 const SECTOR_ICON: Record<SectorId, typeof Landmark> = {
   collectivite: Landmark,
@@ -71,21 +73,7 @@ const SECTOR_ICON: Record<SectorId, typeof Landmark> = {
   autre: Briefcase,
 };
 
-/** Envoi discret d'un événement de suivi (n'empêche jamais la navigation). */
-function track(kind: "demo_open" | "instance" | "commune", value: string, name?: string) {
-  const { ref, token } = useWizardStore.getState();
-  if (!ref || !token) return;
-  void fetch("/api/wizard/event", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "X-Demo": "1" },
-    body: JSON.stringify({ ref, token, kind, value, name }),
-    keepalive: true,
-  }).catch(() => {});
-}
-
-export function bookingUrl(ref: string | null): string {
-  return ref ? `${NEURAWEB_LINKS.booking}?demo=${ref}` : NEURAWEB_LINKS.booking;
-}
+export { bookingUrl };
 
 export function DemoWizard() {
   const mounted = useMounted();
@@ -228,6 +216,7 @@ function Results({ sector, needs, onEdit, onRestart }: { sector: SectorId; needs
   const offers = useMemo(() => recommendOffers(sector, needs), [sector, needs]);
   const variants = useMemo(() => otherVariants(sector, demos), [sector, demos]);
   const missing = useMemo(() => uncoveredNeeds(needs, demos), [needs, demos]);
+  const gallery = useMemo(() => portfolioFor(sector), [sector]);
   const skin = SECTOR_SKIN[sector];
   const kitMissing = KIT_LIVE && skin ? missing.filter((n) => NEED_MODULES[n].length > 0) : [];
   const def = sectorDef(sector)!;
@@ -317,8 +306,8 @@ function Results({ sector, needs, onEdit, onRestart }: { sector: SectorId; needs
               <li key={d.id}>
                 <a
                   href={demoHref(d, needs, ref)}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={d.kind === "suite" ? undefined : "_blank"}
+                  rel={d.kind === "suite" ? undefined : "noopener noreferrer"}
                   onClick={() => track("demo_open", d.id)}
                   className="flex min-h-16 items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-3 transition hover:bg-white/[0.08]"
                 >
@@ -327,14 +316,34 @@ function Results({ sector, needs, onEdit, onRestart }: { sector: SectorId; needs
                   </span>
                   <span className="min-w-0">
                     <span className="block text-sm font-semibold text-white">{d.name}</span>
-                    <span className="block text-xs text-sky-300">{TIER_LABEL[d.tier]}</span>
+                    <span className="block text-xs text-sky-300">{d.kind === "suite" ? "Démo connectée : site et gestion" : TIER_LABEL[d.tier]}</span>
                   </span>
-                  <ExternalLink className="ml-auto h-4 w-4 shrink-0 text-white/40" />
+                  {d.kind === "suite" ? <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-white/40" /> : <ExternalLink className="ml-auto h-4 w-4 shrink-0 text-white/40" />}
                 </a>
               </li>
             ))}
           </ul>
         </div>
+      )}
+
+      {gallery.length > 0 && (
+        <Link
+          href={`/realisations#${sector}`}
+          className="mt-4 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3 text-sm text-white/75 transition hover:bg-white/[0.07]"
+        >
+          <span className="flex -space-x-3">
+            {gallery.slice(0, 3).map((d) => (
+              <span key={d.id} className="relative h-10 w-14 overflow-hidden rounded-lg ring-2 ring-navy-950">
+                <Image src={d.image} alt="" fill sizes="56px" className="object-cover" />
+              </span>
+            ))}
+          </span>
+          <span className="min-w-0">
+            <span className="block font-medium text-white">Voir {gallery.length > 1 ? `nos ${gallery.length} sites` : "notre site"} de ce secteur</span>
+            <span className="block text-xs text-white/50">Galerie de sites complets, à visiter comme un client</span>
+          </span>
+          <ArrowRight className="ml-auto h-4 w-4 shrink-0 text-white/40" />
+        </Link>
       )}
 
       {missing.length > 0 && demos.length > 0 && (
@@ -446,7 +455,7 @@ function DemoCard({
       <div className={cn("relative aspect-[16/9] bg-navy-100", wide && "md:aspect-auto md:min-h-72 md:w-1/2 md:shrink-0")}>
         <Image src={demo.image} alt="" fill sizes={wide ? "(max-width: 768px) 92vw, 560px" : "(max-width: 768px) 92vw, 460px"} className="object-cover" />
         <span className="absolute left-3 top-3 rounded-full bg-navy-950/80 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur">
-          {internal ? "Démo connectée : site, gestion et appli" : demo.skin || demo.modules ? "Démo à la carte" : demo.template ? "Site + espace de gestion" : "Site de démonstration"}
+          {internal ? (demo.id === "collectivite" ? "Démo connectée : site, gestion et appli" : "Démo connectée : client et gestion") : demo.skin || demo.modules ? "Démo à la carte" : demo.template ? "Site + espace de gestion" : "Site de démonstration"}
         </span>
         <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-navy-950">{TIER_LABEL[demo.tier]}</span>
       </div>
@@ -485,7 +494,7 @@ function DemoCard({
 }
 
 /* ── Espace d'essai (copie temporaire de la démo) ───────────────────────── */
-function TrialButton({ demo }: { demo: DemoDef }) {
+export function TrialButton({ demo, label = "Créer mon espace d'essai" }: { demo: DemoDef; label?: string }) {
   const trial = useTrialStore((s) => s.trials.find((t) => t.template === demo.template));
   const add = useTrialStore((s) => s.add);
   const [busy, setBusy] = useState(false);
@@ -514,7 +523,7 @@ function TrialButton({ demo }: { demo: DemoDef }) {
       title="Une copie rien que pour vous, effacée au bout de 24 heures"
     >
       {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <KeyRound className="h-4 w-4" />}
-      {busy ? "Préparation…" : "Créer mon espace d'essai"}
+      {busy ? "Préparation…" : label}
     </button>
   );
 }
@@ -547,22 +556,32 @@ function TrialBox({ trial }: { trial: Trial }) {
 
 /* ── Catalogue complet (cible du lien « Passer ») ───────────────────────── */
 export function DemoCatalogue() {
-  const sites = ALL_DEMOS.filter((d) => d.kind === "site");
+  const carte = ALL_DEMOS.filter((d) => d.kind === "site" && !isPortfolio(d));
   return (
     <section id="toutes-les-demos" aria-labelledby="sites-titre" className="relative z-10 mx-auto max-w-6xl scroll-mt-20 px-5 pb-10">
       <h2 id="sites-titre" className="mb-2 text-center font-display text-2xl font-bold text-white sm:text-3xl">
-        Sites de démonstration par métier
+        Démos à la carte
       </h2>
       <p className="mx-auto mb-6 max-w-2xl text-center text-sm text-white/60">
-        Des sites complets, hébergés à part. Sur ceux qui ont un espace de gestion, créez votre espace d&apos;essai : une copie rien que pour vous, effacée au bout de 24 heures.
+        Un site complet qui n&apos;affiche que les fonctionnalités que vous avez choisies ; les autres se débloquent d&apos;un clic, avec le nom de l&apos;offre correspondante.
       </p>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {sites.map((d) => (
+        {carte.map((d) => (
           <li key={d.id}>
             <DemoCard demo={d} needs={[]} commune={null} onPickCommune={() => {}} />
           </li>
         ))}
       </ul>
+      <Link
+        href="/realisations"
+        className="mx-auto mt-6 flex max-w-xl items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 text-sm text-white/80 transition hover:bg-white/[0.08]"
+      >
+        <span>
+          <span className="block font-semibold text-white">Galerie de sites</span>
+          <span className="block text-xs text-white/55">Onze sites complets conçus par NeuraWeb, à visiter comme un client</span>
+        </span>
+        <ArrowRight className="h-4 w-4 shrink-0" />
+      </Link>
     </section>
   );
 }

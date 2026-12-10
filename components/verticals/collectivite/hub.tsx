@@ -71,7 +71,7 @@ function ScenarioMenu() {
         data-tour="scenarios"
       >
         <Play className="h-4 w-4" />
-        <span className="hidden sm:inline">Mode présentation</span>
+        <span className="hidden sm:inline">Séquences test</span>
         <ChevronDown className="h-4 w-4" />
       </button>
       {open && (

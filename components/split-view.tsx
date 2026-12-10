@@ -32,6 +32,7 @@ export function SplitView({
   onClientChange,
   mobileTab,
   onMobileTabChange,
+  mobileClientLabel,
 }: {
   admin: React.ReactNode;
   client?: React.ReactNode;
@@ -44,13 +45,15 @@ export function SplitView({
   /** onglet affiché sur mobile, si le parent veut le piloter (visite guidée) */
   mobileTab?: "admin" | "client";
   onMobileTabChange?: (t: "admin" | "client") => void;
+  /** libellé de l'onglet usager sur mobile (sinon déduit de la surface) */
+  mobileClientLabel?: string;
 }) {
   const opt = clientOptions?.find((o) => o.key === activeClient) ?? clientOptions?.[0];
   const client = opt ? opt.node : clientProp;
   const surface = opt ? opt.surface : surfaceProp;
   const url = opt ? opt.url : urlProp;
   const clientLabel = opt ? opt.label : clientLabelProp ?? (surface === "phone" ? "Application mobile" : "Site web client");
-  const [tabState, setTabState] = useState<"admin" | "client">("admin");
+  const [tabState, setTabState] = useState<"admin" | "client">("client");
   const tab = mobileTab ?? tabState;
   const setTab = (t: "admin" | "client") => {
     setTabState(t);
@@ -118,7 +121,7 @@ export function SplitView({
             Back-office
           </TabButton>
           <TabButton active={tab === "client"} onClick={() => setTab("client")} icon={<ClientIcon className="h-4 w-4" />}>
-            {clientOptions ? "Côté habitant" : surface === "phone" ? "App mobile" : "Site client"}
+            {mobileClientLabel ?? (clientOptions ? "Côté habitant" : surface === "phone" ? "App mobile" : "Site client")}
           </TabButton>
         </div>
 

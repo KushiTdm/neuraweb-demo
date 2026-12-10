@@ -6,6 +6,8 @@ import { motion } from "motion/react";
 import { ArrowRight, ArrowLeft, Smartphone, Monitor, Bot, ShieldCheck, Download, RefreshCw, ChevronDown } from "lucide-react";
 import { Logo } from "@/components/brand";
 import { VerticalIcon } from "@/components/brand/icons";
+import { NICHE_ICON } from "@/components/vertical-switcher";
+import { NICHES, NICHE_IDS } from "@/lib/niche/configs";
 import { ContactButton } from "@/components/contact-button";
 import { Eyebrow } from "@/components/ui/primitives";
 import { VERTICAL_LIST } from "@/lib/verticals";
@@ -26,6 +28,21 @@ const USE_CASE: Record<VerticalId, string> = {
   restaurant: "Un client commande ou réserve sur le site ; l'écran cuisine se met à jour aussitôt, et le client suit sa commande.",
   hotel: "Un voyageur réserve et fait son check-in en ligne ; la réception voit l'arrivée et gère la conciergerie depuis sa console.",
 };
+
+/** Démos métier (salon, cabinet, salle, randonnées, commerce, artisan) : carte = capture de la démo. */
+const NICHE_CARDS = NICHE_IDS.map((n) => {
+  const c = NICHES[n];
+  return {
+    id: n,
+    href: `/n/${n}`,
+    image: `/assets/demo-${n}.webp`,
+    name: c.brand,
+    sector: c.baseline.split("·")[0].trim(),
+    tagline: `${c.adminName} + site client sur téléphone`,
+    useCase: c.suggestion,
+    icon: NICHE_ICON[n],
+  };
+});
 
 const CAPABILITIES = [
   { icon: Monitor, label: "Web + Mobile", hint: "Back-office + app mobile ou site web client" },
@@ -194,6 +211,37 @@ export function Launcher() {
               </motion.div>
             ))}
           </div>
+
+          <h3 className="mb-4 mt-10 text-center font-display text-lg font-semibold text-white">Par métier : le client réserve, la gestion valide</h3>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {NICHE_CARDS.map((v, i) => (
+              <motion.div key={v.id} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }} variants={fade} custom={i % 3}>
+                <Link
+                  href={v.href}
+                  className="group flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-navy-900/80 transition-all hover:-translate-y-1 hover:border-navy-100/40"
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden bg-navy-900">
+                    <Image src={v.image} alt={`Démo ${v.name} : outil de gestion et site sur téléphone`} fill sizes="(max-width: 768px) 100vw, 380px" className="object-cover object-top transition duration-500 group-hover:scale-[1.03]" />
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
+                    <div className="flex items-center justify-between">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-navy-100/10 text-sky-300 ring-1 ring-inset ring-navy-100/15">
+                        <v.icon className="h-5 w-5" />
+                      </span>
+                      <span className="rounded-full bg-navy-100/10 px-2.5 py-1 text-[11px] font-semibold text-sky-300 ring-1 ring-inset ring-navy-100/15">{v.sector}</span>
+                    </div>
+                    <h4 className="mt-3 font-display text-lg font-semibold text-white">{v.name}</h4>
+                    <p className="mt-1 text-sm text-white/65">{v.tagline}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-white/50">{v.useCase}</p>
+                    <div className="mt-auto flex items-center gap-2 pt-4 text-sm font-semibold text-white">
+                      Ouvrir la démo
+                      <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                    </div>
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
         </section>
 
         {/* sites de démonstration (portfolio) */}
@@ -232,7 +280,7 @@ export function Launcher() {
           </div>
           <div className="mt-6 flex items-center justify-center gap-2 text-center text-sm text-white/60">
             <Smartphone className="h-4 w-4 shrink-0 text-sky-300" />
-            Astuce : sur chaque secteur, lancez le « Mode présentation » pour une démo mains-libres.
+            Astuce : sur chaque secteur, lancez la « séquence test » : elle joue le client et la gestion toute seule.
           </div>
         </section>
 

@@ -18,6 +18,6 @@ export const HOME_FAQ: { q: string; a: string }[] = [
   },
   {
     q: "La démo fonctionne-t-elle sur mobile ?",
-    a: "Oui. Chaque secteur s'ouvre en vue partagée (back-office et application côte à côte) sur ordinateur, et en vue empilée sur téléphone. Le « mode présentation » déroule un scénario mains libres.",
+    a: "Oui. Chaque secteur s'ouvre en vue partagée (back-office et application côte à côte) sur ordinateur, et en vue empilée sur téléphone. La « séquence test » déroule un scénario mains libres.",
   },
 ];
