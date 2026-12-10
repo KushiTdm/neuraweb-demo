@@ -140,7 +140,7 @@ export function CollectiviteSite() {
         Maquette non officielle · démonstration NeuraWeb · données fictives
       </div>
 
-      <header className="sticky top-0 z-20 bg-[var(--c-primary)] text-white shadow-sm">
+      <header className="relative top-0 z-20 bg-[var(--c-primary)] lg:sticky text-white shadow-sm">
         <div className="flex items-center gap-2.5 px-4 py-3">
           <span aria-hidden className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-white/70 text-lg font-bold", t.serif && "font-impact")}>
             {profile.name.charAt(0)}

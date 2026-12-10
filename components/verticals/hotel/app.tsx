@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { SiteShell, type SiteTab } from "@/components/site-shell";
 import { AppSection, AppCard } from "@/components/app-shell";
+import { FrameLayer } from "@/components/frame-layer";
 import { Thumb } from "@/components/asset-image";
 import { LightSheet } from "@/components/light-sheet";
 import { useDemoStore } from "@/lib/store";
@@ -273,6 +274,7 @@ function Services() {
       </AppSection>
 
       {/* sheet */}
+      <FrameLayer>
       <AnimatePresence>
         {sheet && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 z-40 flex flex-col justify-end bg-navy-950/40">
@@ -288,6 +290,7 @@ function Services() {
           </motion.div>
         )}
       </AnimatePresence>
+      </FrameLayer>
     </div>
   );
 }

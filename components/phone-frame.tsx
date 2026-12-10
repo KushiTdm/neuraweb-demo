@@ -2,6 +2,7 @@
 
 import { Signal, Wifi, BatteryFull } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { FrameProvider } from "./frame-layer";
 
 /**
  * Cadre smartphone responsive (dynamic-island + barre d'état mockée) encapsulant
@@ -26,31 +27,36 @@ export function PhoneFrame({
     );
   }
 
+  // Sous lg (vrai téléphone) : l'app s'affiche dans le flux de la page, sans faux appareil ni
+  // zone de défilement imbriquée (voir frame-layer.tsx). À partir de lg : appareil flottant.
   return (
-    <div
-      className={cn(
-        "relative mx-auto w-[332px] max-w-full shrink-0 rounded-[2.75rem] border border-white/10 bg-navy-950 p-2.5 shadow-2xl shadow-black/50",
-        className,
-      )}
-    >
-      {/* boutons latéraux */}
-      <span className="absolute -left-0.5 top-28 h-12 w-0.5 rounded-full bg-white/15" />
-      <span className="absolute -left-0.5 top-44 h-16 w-0.5 rounded-full bg-white/15" />
-      <span className="absolute -right-0.5 top-36 h-20 w-0.5 rounded-full bg-white/15" />
+    <FrameProvider value>
+      <div
+        className={cn(
+          "relative mx-auto w-full max-w-[440px] overflow-clip rounded-3xl border border-white/10 bg-surface shadow-xl shadow-black/40",
+          "lg:w-[332px] lg:max-w-full lg:shrink-0 lg:overflow-visible lg:rounded-[2.75rem] lg:bg-navy-950 lg:p-2.5 lg:shadow-2xl lg:shadow-black/50",
+          className,
+        )}
+      >
+        {/* boutons latéraux */}
+        <span className="absolute -left-0.5 top-28 hidden h-12 w-0.5 rounded-full bg-white/15 lg:block" />
+        <span className="absolute -left-0.5 top-44 hidden h-16 w-0.5 rounded-full bg-white/15 lg:block" />
+        <span className="absolute -right-0.5 top-36 hidden h-20 w-0.5 rounded-full bg-white/15 lg:block" />
 
-      <div className="relative flex h-[700px] max-h-[78vh] flex-col overflow-hidden rounded-[2.25rem] bg-surface text-navy-900">
-        {/* dynamic island */}
-        <div className="pointer-events-none absolute left-1/2 top-2 z-30 h-7 w-28 -translate-x-1/2 rounded-full bg-navy-950" />
-        <StatusBar />
-        <div className="relative flex-1 overflow-y-auto overscroll-contain">{children}</div>
+        <div className="relative grid min-h-[75svh] grid-cols-[minmax(0,1fr)] bg-surface text-navy-900 lg:flex lg:h-[700px] lg:max-h-[78vh] lg:min-h-0 lg:flex-col lg:overflow-hidden lg:rounded-[2.25rem]">
+          {/* dynamic island */}
+          <div className="pointer-events-none absolute left-1/2 top-2 z-30 hidden h-7 w-28 -translate-x-1/2 rounded-full bg-navy-950 lg:block" />
+          <StatusBar className="hidden lg:flex" />
+          <div className="relative grid grid-cols-[minmax(0,1fr)] lg:block lg:flex-1 lg:overflow-y-auto lg:overscroll-contain">{children}</div>
+        </div>
       </div>
-    </div>
+    </FrameProvider>
   );
 }
 
-function StatusBar() {
+function StatusBar({ className }: { className?: string }) {
   return (
-    <div className="relative z-20 flex h-10 shrink-0 items-center justify-between bg-surface px-6 pt-1 text-[11px] font-semibold text-navy-900">
+    <div className={cn("relative z-20 flex h-10 shrink-0 items-center justify-between bg-surface px-6 pt-1 text-[11px] font-semibold text-navy-900", className)}>
       <span className="tabular-nums">9:41</span>
       <div className="flex items-center gap-1.5">
         <Signal className="h-3.5 w-3.5" />

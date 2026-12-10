@@ -66,8 +66,9 @@ export function AppShell({
 
       <main className="flex-1 pb-2">{children}</main>
 
+      {/* max-lg:pr-16 : sur mobile, la bulle de l'assistant (fixe, en bas à droite) couvrirait le dernier onglet */}
       <nav
-        className="sticky bottom-0 z-20 grid border-t border-navy-900/10 bg-white/95 backdrop-blur"
+        className="sticky bottom-0 z-20 grid border-t border-navy-900/10 bg-white/95 backdrop-blur max-lg:pr-16"
         style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
       >
         {tabs.map((t) => {

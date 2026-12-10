@@ -54,7 +54,7 @@ export function StandaloneApp({ vertical, children }: { vertical: VerticalId; ch
     <div className="min-h-screen">
       <PresentationCaption vertical={vertical} />
       <TopBar vertical={vertical} />
-      <main className="mx-auto flex max-w-6xl flex-col items-center px-4 py-6">
+      <main className="mx-auto flex max-w-6xl flex-col items-center px-4 pb-24 pt-6 lg:pb-6">
         {v.clientSurface === "phone" ? (
           <PhoneFrame>{children}</PhoneFrame>
         ) : (
@@ -71,9 +71,9 @@ export function StandaloneSite({ vertical, url, children }: { vertical: Vertical
     <div className="min-h-screen">
       <PresentationCaption vertical={vertical} />
       <TopBar vertical={vertical} />
-      <main className="mx-auto max-w-6xl px-2 py-4 sm:px-4 sm:py-6">
-        <div className="h-[calc(100dvh-9.5rem)] min-h-[560px] overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/50">
-          <BrowserFrame fullBleed url={url} className="h-full">
+      <main className="mx-auto max-w-6xl px-2 pb-24 pt-4 sm:px-4 sm:pt-6 lg:pb-6">
+        <div className="overflow-clip rounded-2xl border border-white/10 shadow-2xl shadow-black/50 lg:h-[calc(100dvh-9.5rem)] lg:min-h-[560px] lg:overflow-hidden">
+          <BrowserFrame fullBleed inlineOnMobile url={url}>
             {children}
           </BrowserFrame>
         </div>

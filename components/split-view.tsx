@@ -133,7 +133,7 @@ export function SplitView({
             {admin}
           </section>
         ) : (
-          <section aria-label={clientLabel} className="flex flex-col items-center">
+          <section aria-label={clientLabel} className="flex flex-col items-center pb-20">
             {switcher && <div className="mb-1">{switcher}</div>}
             <button onClick={() => setFull("client")} className="mb-1 inline-flex min-h-[44px] items-center gap-1.5 text-xs text-sky-300">
               <Maximize2 className="h-3.5 w-3.5" /> Plein écran

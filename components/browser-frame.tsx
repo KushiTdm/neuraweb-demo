@@ -2,6 +2,7 @@
 
 import { Lock, RotateCw } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { FrameProvider } from "./frame-layer";
 
 /**
  * Cadre « fenêtre de navigateur » encapsulant le site web client (mode clair).
@@ -12,33 +13,41 @@ export function BrowserFrame({
   url = "exemple.fr",
   className,
   fullBleed = false,
+  inlineOnMobile = false,
 }: {
   children: React.ReactNode;
   url?: string;
   className?: string;
   fullBleed?: boolean;
+  /** avec fullBleed : sous lg, dans le flux de la page au lieu d'une zone de défilement */
+  inlineOnMobile?: boolean;
 }) {
   if (fullBleed) {
-    return (
-      <div className={cn("relative flex h-full w-full flex-col overflow-hidden bg-surface text-navy-900", className)}>
+    const body = (
+      <div className={cn("relative flex w-full flex-col bg-surface text-navy-900", inlineOnMobile ? "min-h-[75svh] overflow-clip lg:h-full lg:min-h-0 lg:overflow-hidden" : "h-full overflow-hidden", className)}>
         <BrowserBar url={url} />
-        <div className="relative flex-1 overflow-y-auto overscroll-contain">{children}</div>
+        <div className={cn("relative", inlineOnMobile ? "grid flex-1 grid-cols-[minmax(0,1fr)] lg:block lg:overflow-y-auto lg:overscroll-contain" : "flex-1 overflow-y-auto overscroll-contain")}>{children}</div>
       </div>
     );
+    return inlineOnMobile ? <FrameProvider value>{body}</FrameProvider> : body;
   }
 
+  // Sous lg : le site s'affiche dans le flux de la page (pas de zone de défilement imbriquée,
+  // voir frame-layer.tsx) ; à partir de lg : fenêtre à hauteur fixe qui défile.
   return (
-    <div
-      className={cn(
-        "relative mx-auto w-full max-w-[400px] overflow-hidden rounded-2xl border border-white/10 bg-navy-900 shadow-2xl shadow-black/50",
-        className,
-      )}
-    >
-      <BrowserBar url={url} />
-      <div className="relative flex h-[660px] max-h-[74vh] flex-col overflow-y-auto overscroll-contain bg-surface text-navy-900">
-        {children}
+    <FrameProvider value>
+      <div
+        className={cn(
+          "relative mx-auto w-full max-w-[440px] overflow-clip rounded-2xl border border-white/10 bg-navy-900 shadow-xl shadow-black/40 lg:max-w-[400px] lg:shadow-2xl lg:shadow-black/50",
+          className,
+        )}
+      >
+        <BrowserBar url={url} />
+        <div className="relative grid min-h-[75svh] grid-cols-[minmax(0,1fr)] bg-surface text-navy-900 lg:flex lg:h-[660px] lg:max-h-[74vh] lg:min-h-0 lg:flex-col lg:overflow-y-auto lg:overscroll-contain">
+          {children}
+        </div>
       </div>
-    </div>
+    </FrameProvider>
   );
 }
 

@@ -265,3 +265,9 @@ h2, h3, h4, h5, h6 {
 .bo-light option {
   color-scheme: light;
 }
+
+/* Calque des surfaces simulées sur mobile (components/frame-layer.tsx) : le calque laisse passer
+   le doigt, ses enfants (feuille, notification) le reçoivent. */
+.frame-layer > * {
+  pointer-events: auto;
+}

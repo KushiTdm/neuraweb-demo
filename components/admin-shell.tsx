@@ -46,13 +46,15 @@ export function AdminShell({
   return (
     <div
       className={cn(
-        "glass bg-grid flex overflow-hidden rounded-2xl border border-white/10",
+        "glass bg-grid flex min-h-[75svh] overflow-clip rounded-2xl border border-white/10 lg:min-h-0 lg:overflow-hidden",
         light && "bo-light",
-        standalone ? "h-[calc(100vh-7rem)]" : "h-[640px] lg:h-[704px]",
+        // sous lg : dans le flux de la page (pas de zone de défilement imbriquée, voir frame-layer.tsx)
+        standalone ? "lg:h-[calc(100vh-7rem)]" : "lg:h-[704px]",
       )}
     >
       {/* sidebar */}
       <nav data-tour="bo-nav" className="flex w-14 shrink-0 flex-col items-center gap-1 border-r border-white/8 bg-navy-950/40 py-3 sm:w-52 sm:items-stretch sm:px-2.5">
+        <div className="flex flex-col items-center gap-1 max-lg:sticky max-lg:top-[6.5rem] sm:items-stretch lg:contents">
         <div className="mb-3 flex items-center gap-2 px-1.5 sm:px-2">
           <VerticalIcon id={vertical} className={cn("h-6 w-6", v.styles.text)} />
           <span className="hidden min-w-0 sm:block">
@@ -85,6 +87,7 @@ export function AdminShell({
             Maquette NeuraWeb — données fictives.
           </p>
         </div>
+        </div>
       </nav>
 
       {/* main */}
@@ -99,7 +102,7 @@ export function AdminShell({
             <NotificationBell vertical={vertical} audience="admin" theme="dark" />
           </div>
         </header>
-        <div className="min-h-0 flex-1 overflow-y-auto p-4">{children}</div>
+        <div className="min-h-0 flex-1 p-4 max-lg:overflow-x-auto lg:overflow-y-auto [&_.grid>*]:min-w-0">{children}</div>
       </div>
     </div>
   );

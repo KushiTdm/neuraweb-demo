@@ -5,6 +5,7 @@ import { ArrowLeft, Bell, CalendarClock, Check, ChevronRight, Clock, LockKeyhole
 import { NICHES, type NicheId } from "@/lib/niche/configs";
 import { EMAIL_MAX, useLiveItems, useNicheStore } from "@/lib/niche/store";
 import { cn } from "@/lib/utils";
+import { FrameLayer } from "@/components/frame-layer";
 
 const EMAIL_RE = /^[^\s@]{1,40}@[^\s@]{1,30}\.[a-z]{2,10}$/i;
 
@@ -305,10 +306,12 @@ function ClientNotice({ niche }: { niche: NicheId }) {
   const notice = useNicheStore((s) => s.notices.find((n) => n.niche === niche && n.audience === "client"));
   const [seen, setSeen] = useState<string | null>(null);
   if (!notice || seen === notice.id) return null;
+  // sur mobile, la page défile : la notification reste visible en haut de l'écran
   return (
+    <FrameLayer>
     <button
       onClick={() => setSeen(notice.id)}
-      className="sticky top-0 z-10 m-2 flex items-start gap-2.5 rounded-2xl bg-white/95 p-3 text-left text-[var(--n-ink)] shadow-lg ring-1 ring-black/5 backdrop-blur"
+      className="pointer-events-auto sticky top-0 z-10 m-2 flex items-start gap-2.5 rounded-2xl bg-white/95 p-3 text-left text-[var(--n-ink)] shadow-lg ring-1 ring-black/5 backdrop-blur"
     >
       <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--n-accent)] text-white">
         <Bell className="h-3.5 w-3.5" />
@@ -318,5 +321,6 @@ function ClientNotice({ niche }: { niche: NicheId }) {
         <span className="block text-[11px] leading-snug opacity-70">{notice.body}</span>
       </span>
     </button>
+    </FrameLayer>
   );
 }

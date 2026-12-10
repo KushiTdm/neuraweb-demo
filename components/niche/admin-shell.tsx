@@ -5,6 +5,7 @@ import { CalendarPlus, Check, Clock, FileText, Globe, Phone, StickyNote, X, type
 import { NICHES, type NicheId, type RequestStatus } from "@/lib/niche/configs";
 import { FLAG_LABEL, MEMO_MAX, NAME_MAX, itemOf, useLiveItems, useNicheStore, type NicheRequest } from "@/lib/niche/store";
 import { AdminWindow, StatusPill } from "./admin-kit";
+import { FrameLayer } from "@/components/frame-layer";
 import { cn } from "@/lib/utils";
 
 /** Couleurs de l'écran de gestion, passées en variables CSS : les vues communes s'y adaptent. */
@@ -112,8 +113,9 @@ export function AdminShell({
   return (
     <Ctx.Provider value={{ niche, theme, open: setSheet, newRequest: () => setSheet("new"), go: onView }}>
       <AdminWindow niche={niche} theme={theme.dark ? "dark" : "light"}>
-        <div style={style} className="relative flex h-full bg-[var(--a-bg)] text-[var(--a-ink)]">
+        <div style={style} className="relative flex min-h-0 flex-1 bg-[var(--a-bg)] text-[var(--a-ink)] lg:h-full lg:flex-none">
           <nav className="flex w-12 shrink-0 flex-col gap-0.5 border-r border-[var(--a-line)] bg-[var(--a-panel)] p-1.5 sm:w-44" aria-label="Menu de gestion">
+            <div className="flex flex-col gap-0.5 max-lg:sticky max-lg:top-[6.5rem]">
             {nav.map((n) => {
               const on = n.id === view;
               return (
@@ -142,6 +144,7 @@ export function AdminShell({
                 </button>
               );
             })}
+            </div>
           </nav>
           <div className="flex min-w-0 flex-1 flex-col">
             <div className="flex items-center justify-between gap-2 border-b border-[var(--a-line)] bg-[var(--a-panel)] px-4 py-2.5">
@@ -160,16 +163,17 @@ export function AdminShell({
                 </button>
               </div>
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto p-3">{children}</div>
+            <div className="min-h-0 flex-1 p-3 max-lg:overflow-x-auto lg:overflow-y-auto [&_.grid>*]:min-w-0">{children}</div>
           </div>
 
           {sheet && (
+            <FrameLayer>
             <div className="absolute inset-0 z-20 flex justify-end bg-black/25" onClick={() => setSheet(null)}>
               <div
                 role="dialog"
                 aria-label={sheet === "new" ? "Ajouter à la main" : "Fiche de la demande"}
                 onClick={(e) => e.stopPropagation()}
-                className="flex h-full w-[min(100%,340px)] flex-col border-l border-[var(--a-line)] bg-[var(--a-panel)] shadow-2xl"
+                className="flex h-full w-[min(100%,340px)] flex-col border-l border-[var(--a-line)] bg-[var(--a-panel)] text-[var(--a-ink)] shadow-2xl"
               >
                 {sheet === "new" ? (
                   <NewRequest niche={niche} onDone={(id) => setSheet(id)} onClose={() => setSheet(null)} />
@@ -178,6 +182,7 @@ export function AdminShell({
                 )}
               </div>
             </div>
+            </FrameLayer>
           )}
         </div>
       </AdminWindow>

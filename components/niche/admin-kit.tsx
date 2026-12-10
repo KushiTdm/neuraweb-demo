@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { Lock } from "lucide-react";
 import { NICHES, type NicheId, type RequestStatus } from "@/lib/niche/configs";
 import { itemOf, useNicheStore, type NicheRequest } from "@/lib/niche/store";
+import { FrameProvider } from "@/components/frame-layer";
 import { cn } from "@/lib/utils";
 
 /** Fenêtre réduite de l'outil de gestion (barre de titre + adresse), contenu propre à chaque métier. */
@@ -21,9 +22,11 @@ export function AdminWindow({
   const c = NICHES[niche];
   const dark = theme === "dark";
   return (
+    <FrameProvider value>
     <div
       className={cn(
-        "flex h-[600px] flex-col overflow-hidden rounded-xl border shadow-2xl shadow-black/40 lg:h-[660px]",
+        // sous lg : dans le flux de la page (pas de zone de défilement imbriquée, voir frame-layer.tsx)
+        "flex min-h-[75svh] flex-col overflow-clip rounded-xl border shadow-2xl shadow-black/40 lg:h-[660px] lg:min-h-0 lg:overflow-hidden",
         dark ? "border-white/10 bg-[#15181c] text-white" : "border-black/10 bg-white text-[#1d2327]",
         className,
       )}
@@ -41,6 +44,7 @@ export function AdminWindow({
       </div>
       <div className="min-h-0 flex-1">{children}</div>
     </div>
+    </FrameProvider>
   );
 }
 

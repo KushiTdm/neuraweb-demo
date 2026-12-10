@@ -7,6 +7,7 @@ import { useDemoStore } from "@/lib/store";
 import type { Audience, AppNotification, VerticalId } from "@/lib/types";
 import { RelativeTime } from "./relative-time";
 import { cn } from "@/lib/utils";
+import { FrameLayer } from "./frame-layer";
 
 function toneIcon(tone?: AppNotification["tone"]) {
   if (tone === "success") return <CheckCircle2 className="h-4 w-4 text-lime" />;
@@ -131,6 +132,7 @@ export function LiveToast({ vertical, audience, theme = "dark" }: { vertical: Ve
   }, [latest]);
 
   return (
+    <FrameLayer>
     <AnimatePresence>
       {toast && (
         <motion.div
@@ -150,5 +152,6 @@ export function LiveToast({ vertical, audience, theme = "dark" }: { vertical: Ve
         </motion.div>
       )}
     </AnimatePresence>
+    </FrameLayer>
   );
 }
