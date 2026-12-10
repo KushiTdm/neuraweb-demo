@@ -370,6 +370,19 @@ export const DEMOS: DemoDef[] = [
     template: "urbx",
   },
   {
+    id: "maison-aubel",
+    tier: "premium",
+    name: "Maison Aubel",
+    sectors: ["commerce"],
+    alsoFor: ["autre"],
+    kind: "site",
+    url: "https://maison-aubel.san3neb.workers.dev",
+    image: "/assets/portfolio/maison-aubel.webp",
+    summary:
+      "Boutique en ligne complète : achat simulé de bout en bout, paiement confirmé par webhook signé, tableau de bord, comportement des clients, stock, codes promo et paniers abandonnés.",
+    shows: ["vente", "gestion", "automatisation"],
+  },
+  {
     id: "minimal-store",
     tier: "premium",
     name: "Minimal Store",
