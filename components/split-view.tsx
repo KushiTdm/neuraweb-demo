@@ -70,7 +70,7 @@ export function SplitView({
               role="tab"
               aria-selected={on}
               onClick={() => onClientChange?.(o.key)}
-              className={cn("inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 font-medium transition", on ? "bg-navy-100 text-navy-950" : "text-white/60 hover:text-white")}
+              className={cn("inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 font-medium transition", on ? "bg-sky-300 text-navy-950" : "text-white/60 hover:text-white")}
             >
               <Icon className="h-3.5 w-3.5" />
               {o.label}
@@ -188,7 +188,7 @@ function TabButton({ active, onClick, icon, children }: { active: boolean; onCli
       onClick={onClick}
       className={cn(
         "flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2 font-medium transition",
-        active ? "bg-navy-100 text-navy-950" : "text-white/60 hover:text-white",
+        active ? "bg-sky-300 text-navy-950" : "text-white/60 hover:text-white",
       )}
     >
       {icon}

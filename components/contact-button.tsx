@@ -26,7 +26,7 @@ export function ContactButton({
       className={cn(
         "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.98]",
         variant === "solid"
-          ? "bg-navy-100 text-navy-950 shadow-lg shadow-black/20 hover:-translate-y-0.5 hover:bg-white"
+          ? "bg-sky-300 text-navy-950 shadow-lg shadow-black/20 hover:-translate-y-0.5 hover:bg-sky-200"
           : "border border-navy-100/30 text-navy-100 hover:border-navy-100/60 hover:bg-white/10",
         className,
       )}

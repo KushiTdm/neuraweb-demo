@@ -190,7 +190,7 @@ export function AssistantWidget() {
               className={cn(
                 "no-print flex items-center justify-center gap-1.5 border-t border-white/10 px-3 py-2 text-sm font-semibold transition",
                 showCta
-                  ? "bg-navy-100 text-navy-950"
+                  ? "bg-sky-300 text-navy-950"
                   : "bg-navy-900 text-sky-300 hover:bg-white/5",
               )}
             >
@@ -217,7 +217,7 @@ export function AssistantWidget() {
                 type="submit"
                 disabled={!input.trim() || typing}
                 aria-label="Envoyer"
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-navy-100 text-navy-950 disabled:opacity-40"
+                className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-300 text-navy-950 disabled:opacity-40"
               >
                 <Send className="h-4 w-4" />
               </button>

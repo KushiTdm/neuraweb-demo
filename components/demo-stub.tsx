@@ -15,8 +15,6 @@ export function DemoStub() {
 
   return (
     <div className="relative flex min-h-screen flex-col overflow-hidden">
-      <div className="halo left-[10%] top-[0%] h-80 w-80 bg-sky-500" />
-      <div className="halo right-[5%] bottom-[10%] h-72 w-72 bg-cyan-500" />
 
       <header className="relative z-10 mx-auto flex w-full max-w-5xl items-center justify-between px-5 py-5">
         <Logo />
@@ -45,7 +43,7 @@ export function DemoStub() {
 
           <button
             onClick={() => openContact(feature)}
-            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy-100 px-5 py-3 text-sm font-semibold text-navy-950 shadow-lg shadow-black/20 transition hover:bg-white"
+            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-sky-300 px-5 py-3 text-sm font-semibold text-navy-950 shadow-lg shadow-black/20 transition hover:bg-sky-200"
           >
             <Send className="h-4 w-4" />
             Demander cette fonctionnalité

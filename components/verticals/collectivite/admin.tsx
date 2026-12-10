@@ -1182,7 +1182,7 @@ function Publier() {
           </div>
           <div className="flex rounded-xl border border-white/10 bg-white/5 p-1 text-xs">
             {(Object.keys(KIND_LABEL) as PostKind[]).map((k) => (
-              <button key={k} onClick={() => setKind(k)} aria-pressed={kind === k} className={cn("flex-1 rounded-lg px-2 py-1.5 font-medium transition", kind === k ? (k === "alerte" ? "bg-coral text-white" : "bg-navy-100 text-navy-950") : "text-white/60 hover:text-white")}>
+              <button key={k} onClick={() => setKind(k)} aria-pressed={kind === k} className={cn("flex-1 rounded-lg px-2 py-1.5 font-medium transition", kind === k ? (k === "alerte" ? "bg-coral text-white" : "bg-sky-300 text-navy-950") : "text-white/60 hover:text-white")}>
                 {KIND_LABEL[k]}
               </button>
             ))}

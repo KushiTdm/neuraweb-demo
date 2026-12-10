@@ -134,7 +134,7 @@ export function GuidedTour({ steps, open, onClose, label = "Visite guidée" }: {
         tabIndex={-1}
         role="dialog"
         aria-label={`${label} — étape ${i + 1} sur ${steps.length}`}
-        className="pointer-events-auto absolute rounded-2xl border border-white/15 bg-[#140e4f] p-4 text-white shadow-2xl outline-none"
+        className="pointer-events-auto absolute rounded-2xl border border-white/15 bg-navy-900 p-4 text-white shadow-2xl outline-none"
         style={cardStyle}
       >
         <div className="flex items-start justify-between gap-3">
@@ -159,7 +159,7 @@ export function GuidedTour({ steps, open, onClose, label = "Visite guidée" }: {
                 <ArrowLeft className="h-3.5 w-3.5" /> Précédent
               </button>
             )}
-            <button onClick={next} className="inline-flex min-h-9 items-center gap-1 rounded-xl bg-[#ebebdf] px-3 text-xs font-semibold text-[#0e0a38] hover:bg-white">
+            <button onClick={next} className="inline-flex min-h-9 items-center gap-1 rounded-xl bg-sky-300 px-3 text-xs font-semibold text-navy-950 hover:bg-sky-200">
               {i < steps.length - 1 ? (
                 <>
                   Suivant <ArrowRight className="h-3.5 w-3.5" />

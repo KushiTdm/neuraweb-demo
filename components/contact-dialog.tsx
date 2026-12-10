@@ -115,7 +115,7 @@ export function ContactDialog() {
               close();
               setTimeout(reset, 250);
             }}
-            className="mt-5 rounded-xl bg-navy-100 px-5 py-2.5 text-sm font-semibold text-navy-950"
+            className="mt-5 rounded-xl bg-sky-300 px-5 py-2.5 text-sm font-semibold text-navy-950"
           >
             Fermer
           </button>
@@ -166,7 +166,7 @@ export function ContactDialog() {
           <button
             onClick={submit}
             disabled={sending}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-navy-100 py-3 text-sm font-semibold text-navy-950 shadow-lg shadow-black/20 hover:bg-white disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-sky-300 py-3 text-sm font-semibold text-navy-950 shadow-lg shadow-black/20 hover:bg-sky-200 disabled:opacity-60"
           >
             {sending ? <><Loader2 className="h-4 w-4 animate-spin" /> Envoi…</> : <><Send className="h-4 w-4" /> Envoyer ma demande</>}
           </button>

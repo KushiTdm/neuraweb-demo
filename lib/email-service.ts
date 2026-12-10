@@ -21,16 +21,16 @@ const TO_EMAIL = process.env.TO_EMAIL || "contact@neuraweb.fr";
 
 // Palette de marque NeuraWeb (identique au site principal).
 const COLORS = {
-  primary: "#b9b6e3",
-  secondary: "#2c2679",
-  dark: "#0e0a38",
-  darkCard: "#140e4f",
+  primary: "#edbc6a",
+  secondary: "#1f4740",
+  dark: "#08231e",
+  darkCard: "#0b2e28",
   text: "#e5e7eb",
   textMuted: "#9ca3af",
   white: "#ffffff",
   border: "rgba(255, 255, 255, 0.06)",
 };
-const GRADIENT_BRAND = `linear-gradient(135deg, #191265 0%, ${COLORS.secondary} 100%)`;
+const GRADIENT_BRAND = `linear-gradient(135deg, #0e3830 0%, ${COLORS.secondary} 100%)`;
 
 export interface DemoLeadEmailData {
   name: string;

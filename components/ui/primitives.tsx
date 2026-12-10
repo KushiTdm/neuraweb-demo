@@ -10,7 +10,7 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        solid: "bg-navy-100 text-navy-950 shadow-lg shadow-black/20 hover:bg-white",
+        solid: "bg-sky-300 text-navy-950 shadow-lg shadow-black/20 hover:bg-sky-200",
         coral: "bg-coral text-white shadow-lg shadow-coral/20 hover:bg-coral/90",
         outline: "border border-white/15 text-white hover:border-sky-400/50 hover:bg-white/5",
         ghost: "text-white/70 hover:bg-white/8 hover:text-white",

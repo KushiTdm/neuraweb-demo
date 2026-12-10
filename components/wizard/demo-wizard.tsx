@@ -156,8 +156,8 @@ export function DemoWizard() {
                     <Icon className="h-5 w-5" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-sm font-semibold text-white">{s.label}</span>
-                    <span className="block text-xs leading-snug text-white/50">{s.hint}</span>
+                    <span className="block text-sm font-semibold text-white [overflow-wrap:anywhere] hyphens-auto">{s.label}</span>
+                    <span className="block text-xs leading-snug text-white/50 [overflow-wrap:anywhere] hyphens-auto">{s.hint}</span>
                   </span>
                 </button>
               );
@@ -201,7 +201,7 @@ export function DemoWizard() {
               <button
                 onClick={() => go(2)}
                 disabled={needs.length === 0}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-navy-100 px-6 text-sm font-semibold text-navy-950 shadow-lg shadow-black/20 transition enabled:hover:bg-white disabled:opacity-40"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-sky-300 px-6 text-sm font-semibold text-navy-950 shadow-lg shadow-black/20 transition enabled:hover:bg-sky-200 disabled:opacity-40"
               >
                 Voir mes démos <ArrowRight className="h-4 w-4" />
               </button>
@@ -359,7 +359,7 @@ function Results({ sector, needs, onEdit, onRestart }: { sector: SectorId; needs
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track("demo_open", `carte-${skin}`)}
-              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-navy-100 px-5 text-sm font-semibold text-navy-950 transition hover:bg-white"
+              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-sky-300 px-5 text-sm font-semibold text-navy-950 transition hover:bg-sky-200"
             >
               Les voir dans la démo à la carte <ExternalLink className="h-4 w-4" />
             </a>
@@ -469,11 +469,11 @@ function DemoCard({
         )}
         <div className="mt-auto flex flex-wrap gap-2 pt-4">
           {internal ? (
-            <Link href={href} onClick={open} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-navy-100 px-5 text-sm font-semibold text-navy-950 transition hover:bg-white">
+            <Link href={href} onClick={open} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-sky-300 px-5 text-sm font-semibold text-navy-950 transition hover:bg-sky-200">
               {commune ? `Voir la démo pour ${commune.nom}` : "Ouvrir la démo"} <ArrowRight className="h-4 w-4" />
             </Link>
           ) : (
-            <a href={href} target="_blank" rel="noopener noreferrer" onClick={open} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-navy-100 px-5 text-sm font-semibold text-navy-950 transition hover:bg-white">
+            <a href={href} target="_blank" rel="noopener noreferrer" onClick={open} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-sky-300 px-5 text-sm font-semibold text-navy-950 transition hover:bg-sky-200">
               Voir le site <ExternalLink className="h-4 w-4" />
             </a>
           )}

@@ -2,23 +2,23 @@
 
 /* ──────────────────────────────────────────────────────────────────────────
    NeuraWeb Connected Suite — design tokens (Tailwind v4, CSS-first @theme)
-   Palette : Rich Blue #191265 + Pale Gray #EBEBDF (voir project/docs/brand)
+   Palette : vert profond #0E3830 + or #EDBC6A (code couleur des démos, déc. 2026)
    ────────────────────────────────────────────────────────────────────────── */
 @theme {
-  /* Identité 2026 (démo) : paire « Rich Blue #191265 + Pale Gray #EBEBDF ».
-     L'ancienne gamme navy est conservée sous le même nom (les composants n'ont pas changé) :
-     50-300 = tons Pale Gray (apps claires), 800 = Rich Blue exact, 900-950 = fonds sombres (back-offices). */
-  --color-navy-50: #f6f6f1;
-  --color-navy-100: #ebebdf;
-  --color-navy-200: #d2d1d0;
-  --color-navy-300: #a8a6b8;
-  --color-navy-400: #656091;
-  --color-navy-500: #4b4682;
-  --color-navy-600: #3b3579;
-  --color-navy-700: #2c2670;
-  --color-navy-800: #191265;
-  --color-navy-900: #140e4f;
-  --color-navy-950: #0e0a38;
+  /* Code couleur des démos (déc. 2026) : vert profond #0E3830 + or #EDBC6A.
+     La gamme garde le nom « navy » (les composants n'ont pas changé) :
+     50-300 = crèmes chauds (apps claires), 800 = vert #0E3830 exact, 900-950 = fonds sombres. */
+  --color-navy-50: #fbf7ee;
+  --color-navy-100: #f4eddd;
+  --color-navy-200: #e2d9c4;
+  --color-navy-300: #b8b49e;
+  --color-navy-400: #6f8079;
+  --color-navy-500: #4d655c;
+  --color-navy-600: #33504a;
+  --color-navy-700: #1f4740;
+  --color-navy-800: #0e3830;
+  --color-navy-900: #0b2e28;
+  --color-navy-950: #08231e;
 
   /* Indigo (identité « collectivité ») : bleu-violet plus vif, même teinte que le Rich Blue */
   --color-indigo-50: #f0effb;
@@ -33,29 +33,30 @@
   --color-indigo-900: #191265;
   --color-indigo-950: #0e0a38;
 
-  /* Accents marque : tons Pale Gray / périwinkle (plus de bleu ciel ni de cyan) */
-  --color-sky-100: #f2f2ea;
-  --color-sky-200: #ebebdf;
-  --color-sky-300: #dcdcec;
-  --color-sky-400: #b9b6e3;
-  --color-sky-500: #8f8bd0;
-  --color-sky-600: #5e58b5;
-  --color-cyan-300: #dcdcec;
-  --color-cyan-400: #c8c5ea;
-  --color-cyan-500: #b9b6e3;
-  --color-cyan-600: #8f8bd0;
+  /* Accents marque : gamme or (#EDBC6A = sky-300) ; sky-600 pour du texte or sur fond clair */
+  --color-sky-100: #fbf3e2;
+  --color-sky-200: #f6e3bd;
+  --color-sky-300: #edbc6a;
+  --color-sky-400: #e5ac4f;
+  --color-sky-500: #c99239;
+  --color-sky-600: #9f7124;
+  --color-cyan-300: #f6e3bd;
+  --color-cyan-400: #edbc6a;
+  --color-cyan-500: #e5ac4f;
+  --color-cyan-600: #c99239;
 
-  /* CTA chaud (alertes) / succès / fonds clairs */
-  --color-coral: #ff7a59;
-  --color-coral-soft: #ffb088;
-  --color-lime: #b9d7a6; /* vert sauge (succès, sélection) : sobre, plus de vert fluo */
-  --color-surface: #f6f6f1;
-  --color-frost: #ebebdf;
+  /* Alerte (terre cuite sourde) / succès (sauge) / fonds clairs */
+  --color-coral: #c65d3b;
+  --color-coral-soft: #e39b7b;
+  --color-lime: #a9c7a1; /* vert sauge (succès, sélection) : sobre, plus de vert fluo */
+  --color-surface: #fbf7ee;
+  --color-frost: #f4eddd;
 
   /* Typo */
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-bricolage), system-ui, sans-serif;
   --font-impact: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
   /* Animations */
   --animate-shimmer: shimmer 2.2s linear infinite;
@@ -109,7 +110,7 @@ html {
 body {
   font-family: var(--font-sans);
   background: var(--color-navy-950);
-  color: #ebebdf;
+  color: #f4eddd;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
@@ -201,15 +202,6 @@ h2, h3, h4, h5, h6 {
   background-size: 40px 40px;
 }
 
-/* Halo flouté décoratif */
-.halo {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(80px);
-  opacity: 0.5;
-  pointer-events: none;
-  z-index: 0;
-}
 
 /* Skeleton / shimmer */
 .shimmer {
@@ -237,37 +229,37 @@ h2, h3, h4, h5, h6 {
    accents foncés lisibles sur fond blanc, contraste AA).
    ────────────────────────────────────────────────────────────────────────── */
 .bo-light {
-  --color-white: #1d1a48;
-  --color-navy-950: #f7f7f2;
-  --color-navy-900: #ffffff;
-  --color-navy-100: #191265;
-  --color-sky-200: #2c2670;
-  --color-sky-300: #3b3579;
-  --color-sky-400: #4b4682;
-  --color-sky-500: #3b3579;
-  --color-cyan-300: #33437f;
+  --color-white: #0b2e28;
+  --color-navy-950: #f6f1e5;
+  --color-navy-900: #fffdf8;
+  --color-navy-100: #0e3830;
+  --color-sky-200: #6b4f17;
+  --color-sky-300: #7a5a17;
+  --color-sky-400: #8a6418;
+  --color-sky-500: #7a5a17;
+  --color-cyan-300: #5d4a1e;
   --color-indigo-200: #2c2679;
   --color-indigo-300: #3c3498;
   --color-indigo-400: #4b43ad;
-  --color-lime: #3b7a12;
-  --color-coral: #d4532b;
-  --color-coral-soft: #b5431f;
+  --color-lime: #2f6b3a;
+  --color-coral: #b4512f;
+  --color-coral-soft: #9c4325;
   --color-amber-200: #8a4b06;
   --color-amber-300: #9a5507;
   --color-red-300: #b42318;
-  background-color: #f3f3ee;
+  background-color: #f6f1e5;
   color: var(--color-white);
 }
 .bo-light.glass,
 .bo-light .glass {
   background: #ffffff;
-  border-color: rgb(25 18 101 / 0.12);
+  border-color: rgb(14 56 48 / 0.12);
   backdrop-filter: none;
 }
 .bo-light.bg-grid {
   background-image:
-    linear-gradient(rgb(25 18 101 / 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(25 18 101 / 0.04) 1px, transparent 1px);
+    linear-gradient(rgb(14 56 48 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(14 56 48 / 0.04) 1px, transparent 1px);
 }
 .bo-light select,
 .bo-light option {

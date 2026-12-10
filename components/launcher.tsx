@@ -49,10 +49,6 @@ const fade = {
 export function Launcher() {
   return (
     <div className="relative min-h-screen overflow-x-clip">
-      {/* halos décoratifs */}
-      <div className="halo left-[-10%] top-[-5%] h-96 w-96 bg-sky-500" />
-      <div className="halo right-[-8%] top-[20%] h-80 w-80 bg-cyan-500" />
-      <div className="halo bottom-[5%] left-[30%] h-72 w-72 bg-indigo-500/60" />
 
       {/* nav */}
       <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
@@ -108,7 +104,7 @@ export function Launcher() {
             >
               <Link
                 href="#guide"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-navy-100 px-7 py-3 text-sm font-semibold text-navy-950 shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-white"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-sky-300 px-7 py-3 text-sm font-semibold text-navy-950 shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-sky-200"
               >
                 Trouver ma démo
                 <ArrowRight className="h-4 w-4" />
@@ -129,7 +125,7 @@ export function Launcher() {
             className="relative mx-auto aspect-[4/3] w-full max-w-lg overflow-hidden rounded-3xl bg-navy-100 shadow-2xl shadow-black/30 ring-1 ring-white/10 lg:max-w-none"
           >
             <Image
-              src="/assets/demo-hero.webp"
+              src="/assets/demo-hero-vert.webp"
               alt="Un ordinateur portable et un smartphone reliés : le back-office et l'application se synchronisent en temps réel"
               fill
               priority

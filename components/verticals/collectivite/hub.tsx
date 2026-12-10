@@ -67,7 +67,7 @@ function ScenarioMenu() {
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="inline-flex items-center gap-2 rounded-xl bg-navy-100 px-3.5 py-2 text-sm font-medium text-navy-950 shadow-lg shadow-black/20 hover:bg-white"
+        className="inline-flex items-center gap-2 rounded-xl bg-sky-300 px-3.5 py-2 text-sm font-medium text-navy-950 shadow-lg shadow-black/20 hover:bg-sky-200"
         data-tour="scenarios"
       >
         <Play className="h-4 w-4" />
@@ -301,7 +301,7 @@ function Toolbar() {
                 aria-checked={profile.size === k}
                 title={SIZE_HINT[k]}
                 onClick={() => setSize(k)}
-                className={cn("min-h-8 rounded-full px-3 text-xs font-medium transition", profile.size === k ? "bg-navy-100 text-navy-950" : "text-white/60 hover:text-white")}
+                className={cn("min-h-8 rounded-full px-3 text-xs font-medium transition", profile.size === k ? "bg-sky-300 text-navy-950" : "text-white/60 hover:text-white")}
               >
                 {SIZE_LABEL[k]}
               </button>
