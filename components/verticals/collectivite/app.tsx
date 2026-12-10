@@ -246,7 +246,7 @@ function Accueil({ onGo }: { onGo: (t: string) => void }) {
       </div>
 
       {alert && (
-        <div className="-mt-4 px-4">
+        <div className="relative z-10 -mt-4 px-4">
           <div className="flex items-start gap-2.5 rounded-2xl border border-amber-200 bg-amber-50 p-3 shadow-sm">
             <Megaphone className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
             <p className="text-xs text-amber-900">

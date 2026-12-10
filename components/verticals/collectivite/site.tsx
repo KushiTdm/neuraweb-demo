@@ -314,7 +314,7 @@ function Accueil({ onGo, sections }: { onGo: (s: SiteSection) => void; sections:
         <Skyline className="absolute inset-x-0 bottom-0 h-14 w-full text-white/15" />
       </div>
 
-      <Block className="-mt-10">
+      <Block className="relative z-10 -mt-10">
         <div className="grid grid-cols-3 gap-2 @md:grid-cols-4" data-tour="site-quick">
           {quick.map((key) => {
             const m = SECTION_META[key];
