@@ -62,26 +62,31 @@ export function SiteShell({
             <NotificationBell vertical={vertical} audience="app" theme="light" />
           </div>
         </div>
-        <nav className="flex gap-1.5 overflow-x-auto px-3 py-2">
-          {tabs.map((t) => {
-            const on = active === t.key;
-            return (
-              <button
-                key={t.key}
-                onClick={() => onSelect(t.key)}
-                aria-current={on ? "page" : undefined}
-                className={cn(
-                  "flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition",
-                  on ? ACCENT_PILL[vertical] : cn("bg-navy-900/5 hover:bg-navy-900/10", ACCENT_TEXT[vertical]),
-                )}
-              >
-                <t.icon className="h-3.5 w-3.5" />
-                {t.label}
-              </button>
-            );
-          })}
-        </nav>
       </header>
+
+      <nav
+        aria-label="Rubriques du site"
+        className="grid gap-1 border-b border-navy-900/8 bg-white px-2 py-1.5"
+        style={{ gridTemplateColumns: `repeat(${Math.min(tabs.length, 5)}, minmax(0, 1fr))` }}
+      >
+        {tabs.map((t) => {
+          const on = active === t.key;
+          return (
+            <button
+              key={t.key}
+              onClick={() => onSelect(t.key)}
+              aria-current={on ? "page" : undefined}
+              className={cn(
+                "flex min-h-12 flex-col items-center justify-center gap-1 rounded-lg px-1 py-1.5 text-center text-[11px] font-medium leading-tight transition",
+                on ? ACCENT_PILL[vertical] : cn("hover:bg-navy-900/5", ACCENT_TEXT[vertical]),
+              )}
+            >
+              <t.icon className="h-4 w-4 shrink-0" />
+              {t.label}
+            </button>
+          );
+        })}
+      </nav>
 
       <main className="flex-1">{children}</main>
 

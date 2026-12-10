@@ -170,27 +170,33 @@ export function CollectiviteSite() {
             </button>
           </div>
         </div>
-        <nav aria-label="Rubriques du site" className="flex gap-1 overflow-x-auto bg-[var(--c-dark)] px-2 py-1.5" data-tour="site-nav">
-          {sections.map((key) => {
-            const m = SECTION_META[key];
-            const on = current === key;
-            return (
-              <button
-                key={key}
-                onClick={() => setSection(key)}
-                aria-current={on ? "page" : undefined}
-                className={cn(
-                  "flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition",
-                  on ? "bg-white text-[var(--c-dark)]" : "text-white/85 hover:bg-white/10",
-                )}
-              >
-                <m.icon className="h-3.5 w-3.5" />
-                {m.label}
-              </button>
-            );
-          })}
-        </nav>
       </header>
+
+      <nav
+        aria-label="Rubriques du site"
+        className="grid gap-1 bg-[var(--c-dark)] p-1.5"
+        style={{ gridTemplateColumns: `repeat(${sections.length <= 5 ? sections.length : Math.ceil(sections.length / 2)}, minmax(0, 1fr))` }}
+        data-tour="site-nav"
+      >
+        {sections.map((key) => {
+          const m = SECTION_META[key];
+          const on = current === key;
+          return (
+            <button
+              key={key}
+              onClick={() => setSection(key)}
+              aria-current={on ? "page" : undefined}
+              className={cn(
+                "flex min-h-12 flex-col items-center justify-center gap-1 rounded-lg px-1 py-1.5 text-center text-[11px] font-medium leading-tight transition",
+                on ? "bg-white text-[var(--c-dark)]" : "text-white/85 hover:bg-white/10",
+              )}
+            >
+              <m.icon className="h-4 w-4 shrink-0" />
+              {m.label}
+            </button>
+          );
+        })}
+      </nav>
 
       {alerts.length > 0 && (
         <div className="space-y-px" data-tour="site-alert" role="alert">
