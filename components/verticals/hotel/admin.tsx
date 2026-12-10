@@ -37,7 +37,7 @@ const MODULES: AdminModule[] = [
   { key: "planning", label: "Planning chambres", icon: LayoutGrid },
   { key: "reservations", label: "Réservations", icon: BedDouble },
   { key: "conciergerie", label: "Conciergerie", icon: BellRing },
-  { key: "tarifs", label: "Tarifs & dispo", icon: Tags },
+  { key: "tarifs", label: "Tarifs et dispo", icon: Tags },
 ];
 
 const SERVICE_ICON: Record<ServiceKind, typeof Coffee> = {
@@ -57,8 +57,8 @@ export function HotelAdmin({ standalone = false }: { standalone?: boolean }) {
     dashboard: "Tableau de bord",
     planning: "Planning des chambres",
     reservations: "Réservations",
-    conciergerie: "Conciergerie & services",
-    tarifs: "Tarifs & disponibilités",
+    conciergerie: "Conciergerie et services",
+    tarifs: "Tarifs et disponibilités",
   };
   return (
     <AdminShell vertical="hotel" modules={MODULES} active={module} onSelect={setModule} title={titles[module]} subtitle="Hôtel Lumen · réception" standalone={standalone}>
@@ -92,7 +92,7 @@ function Dashboard({ onGo }: { onGo: (m: string) => void }) {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
-          <CardHeader title="Arrivées & départs" subtitle="Aujourd'hui" icon={<BedDouble className="h-4 w-4" />} action={<button onClick={() => onGo("reservations")} className="text-xs text-teal-300 hover:underline">Réservations</button>} />
+          <CardHeader title="Arrivées et départs" subtitle="Aujourd'hui" icon={<BedDouble className="h-4 w-4" />} action={<button onClick={() => onGo("reservations")} className="text-xs text-teal-300 hover:underline">Réservations</button>} />
           <div className="divide-y divide-white/5">
             {reservations.slice(0, 4).map((r) => (
               <div key={r.id} className="flex items-center gap-3 px-4 py-2.5">

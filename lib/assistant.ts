@@ -123,7 +123,7 @@ const SCRIPTS: Record<VerticalId, AssistantScript> = {
       "Bonjour et bienvenue à La Table d'Henri. Assistant de **démonstration**. Cette maquette montre un restaurant connecté (commande, réservation, fidélité). Questions bienvenues — et « Discuter de votre projet » pour un vrai devis.",
     suggestions: ["Commander à emporter", "Voir la carte", "Quelle offre pour un restaurant ?", "Qu'est-ce que cette démo ?"],
     rules: [
-      { keywords: ["command", "emporter", "collect", "retrait"], answer: "Commande en click & collect (démo) : choisissez vos plats, payez (paiement simulé) et recevez un **code à 4 chiffres**. La cuisine suit en temps réel : reçue, en préparation, prête." },
+      { keywords: ["command", "emporter", "collect", "retrait"], answer: "Commande à emporter (démo) : choisissez vos plats, payez (paiement simulé) et recevez un **code à 4 chiffres**. La cuisine suit en temps réel : reçue, en préparation, prête." },
       { keywords: ["carte", "menu", "plat", "manger"], answer: "La carte du jour est dans l'onglet « Commander ». Pensez au plat **anti-gaspillage** à prix réduit en fin de service." },
       { keywords: ["réserv", "reserv", "table", "couvert"], answer: "Pour réserver une table : date, heure, nombre de couverts. Le restaurant confirme depuis son back-office et vous recevez la confirmation (démo)." },
       { keywords: ["fidél", "fidel", "point", "récompense", "recompense"], answer: "Chaque commande cumule des points. Paliers et récompenses sont visibles dans l'onglet « Fidélité »." },

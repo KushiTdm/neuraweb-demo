@@ -103,9 +103,9 @@ export interface SiteThemeTokens {
 
 /* Couleurs choisies pour un contraste AA du texte blanc sur `primary` et du texte `primaryDark` sur `surface`. */
 export const SITE_THEMES: Record<SiteTheme, SiteThemeTokens> = {
-  patrimoine: { label: "Patrimoine", hint: "pierre & bordeaux, titres à empattement", primary: "#7a2e2a", primaryDark: "#4d1c19", accent: "#b7863d", surface: "#f7f2ea", serif: true },
-  nature: { label: "Nature", hint: "vert sapin & crème", primary: "#1f5130", primaryDark: "#143620", accent: "#b9772a", surface: "#f3f4ec", serif: false },
-  moderne: { label: "Moderne", hint: "bleu ardoise & corail", primary: "#23395b", primaryDark: "#16253c", accent: "#d9603f", surface: "#f4f6f9", serif: false },
+  patrimoine: { label: "Patrimoine", hint: "pierre et bordeaux, titres à empattement", primary: "#7a2e2a", primaryDark: "#4d1c19", accent: "#b7863d", surface: "#f7f2ea", serif: true },
+  nature: { label: "Nature", hint: "vert sapin et crème", primary: "#1f5130", primaryDark: "#143620", accent: "#b9772a", surface: "#f3f4ec", serif: false },
+  moderne: { label: "Moderne", hint: "bleu ardoise et corail", primary: "#23395b", primaryDark: "#16253c", accent: "#d9603f", surface: "#f4f6f9", serif: false },
 };
 
 /** Domaine fictif affiché dans la barre d'adresse : jamais le vrai domaine de la commune. */

@@ -71,7 +71,7 @@ const MODULES: AdminModule[] = [
   { key: "dashboard", label: "Tableau de bord", icon: LayoutDashboard },
   { key: "kds", label: "Commandes", icon: ChefHat },
   { key: "reservations", label: "Réservations", icon: CalendarCheck },
-  { key: "carte", label: "Carte & menu", icon: UtensilsCrossed },
+  { key: "carte", label: "Carte et menu", icon: UtensilsCrossed },
   { key: "fidelite", label: "Fidélité", icon: Star },
 ];
 
@@ -86,7 +86,7 @@ export function RestaurantAdmin({ standalone = false }: { standalone?: boolean }
     dashboard: "Tableau de bord",
     kds: "Commandes en ligne",
     reservations: "Réservations de table",
-    carte: "Carte & menu",
+    carte: "Carte et menu",
     fidelite: "Programme de fidélité",
   };
   return (
@@ -138,7 +138,7 @@ function Dashboard({ onGo }: { onGo: (m: string) => void }) {
         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-lime/15 text-lime"><Leaf className="h-6 w-6" /></span>
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold text-white">Anti-gaspillage</p>
-          <p className="text-xs text-white/55">Activez une promo sur les invendus en un clic depuis « Carte & menu ».</p>
+          <p className="text-xs text-white/55">Activez une promo sur les invendus en un clic depuis « Carte et menu ».</p>
         </div>
         <Button variant="soft" size="sm" onClick={() => onGo("carte")}>Gérer <ArrowRight className="h-3.5 w-3.5" /></Button>
       </Card>
@@ -298,7 +298,7 @@ function Fidelite() {
   ];
   return (
     <Card className="overflow-hidden">
-      <CardHeader title="Clients fidèles" subtitle="Points & relances" icon={<Star className="h-4 w-4" />} action={<button onClick={() => toast("Relance envoyée à 24 clients fidèles 📣", "success")} className="text-xs text-amber-300 hover:underline">Lancer une relance</button>} />
+      <CardHeader title="Clients fidèles" subtitle="Points et relances" icon={<Star className="h-4 w-4" />} action={<button onClick={() => toast("Relance envoyée à 24 clients fidèles 📣", "success")} className="text-xs text-amber-300 hover:underline">Lancer une relance</button>} />
       <div className="divide-y divide-white/5">
         {clients.map((c) => (
           <div key={c.name} className="flex items-center gap-3 px-4 py-3">

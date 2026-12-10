@@ -63,12 +63,12 @@ type Commerce = {
   hours: string; addr: string; offer?: string; featured?: boolean; image?: string;
 };
 const COMMERCES: Commerce[] = [
-  { e: "🥐", t: "Boulangerie du Beffroi", cat: "Boulangerie", tagline: "Pain & viennoiseries", desc: "Pains au levain, viennoiseries maison et sandwichs le midi. Une institution du centre-ville.", hours: "Mar–Dim · 7h–13h30 / 16h–19h30", addr: "3 place du Beffroi", image: "commerce-boulangerie", offer: "Le 6ᵉ croissant offert ce week-end", featured: true },
-  { e: "🍽️", t: "La Table d'Henri", cat: "Restaurant", tagline: "Cuisine de saison", desc: "Cuisine de saison, click & collect et réservation en ligne. Partenaire de la ville.", hours: "Mar–Sam · 12h–14h / 19h–22h", addr: "14 rue du Beffroi", image: "commerce-resto", offer: "Café offert sur présentation de l'app" },
-  { e: "💐", t: "Fleurs du Beffroi", cat: "Fleuriste", tagline: "Bouquets & compositions", desc: "Bouquets, plantes et compositions sur-mesure. Livraison locale en moins de 2h.", hours: "Lun–Sam · 9h–19h", addr: "18 rue des Lilas", image: "commerce-fleuriste", offer: "−10 % sur les plantes d'intérieur" },
-  { e: "🚲", t: "Cycles & Co", cat: "Vélo", tagline: "Vente & réparation", desc: "Vente, réparation express et location de vélos électriques. Atelier participatif le samedi.", hours: "Mar–Sam · 9h30–18h30", addr: "7 avenue de la Gare", image: "commerce-velo", offer: "Diagnostic vélo gratuit" },
-  { e: "📚", t: "Librairie des Tilleuls", cat: "Culture", tagline: "Livres & papeterie", desc: "Librairie indépendante : romans, jeunesse, BD et idées cadeaux. Commandes en 24h.", hours: "Mar–Sam · 10h–19h", addr: "5 allée des Tilleuls" },
-  { e: "🧀", t: "La Cave & Fromagerie", cat: "Épicerie fine", tagline: "Fromages & vins locaux", desc: "Affineur et caviste : produits du terroir, paniers garnis et conseils d'accord.", hours: "Mer–Dim · 9h–13h / 15h–19h30", addr: "21 place du Marché", offer: "Dégustation offerte le dimanche" },
+  { e: "🥐", t: "Boulangerie du Beffroi", cat: "Boulangerie", tagline: "Pain et viennoiseries", desc: "Pains au levain, viennoiseries maison et sandwichs le midi. Une institution du centre-ville.", hours: "Mar–Dim · 7h–13h30 / 16h–19h30", addr: "3 place du Beffroi", image: "commerce-boulangerie", offer: "Le 6ᵉ croissant offert ce week-end", featured: true },
+  { e: "🍽️", t: "La Table d'Henri", cat: "Restaurant", tagline: "Cuisine de saison", desc: "Cuisine de saison, vente à emporter et réservation en ligne. Partenaire de la ville.", hours: "Mar–Sam · 12h–14h / 19h–22h", addr: "14 rue du Beffroi", image: "commerce-resto", offer: "Café offert sur présentation de l'app" },
+  { e: "💐", t: "Fleurs du Beffroi", cat: "Fleuriste", tagline: "Bouquets et compositions", desc: "Bouquets, plantes et compositions sur-mesure. Livraison locale en moins de 2h.", hours: "Lun–Sam · 9h–19h", addr: "18 rue des Lilas", image: "commerce-fleuriste", offer: "−10 % sur les plantes d'intérieur" },
+  { e: "🚲", t: "Cycles et Co", cat: "Vélo", tagline: "Vente et réparation", desc: "Vente, réparation express et location de vélos électriques. Atelier participatif le samedi.", hours: "Mar–Sam · 9h30–18h30", addr: "7 avenue de la Gare", image: "commerce-velo", offer: "Diagnostic vélo gratuit" },
+  { e: "📚", t: "Librairie des Tilleuls", cat: "Culture", tagline: "Livres et papeterie", desc: "Librairie indépendante : romans, jeunesse, BD et idées cadeaux. Commandes en 24h.", hours: "Mar–Sam · 10h–19h", addr: "5 allée des Tilleuls" },
+  { e: "🧀", t: "La Cave et Fromagerie", cat: "Épicerie fine", tagline: "Fromages et vins locaux", desc: "Affineur et caviste : produits du terroir, paniers garnis et conseils d'accord.", hours: "Mer–Dim · 9h–13h / 15h–19h30", addr: "21 place du Marché", offer: "Dégustation offerte le dimanche" },
 ];
 
 type Actu = { e: string; t: string; d: string; desc: string; image?: string };
@@ -290,7 +290,7 @@ function Accueil({ onGo }: { onGo: (t: string) => void }) {
 
       {/* Mise en avant des commerces locaux */}
       <AppSection
-        title="Commerces & bons plans"
+        title="Commerces et bons plans"
         action={<button onClick={() => onGo("annuaire")} className="text-xs font-medium text-indigo-600">Tout voir</button>}
       >
         <button
@@ -401,7 +401,7 @@ function Signaler({ onTrack }: { onTrack: () => void }) {
       <h2 className="font-display text-lg font-bold text-navy-900">Signaler un problème</h2>
       <p className="text-sm text-navy-500">Photo → position GPS → envoi : 3 étapes, moins d'une minute.</p>
 
-      <p className="mb-2 mt-4 text-xs font-semibold uppercase tracking-wide text-navy-400">Propreté & déchets</p>
+      <p className="mb-2 mt-4 text-xs font-semibold uppercase tracking-wide text-navy-400">Propreté et déchets</p>
       <div className="grid grid-cols-3 gap-1.5">
         {WASTE_TYPES.map((t) => (
           <button

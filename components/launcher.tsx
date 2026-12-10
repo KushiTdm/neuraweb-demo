@@ -47,7 +47,7 @@ const NICHE_CARDS = NICHE_IDS.map((n) => {
 const CAPABILITIES = [
   { icon: Monitor, label: "Web + Mobile", hint: "Back-office + app mobile ou site web client" },
   { icon: RefreshCw, label: "Temps réel", hint: "État partagé, synchro instantanée" },
-  { icon: Bot, label: "IA intégrée", hint: "Assistant & suggestions contextuelles" },
+  { icon: Bot, label: "IA intégrée", hint: "Assistant et suggestions contextuelles" },
   { icon: ShieldCheck, label: "RGPD / Accessibilité", hint: "RGAA, transparence IA" },
   { icon: Download, label: "PWA", hint: "Installable, mobile-first" },
 ];
@@ -344,7 +344,7 @@ export function Launcher() {
         </div>
         <p className="mx-auto mt-3 max-w-6xl text-center text-xs text-white/60 sm:text-left">
           <a href={NEURAWEB_URL} className="transition hover:text-white">
-            © NeuraWeb — agence web & IA française immatriculée à Lille, équipe à Hanoï · neuraweb.fr
+            © NeuraWeb — agence web et IA française immatriculée à Lille, équipe à Hanoï · neuraweb.fr
           </a>
         </p>
       </footer>

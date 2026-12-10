@@ -85,7 +85,7 @@ function Vitrine({ onOrder }: { onOrder: () => void }) {
 
       <div className="px-4">
         <button onClick={onOrder} className="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 py-3 text-sm font-semibold text-white">
-          <ShoppingBag className="h-4 w-4" /> Commander en click & collect
+          <ShoppingBag className="h-4 w-4" /> Commander à emporter
         </button>
         <p className="mt-2 text-center text-xs text-navy-400">Aucune application à installer — commande 100 % en ligne.</p>
       </div>

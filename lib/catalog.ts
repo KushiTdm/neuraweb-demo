@@ -463,7 +463,7 @@ export const NEED_OFFER: Record<NeedId, { name: string; href: string }> = {
 const KIT_SKINS: { skin: KitSkin; name: string; sectors: SectorId[]; summary: string; shows: NeedId[] }[] = [
   {
     skin: "artisan",
-    name: "Morel & Fils · à la carte",
+    name: "Morel et Fils · à la carte",
     sectors: ["autre"],
     summary: "Plombier-chauffagiste : seules les fonctionnalités que vous avez cochées sont affichées, les autres se débloquent d'un clic avec l'offre correspondante.",
     shows: ["vitrine", "visibilite", "reservation", "vente", "gestion", "app", "multilingue", "assistant", "automatisation", "conformite"],
@@ -549,7 +549,7 @@ const OFFERS: Record<string, OfferDef> = {
   automatisation: { id: "automatisation", title: "Automatisation", text: "Relances, e-mails et tâches répétitives qui se font tout seuls.", href: NEURAWEB_LINKS.automation },
   ia: { id: "ia", title: "Assistant IA", text: "Un assistant qui répond aux questions fréquentes et oriente vers la bonne page.", href: NEURAWEB_LINKS.ai },
   collectivites: { id: "collectivites", title: "Offre collectivités", text: "Site de mairie accessible, publication simple par le secrétariat, application en option.", href: NEURAWEB_LINKS.publicSector },
-  restaurants: { id: "restaurants", title: "Offre restaurants & hôtels", text: "Du site vitrine à la réservation et à la commande en ligne.", href: NEURAWEB_LINKS.restaurants },
+  restaurants: { id: "restaurants", title: "Offre restaurants et hôtels", text: "Du site vitrine à la réservation et à la commande en ligne.", href: NEURAWEB_LINKS.restaurants },
   sante: { id: "sante", title: "Offre santé", text: "Site de cabinet, prise de rendez-vous et données de santé hébergées comme il se doit.", href: NEURAWEB_LINKS.health },
 };
 

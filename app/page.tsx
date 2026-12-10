@@ -25,7 +25,7 @@ const jsonLd = {
       name: "NeuraWeb",
       url: "https://neuraweb.fr",
       logo: "https://neuraweb.fr/assets/neurawebW.png",
-      description: "Agence web & IA française : sites, applications mobiles, automatisations et assistants IA pour les PME.",
+      description: "Agence web et IA française : sites, applications mobiles, automatisations et assistants IA pour les PME.",
     },
     {
       "@type": "WebSite",

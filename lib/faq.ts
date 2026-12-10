@@ -14,7 +14,7 @@ export const HOME_FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Qui est derrière cette démo ?",
-    a: "NeuraWeb, agence web & IA française immatriculée à Lille. L'équipe de trois personnes travaille à distance depuis Hanoï ; le contrat et la facture sont français.",
+    a: "NeuraWeb, agence web et IA française immatriculée à Lille. L'équipe de trois personnes travaille à distance depuis Hanoï ; le contrat et la facture sont français.",
   },
   {
     q: "La démo fonctionne-t-elle sur mobile ?",

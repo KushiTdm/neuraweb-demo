@@ -55,7 +55,7 @@ export function procedureRef(type: string): string {
 export const EQUIPMENT_BY_KIND: Record<WasteKind, string[]> = {
   poubelle_pleine: ["Gants", "Sacs de collecte", "Pince de préhension"],
   depot_sauvage: ["Gants renforcés", "Pelle", "Benne mobile", "Sangles"],
-  bris_verre: ["Gants anti-coupure", "Pelle & balayette", "Bac à verre", "Panneau de signalisation"],
+  bris_verre: ["Gants anti-coupure", "Pelle et balayette", "Bac à verre", "Panneau de signalisation"],
   encombrants: ["Gants", "Diable", "Camion plateau", "Sangles"],
   autre_proprete: ["Gants", "Sacs de collecte", "Balayeuse"],
 };
@@ -203,8 +203,8 @@ export function makeSeed(): DemoSeed {
     /* ── Restaurant ────────────────────────────────────────────────────── */
     menu: [
       { id: uid("menu"), name: "Velouté de potimarron", description: "Crème, graines torréfiées", price: 7, category: "entrees", emoji: "🥣", image: "plat-veloute" },
-      { id: uid("menu"), name: "Burrata & tomates anciennes", description: "Huile de basilic", price: 11, category: "entrees", emoji: "🧀", image: "plat-burrata" },
-      { id: uid("menu"), name: "Burger maison & frites", description: "Bœuf charolais, cheddar affiné", price: 16, category: "plats", emoji: "🍔", image: "plat-burger" },
+      { id: uid("menu"), name: "Burrata et tomates anciennes", description: "Huile de basilic", price: 11, category: "entrees", emoji: "🧀", image: "plat-burrata" },
+      { id: uid("menu"), name: "Burger maison et frites", description: "Bœuf charolais, cheddar affiné", price: 16, category: "plats", emoji: "🍔", image: "plat-burger" },
       { id: uid("menu"), name: "Risotto aux cèpes", description: "Parmesan 24 mois", price: 18, category: "plats", emoji: "🍚", image: "plat-risotto" },
       { id: uid("menu"), name: "Filet de bar, beurre blanc", description: "Légumes de saison", price: 22, category: "plats", emoji: "🐟", image: "plat-bar" },
       { id: uid("menu"), name: "Tarte du jour anti-gaspi", description: "Selon arrivage — fin de service", price: 5, category: "desserts", antiGaspi: true, emoji: "🥧", image: "plat-tarte" },
@@ -212,10 +212,10 @@ export function makeSeed(): DemoSeed {
       { id: uid("menu"), name: "Limonade artisanale", description: "Citron de Menton", price: 4, category: "boissons", emoji: "🥤", image: "plat-limonade" },
     ],
     orders: [
-      { id: uid("ord"), code: "4821", items: [{ name: "Burger maison & frites", qty: 2, price: 16 }, { name: "Limonade artisanale", qty: 2, price: 4 }], total: 40, customer: "Julie P.", status: "en_preparation", createdAt: isoFromNow(-9), pickupAt: isoFromNow(11) },
+      { id: uid("ord"), code: "4821", items: [{ name: "Burger maison et frites", qty: 2, price: 16 }, { name: "Limonade artisanale", qty: 2, price: 4 }], total: 40, customer: "Julie P.", status: "en_preparation", createdAt: isoFromNow(-9), pickupAt: isoFromNow(11) },
       { id: uid("ord"), code: "4822", items: [{ name: "Risotto aux cèpes", qty: 1, price: 18 }, { name: "Fondant au chocolat", qty: 1, price: 8 }], total: 26, customer: "Karim B.", status: "en_attente", createdAt: isoFromNow(-3), pickupAt: isoFromNow(22) },
       { id: uid("ord"), code: "4820", items: [{ name: "Filet de bar, beurre blanc", qty: 1, price: 22 }], total: 22, customer: "Élodie M.", status: "prete", createdAt: isoFromNow(-18), pickupAt: isoFromNow(2) },
-      { id: uid("ord"), code: "4819", items: [{ name: "Burrata & tomates anciennes", qty: 1, price: 11 }, { name: "Velouté de potimarron", qty: 1, price: 7 }], total: 18, customer: "Thomas R.", status: "recuperee", createdAt: isoFromNow(-46), pickupAt: isoFromNow(-20) },
+      { id: uid("ord"), code: "4819", items: [{ name: "Burrata et tomates anciennes", qty: 1, price: 11 }, { name: "Velouté de potimarron", qty: 1, price: 7 }], total: 18, customer: "Thomas R.", status: "recuperee", createdAt: isoFromNow(-46), pickupAt: isoFromNow(-20) },
     ],
     tableBookings: [
       { id: uid("tab"), ref: "TBL-77", name: "Famille Morel", date: isoFromNow(300), slot: "20:00", covers: 4, status: "validee" },
@@ -225,7 +225,7 @@ export function makeSeed(): DemoSeed {
 
     /* ── Hôtel ─────────────────────────────────────────────────────────── */
     rooms: [
-      { id: uid("room"), number: "101", type: "Classique", status: "occupee", guest: "M. & Mme Lefèvre" },
+      { id: uid("room"), number: "101", type: "Classique", status: "occupee", guest: "M. et Mme Lefèvre" },
       { id: uid("room"), number: "102", type: "Classique", status: "menage" },
       { id: uid("room"), number: "103", type: "Supérieure", status: "libre" },
       { id: uid("room"), number: "201", type: "Supérieure", status: "occupee", guest: "Mr. Johnson" },
@@ -254,7 +254,7 @@ export function makeSeed(): DemoSeed {
     ],
     activity: [
       { id: uid("act"), vertical: "collectivite", ts: isoFromNow(-8), label: "Nouveau signalement « Arbre menaçant »", side: "app" },
-      { id: uid("act"), vertical: "restaurant", ts: isoFromNow(-3), label: "Commande #4822 reçue (click & collect)", side: "app" },
+      { id: uid("act"), vertical: "restaurant", ts: isoFromNow(-3), label: "Commande #4822 reçue (à emporter)", side: "app" },
       { id: uid("act"), vertical: "hotel", ts: isoFromNow(-5), label: "Demande late check-out — chambre 103", side: "app" },
     ],
   };

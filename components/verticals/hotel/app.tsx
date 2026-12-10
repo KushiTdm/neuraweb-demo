@@ -53,7 +53,7 @@ const SERVICE_KINDS: { kind: ServiceKind; icon: typeof Coffee; label: string }[]
   { kind: "late_checkout", icon: Clock3, label: "Late check-out" },
   { kind: "taxi", icon: Car, label: "Taxi / navette" },
   { kind: "menage", icon: SprayCan, label: "Ménage" },
-  { kind: "spa", icon: Flower2, label: "Spa & bien-être" },
+  { kind: "spa", icon: Flower2, label: "Spa et bien-être" },
 ];
 
 export function HotelSite() {

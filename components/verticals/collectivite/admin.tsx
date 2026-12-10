@@ -63,23 +63,23 @@ import { cn, isPostActive, shortDate } from "@/lib/utils";
 const ALL_MODULES: Record<AdminModuleKey, AdminModule> = {
   dashboard: { key: "dashboard", label: "Tableau de bord", icon: LayoutDashboard },
   publier: { key: "publier", label: "Publier", icon: Megaphone },
-  salle: { key: "salle", label: "Salle & réservations", icon: CalendarCheck },
+  salle: { key: "salle", label: "Salle et réservations", icon: CalendarCheck },
   conseil: { key: "conseil", label: "Conseil municipal", icon: Landmark },
   signalements: { key: "signalements", label: "Signalements", icon: TriangleAlert },
   demarches: { key: "demarches", label: "Démarches", icon: FileText },
-  proprete: { key: "proprete", label: "Propreté & déchets", icon: Trash2 },
+  proprete: { key: "proprete", label: "Propreté et déchets", icon: Trash2 },
   conformite: { key: "conformite", label: "Conformité", icon: Accessibility },
 };
 
 const MODULE_TITLE: Record<AdminModuleKey, string> = {
   dashboard: "Tableau de bord",
   publier: "Publier une actualité ou une alerte",
-  salle: "Salle des fêtes & réservations",
+  salle: "Salle des fêtes et réservations",
   conseil: "Conseil municipal : actes publiés",
   signalements: "Signalements des habitants",
   demarches: "Démarches en ligne",
-  proprete: "Propreté & déchets",
-  conformite: "Conformité & accessibilité",
+  proprete: "Propreté et déchets",
+  conformite: "Conformité et accessibilité",
 };
 
 /** Équipes / tournées disponibles pour l'assignation des interventions propreté. */
@@ -238,7 +238,7 @@ function Dashboard({ onGo }: { onGo: (m: AdminModuleKey) => void }) {
       <div className="grid gap-4 xl:grid-cols-2">
         <ActivityFeed vertical="collectivite" />
         <Card>
-          <CardHeader title="Dernières demandes" subtitle="Salle, signalements & démarches récents" icon={<FileText className="h-4 w-4" />} />
+          <CardHeader title="Dernières demandes" subtitle="Salle, signalements et démarches récents" icon={<FileText className="h-4 w-4" />} />
           <div className="divide-y divide-white/5">
             {bookings.slice(0, 2).map((b) => (
               <div key={b.id} className="flex items-center gap-3 px-4 py-2.5">
@@ -457,8 +457,8 @@ function Proprete() {
   const PANES = [
     { key: "file", label: "File de traitement", icon: Trash2 },
     { key: "terrain", label: "Vue agent terrain", icon: Truck },
-    { key: "stats", label: "Stats & points noirs", icon: BarChart3 },
-    { key: "rgpd", label: `Modération & RGPD${pending ? ` (${pending})` : ""}`, icon: ShieldAlert },
+    { key: "stats", label: "Stats et points noirs", icon: BarChart3 },
+    { key: "rgpd", label: `Modération et RGPD${pending ? ` (${pending})` : ""}`, icon: ShieldAlert },
   ] as const;
 
   return (
@@ -795,7 +795,7 @@ function WasteStats() {
 
         <div className="space-y-4">
           <Card>
-            <CardHeader title="Points noirs & suggestions" subtitle="Décisions d'équipement fondées sur le comptage" icon={<Lightbulb className="h-4 w-4" />} />
+            <CardHeader title="Points noirs et suggestions" subtitle="Décisions d'équipement fondées sur le comptage" icon={<Lightbulb className="h-4 w-4" />} />
             <div className="divide-y divide-white/5">
               {WASTE_BLACKSPOTS.map((b) => (
                 <div key={b.place} className="flex items-start gap-3 px-4 py-3">
@@ -895,7 +895,7 @@ function WasteModeration() {
         </Card>
 
         <Card>
-          <CardHeader title="Règles de gouvernance" subtitle="RGPD & respect des personnes" icon={<ShieldAlert className="h-4 w-4" />} />
+          <CardHeader title="Règles de gouvernance" subtitle="RGPD et respect des personnes" icon={<ShieldAlert className="h-4 w-4" />} />
           <ul className="space-y-2 p-4 text-sm text-white/65">
             <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-lime" /> Géolocalisation arrondie (~10 m) — jamais le domicile du déclarant.</li>
             <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-lime" /> Métadonnées EXIF supprimées des photos à l'envoi.</li>
@@ -915,7 +915,7 @@ function Reservations() {
   const setStatus = useDemoStore((s) => s.setRoomBookingStatus);
   return (
     <Card className="overflow-hidden">
-      <CardHeader title="Salles & équipements" subtitle="Validez ou refusez les demandes" icon={<CalendarCheck className="h-4 w-4" />} />
+      <CardHeader title="Salles et équipements" subtitle="Validez ou refusez les demandes" icon={<CalendarCheck className="h-4 w-4" />} />
       <div className="divide-y divide-white/5">
         {bookings.map((b) => (
           <div key={b.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
@@ -1064,7 +1064,7 @@ function Conformite() {
         </Card>
         <Card className="p-5">
           <ShieldCheck className="h-5 w-5 text-lime" />
-          <p className="mt-2 text-sm font-semibold text-white">RGPD & cookies</p>
+          <p className="mt-2 text-sm font-semibold text-white">RGPD et cookies</p>
           <p className="mt-1 text-xs text-white/50">Registre des traitements à jour, bannière cookies conforme CNIL, DPO désigné.</p>
           <button onClick={() => setModal("rgpd")} className="mt-3 inline-block text-xs text-sky-300 hover:underline">Registre des traitements →</button>
         </Card>
@@ -1093,7 +1093,7 @@ function Conformite() {
         <div className="space-y-2 text-sm text-white/70">
           {[
             { t: "Gestion des signalements", b: "Identité, photo, géoloc", d: "3 ans" },
-            { t: "État civil & démarches", b: "Données d'identité", d: "Durée légale" },
+            { t: "État civil et démarches", b: "Données d'identité", d: "Durée légale" },
             { t: "Réservations d'équipements", b: "Identité, coordonnées", d: "1 an" },
             { t: "Newsletter municipale", b: "Email (consentement)", d: "Jusqu'au retrait" },
           ].map((r) => (

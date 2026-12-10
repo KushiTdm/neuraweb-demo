@@ -512,7 +512,7 @@ export const useDemoStore = create<DemoState>()(
           ],
         }));
         get()._emit({ vertical: "restaurant", audience: "admin", title: "Nouvelle commande à confirmer", body: `#${code} — ${input.items.reduce((n, i) => n + i.qty, 0)} article(s)`, tone: "warn" });
-        get()._log("restaurant", "app", `Commande #${code} passée (click & collect)`);
+        get()._log("restaurant", "app", `Commande #${code} passée (à emporter)`);
         return { id, code };
       },
       setOrderStatus: (id, status) => {
@@ -686,7 +686,7 @@ export const useDemoStore = create<DemoState>()(
         } else if (vertical === "restaurant") {
           let id = "";
           steps = [
-            { caption: "🌐 Un client commande sur le site web (click & collect)…", run: () => { id = get().createOrder({ items: [{ name: "Burger maison & frites", qty: 1, price: 16 }, { name: "Fondant au chocolat", qty: 1, price: 8 }], customer: "Client démo" }).id; } },
+            { caption: "🌐 Un client commande sur le site web (à emporter)…", run: () => { id = get().createOrder({ items: [{ name: "Burger maison et frites", qty: 1, price: 16 }, { name: "Fondant au chocolat", qty: 1, price: 8 }], customer: "Client démo" }).id; } },
             { caption: "🖥️ Le restaurant accepte la commande", run: () => get().setOrderStatus(id, "en_preparation") },
             { caption: " Plat prêt — le client reçoit son code de retrait", run: () => get().setOrderStatus(id, "prete") },
           ];
