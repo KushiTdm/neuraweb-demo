@@ -266,7 +266,7 @@ export const DEMOS: DemoDef[] = [
     kind: "site",
     url: "https://maison-eclat-onglerie.san3neb.workers.dev",
     image: "/assets/portfolio/maison-eclat-nails.webp",
-    summary: "Studio d'ongles : essai de vernis sur une main en 3D, carte des soins et prise de rendez-vous.",
+    summary: "Studio d’ongles : carte des prestations avec prix, essai des teintes sur une main, lookbook, cartes cadeaux et prise de rendez-vous.",
     shows: ["vitrine", "reservation", "gestion"],
     template: "eclat-nails",
   },
