@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+// `m` : fonctions d’animation fournies par LazyMotion (components/motion-provider.tsx).
+import { AnimatePresence, m as motion } from "motion/react";
 import { CheckCircle2, Info, AlertTriangle } from "lucide-react";
 import { useUIStore } from "@/lib/ui-store";
 import { cn } from "@/lib/utils";

@@ -8,6 +8,7 @@ import { StoreHydrator } from "@/components/store-hydrator";
 import { Toaster } from "@/components/toaster";
 import { ContactDialog } from "@/components/contact-dialog";
 import { Attribution } from "@/components/attribution";
+import { MotionProvider } from "@/components/motion-provider";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -87,13 +88,15 @@ export default function RootLayout({
   return (
     <html lang="fr" className={`${inter.variable} ${bricolage.variable} ${fraunces.variable} ${jetbrainsMono.variable} h-full`}>
       <body className="min-h-full antialiased">
-        <Attribution />
-        <StoreHydrator />
-        <DemoBanner />
-        {children}
-        <AssistantWidget />
-        <Toaster />
-        <ContactDialog />
+        <MotionProvider>
+          <Attribution />
+          <StoreHydrator />
+          <DemoBanner />
+          {children}
+          <AssistantWidget />
+          <Toaster />
+          <ContactDialog />
+        </MotionProvider>
       </body>
     </html>
   );

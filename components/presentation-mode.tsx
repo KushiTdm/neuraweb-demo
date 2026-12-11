@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+// `m` : fonctions d’animation fournies par LazyMotion (components/motion-provider.tsx).
+import { AnimatePresence, m as motion } from "motion/react";
 import { Play, Square, Clapperboard } from "lucide-react";
 import { useDemoStore } from "@/lib/store";
 import type { VerticalId } from "@/lib/types";

@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "motion/react";
+// `m` : fonctions d’animation fournies par LazyMotion (components/motion-provider.tsx).
+import { m as motion } from "motion/react";
 import { ArrowRight, ArrowLeft, Smartphone, Monitor, Bot, ShieldCheck, Download, RefreshCw, ChevronDown } from "lucide-react";
 import { Logo } from "@/components/brand";
 import { VerticalIcon } from "@/components/brand/icons";

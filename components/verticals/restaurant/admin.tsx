@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+// `m` : fonctions d’animation fournies par LazyMotion (components/motion-provider.tsx).
+import { m as motion, AnimatePresence } from "motion/react";
 import {
   LayoutDashboard,
   ChefHat,

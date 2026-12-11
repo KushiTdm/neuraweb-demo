@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { motion } from "motion/react";
+// `m` : fonctions d’animation fournies par LazyMotion (components/motion-provider.tsx).
+import { m as motion } from "motion/react";
 import { FlaskConical, ArrowLeft, Home, Send } from "lucide-react";
 import { Logo } from "./brand";
 import { openContact } from "@/lib/ui-store";

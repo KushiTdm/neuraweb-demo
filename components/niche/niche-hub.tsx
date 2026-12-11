@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
+// `m` : fonctions d’animation fournies par LazyMotion (components/motion-provider.tsx).
+import { AnimatePresence, m as motion } from "motion/react";
 import { ArrowLeft, ArrowRight, Clapperboard, Lightbulb, Play, RotateCcw, Square, X } from "lucide-react";
 import { Logo } from "@/components/brand";
 import { BookingCta } from "@/components/booking-cta";

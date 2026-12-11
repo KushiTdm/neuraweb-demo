@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
+// `m` : fonctions d’animation fournies par LazyMotion (components/motion-provider.tsx).
+import { AnimatePresence, m as motion } from "motion/react";
 import { Send, X, RotateCcw } from "lucide-react";
 import { ChatIcon, ChatLauncherIcon } from "@/components/brand/icons";
 import { verticalFromPath, VERTICALS } from "@/lib/verticals";
