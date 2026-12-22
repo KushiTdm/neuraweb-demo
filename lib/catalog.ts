@@ -383,6 +383,42 @@ export const DEMOS: DemoDef[] = [
     shows: ["vente", "gestion", "automatisation"],
   },
   {
+    id: "maison-delorme",
+    tier: "starter",
+    name: "Maison Delorme",
+    sectors: ["commerce"],
+    kind: "site",
+    url: "https://maison-delorme.san3neb.workers.dev",
+    image: "/assets/portfolio/maison-delorme.webp",
+    summary:
+      "Pâtisserie artisanale : récit au défilement en WebGL, boutique de matériel et panier.",
+    shows: ["vitrine", "vente"],
+  },
+  {
+    id: "burgerboom",
+    tier: "starter",
+    name: "BurgerBoom",
+    sectors: ["restaurant"],
+    kind: "site",
+    url: "https://burgerboom.san3neb.workers.dev",
+    image: "/assets/portfolio/burgerboom.webp",
+    summary:
+      "Burgers montés au défilement, panier animé et commande jusqu'à la confirmation.",
+    shows: ["vitrine", "menu", "vente"],
+  },
+  {
+    id: "pho-hanoi",
+    tier: "starter",
+    name: "Hanoi Pho",
+    sectors: ["restaurant"],
+    kind: "site",
+    url: "https://pho-hanoi.san3neb.workers.dev",
+    image: "/assets/portfolio/pho-hanoi.webp",
+    summary:
+      "Restaurant vietnamien en trois langues : carte de trois phở, histoire de la maison et plan d'accès.",
+    shows: ["vitrine", "menu", "multilingue"],
+  },
+  {
     id: "minimal-store",
     tier: "premium",
     name: "Minimal Store",
