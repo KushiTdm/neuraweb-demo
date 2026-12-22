@@ -103,6 +103,8 @@ export interface DemoDef {
   kind: "suite" | "site";
   url: string;
   image: string;
+  /** site animé au défilement : extrait en aller-retour joué au survol, et place en tête de la galerie */
+  clip?: string;
   summary: string;
   shows: NeedId[];
   /** démo branchée sur le back-end portfolio : on peut créer une copie personnelle temporaire */
@@ -390,9 +392,24 @@ export const DEMOS: DemoDef[] = [
     kind: "site",
     url: "https://maison-delorme.san3neb.workers.dev",
     image: "/assets/portfolio/maison-delorme.webp",
+    clip: "/assets/portfolio/maison-delorme.mp4",
     summary:
       "Pâtisserie artisanale : récit au défilement en WebGL, boutique de matériel et panier.",
     shows: ["vitrine", "vente"],
+  },
+  {
+    id: "solene-cedre",
+    tier: "starter",
+    name: "Solène & Cèdre",
+    sectors: ["commerce"],
+    alsoFor: ["beaute"],
+    kind: "site",
+    url: "https://solene-cedre.san3neb.workers.dev",
+    image: "/assets/portfolio/solene-cedre.webp",
+    clip: "/assets/portfolio/solene-cedre.mp4",
+    summary:
+      "Marque de parfum en trois langues : la création du flacon en six plans filmés, l'atelier et le produit.",
+    shows: ["vitrine", "multilingue"],
   },
   {
     id: "burgerboom",
@@ -402,6 +419,7 @@ export const DEMOS: DemoDef[] = [
     kind: "site",
     url: "https://burgerboom.san3neb.workers.dev",
     image: "/assets/portfolio/burgerboom.webp",
+    clip: "/assets/portfolio/burgerboom.mp4",
     summary:
       "Burgers montés au défilement, panier animé et commande jusqu'à la confirmation.",
     shows: ["vitrine", "menu", "vente"],
@@ -414,9 +432,36 @@ export const DEMOS: DemoDef[] = [
     kind: "site",
     url: "https://pho-hanoi.san3neb.workers.dev",
     image: "/assets/portfolio/pho-hanoi.webp",
+    clip: "/assets/portfolio/pho-hanoi.mp4",
     summary:
       "Restaurant vietnamien en trois langues : carte de trois phở, histoire de la maison et plan d'accès.",
     shows: ["vitrine", "menu", "multilingue"],
+  },
+  {
+    id: "dar-beida",
+    tier: "starter",
+    name: "Dar Beida",
+    sectors: ["restaurant"],
+    kind: "site",
+    url: "https://dar-beida.san3neb.workers.dev",
+    image: "/assets/portfolio/dar-beida.webp",
+    clip: "/assets/portfolio/dar-beida.mp4",
+    summary:
+      "Restaurant maghrébin en deux langues : plats composés en vidéo, carte complète, panier animé et commande à emporter.",
+    shows: ["vitrine", "menu", "vente", "multilingue"],
+  },
+  {
+    id: "granola-lab",
+    tier: "starter",
+    name: "Granola Lab",
+    sectors: ["restaurant"],
+    kind: "site",
+    url: "https://granola-lab.san3neb.workers.dev",
+    image: "/assets/portfolio/granola-lab.webp",
+    clip: "/assets/portfolio/granola-lab.mp4",
+    summary:
+      "Café à granola bowls : cinq recettes à faire tourner, carte des boissons, allergènes, horaires et adresse.",
+    shows: ["vitrine", "menu"],
   },
   {
     id: "minimal-store",

@@ -578,7 +578,7 @@ export function DemoCatalogue() {
       >
         <span>
           <span className="block font-semibold text-white">Galerie de sites</span>
-          <span className="block text-xs text-white/55">Onze sites complets conçus par NeuraWeb, à visiter comme un client</span>
+          <span className="block text-xs text-white/55">{ALL_DEMOS.filter(isPortfolio).length} sites complets conçus par NeuraWeb, à visiter comme un client</span>
         </span>
         <ArrowRight className="h-4 w-4 shrink-0" />
       </Link>
