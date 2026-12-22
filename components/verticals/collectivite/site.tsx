@@ -134,11 +134,11 @@ export function CollectiviteSite() {
         contrast && "[&_a]:underline [&_button]:outline [&_button]:outline-1 [&_button]:outline-black/40",
       )}
     >
-      {/* Mention permanente : maquette, pas le site officiel */}
-      <div className="flex items-center justify-center gap-1.5 bg-[repeating-linear-gradient(135deg,#fde68a_0_10px,#fcd34d_10px_20px)] px-3 py-1 text-center text-[10px] font-semibold text-[#5b4300]">
+      {/* Vraie commune (code INSEE) : la page ne doit jamais passer pour son site officiel */}
+      {profile.personalized && <div className="flex items-center justify-center gap-1.5 bg-[repeating-linear-gradient(135deg,#fde68a_0_10px,#fcd34d_10px_20px)] px-3 py-1 text-center text-[10px] font-semibold text-[#5b4300]">
         <Info className="h-3 w-3 shrink-0" />
         Maquette non officielle · démonstration NeuraWeb · données fictives
-      </div>
+      </div>}
 
       <header className="relative top-0 z-20 bg-[var(--c-primary)] lg:sticky text-white shadow-sm">
         <div className="flex items-center gap-2.5 px-4 py-3">
@@ -230,7 +230,7 @@ export function CollectiviteSite() {
           <DemoLink feature="Politique de données personnelles" className="hover:underline">Données personnelles</DemoLink>
           <DemoLink feature="Plan du site" className="hover:underline">Plan du site</DemoLink>
         </div>
-        <p className="mt-1.5">Maquette réalisée par NeuraWeb · non affiliée à la commune · données fictives</p>
+        <p className="mt-1.5">{profile.personalized ? "Maquette réalisée par NeuraWeb · non affiliée à la commune · données fictives" : "Site réalisé par NeuraWeb"}</p>
       </footer>
     </div>
   );

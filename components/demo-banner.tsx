@@ -49,7 +49,6 @@ export function DemoBanner() {
         <span className="hidden sm:inline">Environnement de démonstration NeuraWeb</span>
         <span className="sm:hidden">Démo NeuraWeb</span>
       </span>
-      <span className="hidden text-white/40 md:inline">— données fictives, fonctionnalités simulées</span>
 
       <div className="ml-auto flex items-center gap-1.5">
         {flash && (

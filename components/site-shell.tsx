@@ -91,7 +91,7 @@ export function SiteShell({
       <main className="flex-1">{children}</main>
 
       <footer className="border-t border-navy-900/8 bg-white px-4 py-2.5 text-center text-[10px] text-navy-400">
-        Site web de démonstration · propulsé par NeuraWeb · données fictives
+        Site réalisé par NeuraWeb
       </footer>
     </div>
   );

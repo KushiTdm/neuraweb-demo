@@ -438,6 +438,19 @@ export const DEMOS: DemoDef[] = [
     shows: ["vitrine", "menu", "multilingue"],
   },
   {
+    id: "quan-phin-trung",
+    tier: "starter",
+    name: "Quán Phin Trứng",
+    sectors: ["restaurant"],
+    kind: "site",
+    url: "https://caphe-trung.san3neb.workers.dev",
+    image: "/assets/portfolio/quan-phin-trung.webp",
+    clip: "/assets/portfolio/quan-phin-trung.mp4",
+    summary:
+      "Café de spécialité à Hanoï : la préparation filmée au défilement, carte de quatre cafés, en trois langues.",
+    shows: ["vitrine", "menu", "multilingue"],
+  },
+  {
     id: "dar-beida",
     tier: "starter",
     name: "Dar Beida",

@@ -82,11 +82,6 @@ export function AdminShell({
             </button>
           );
         })}
-        <div className="mt-auto hidden px-2 sm:block">
-          <p className="rounded-lg bg-white/5 p-2 text-[10px] leading-snug text-white/35">
-            Maquette NeuraWeb — données fictives.
-          </p>
-        </div>
         </div>
       </nav>
 

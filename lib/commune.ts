@@ -5,7 +5,7 @@
      viennent de geo.api.gouv.fr ; adresse et horaires de la mairie de
      l'Annuaire de l'administration (service-public.fr). Données publiques,
      appelées depuis le navigateur (CORS ouvert), rien ne passe par nos serveurs.
-   La maquette reste NON OFFICIELLE : bandeau permanent, noindex, aucun blason
+   Avec une vraie commune, la maquette reste NON OFFICIELLE : bandeau permanent, noindex, aucun blason
    ni photo réelle de la commune.
    ────────────────────────────────────────────────────────────────────────── */
 
